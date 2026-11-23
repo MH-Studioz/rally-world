@@ -1,0 +1,50 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://game/stage/rally_stage.gd" id="1_stage"]
+[ext_resource type="Script" path="res://game/stage/rally_car.gd" id="2_car"]
+[ext_resource type="PackedScene" path="res://game/car_rally.tscn" id="3_model"]
+[ext_resource type="PackedScene" path="res://ui/rally_hud.tscn" id="4_hud"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_car"]
+size = Vector3(1.86, 1.10, 4.28)
+
+[node name="Stage01" type="Node3D"]
+script = ExtResource("1_stage")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-29, 41, 0)
+shadow_enabled = true
+
+[node name="Terrain" type="MeshInstance3D" parent="."]
+
+[node name="Road" type="MeshInstance3D" parent="."]
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Gates" type="Node3D" parent="."]
+
+[node name="TerrainBody" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TerrainBody"]
+
+[node name="Car" type="RigidBody3D" parent="."]
+script = ExtResource("2_car")
+
+[node name="Collider" type="CollisionShape3D" parent="Car"]
+position = Vector3(0, 0.71, 0)
+shape = SubResource("BoxShape3D_car")
+
+[node name="Model" parent="Car" instance=ExtResource("3_model")]
+position = Vector3(0, -0.045, 0)
+
+[node name="ChaseCamera" type="Camera3D" parent="."]
+position = Vector3(0, 4, 9)
+current = true
+fov = 60.0
+far = 1600.0
+
+[node name="HUDLayer" type="CanvasLayer" parent="."]
+
+[node name="RallyHUD" parent="HUDLayer" instance=ExtResource("4_hud")]

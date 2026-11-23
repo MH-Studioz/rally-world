@@ -1,0 +1,303 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://ui/stage_complete.gd" id="1_complete"]
+[ext_resource type="Shader" path="res://theme/shaders/blur_overlay.gdshader" id="2_blur"]
+[ext_resource type="Script" path="res://ui/components/medal_badge.gd" id="3_medal"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_blur"]
+shader = ExtResource("2_blur")
+shader_parameter/blur_lod = 2.4
+shader_parameter/blur_radius = 3.0
+shader_parameter/tint_strength = 0.55
+shader_parameter/saturation = 0.55
+shader_parameter/vignette_strength = 0.6
+
+[node name="StageComplete" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_complete")
+
+[node name="BackBufferCopy" type="BackBufferCopy" parent="."]
+copy_mode = 2
+
+[node name="BlurRect" type="ColorRect" parent="."]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_blur")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="TintRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0588235, 0.0901961, 0.164706, 0.45)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Sheet" type="PanelContainer" parent="Center"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(980, 560)
+layout_mode = 2
+mouse_filter = 0
+theme_type_variation = &"ResultSheet"
+
+[node name="SheetBox" type="VBoxContainer" parent="Center/Sheet"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Header" type="HBoxContainer" parent="Center/Sheet/SheetBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HeaderText" type="VBoxContainer" parent="Center/Sheet/SheetBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="HeaderKicker" type="Label" parent="Center/Sheet/SheetBox/Header/HeaderText"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"KickerAmber"
+text = "STAGE COMPLETE"
+
+[node name="HeaderSub" type="Label" parent="Center/Sheet/SheetBox/Header/HeaderText"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "NORDIC PINE FOREST · WET / MUD"
+
+[node name="HeaderHint" type="Label" parent="Center/Sheet/SheetBox/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"Kicker"
+text = "ESC  ·  RESUME"
+
+[node name="HeadRule" type="HSeparator" parent="Center/Sheet/SheetBox"]
+layout_mode = 2
+
+[node name="Body" type="HBoxContainer" parent="Center/Sheet/SheetBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 32
+
+[node name="MedalColumn" type="VBoxContainer" parent="Center/Sheet/SheetBox/Body"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="MedalBadge" type="Control" parent="Center/Sheet/SheetBox/Body/MedalColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 240)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+script = ExtResource("3_medal")
+medal = 0
+
+[node name="MedalName" type="Label" parent="Center/Sheet/SheetBox/Body/MedalColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"H2"
+text = "GOLD MEDAL"
+horizontal_alignment = 1
+
+[node name="MedalSub" type="Label" parent="Center/Sheet/SheetBox/Body/MedalColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Kicker"
+text = "TARGET BEATEN BY 0.42"
+horizontal_alignment = 1
+
+[node name="PBChip" type="PanelContainer" parent="Center/Sheet/SheetBox/Body/MedalColumn"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"ChipAmber"
+
+[node name="PBLabel" type="Label" parent="Center/Sheet/SheetBox/Body/MedalColumn/PBChip"]
+layout_mode = 2
+theme_type_variation = &"ChipLabelAmber"
+text = "NEW PERSONAL BEST"
+
+[node name="Divider" type="VSeparator" parent="Center/Sheet/SheetBox/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="DetailColumn" type="VBoxContainer" parent="Center/Sheet/SheetBox/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="ResultBlock" type="VBoxContainer" parent="Center/Sheet/SheetBox/Body/DetailColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="TimeKicker" type="Label" parent="Center/Sheet/SheetBox/Body/DetailColumn/ResultBlock"]
+layout_mode = 2
+theme_type_variation = &"Kicker"
+text = "FINAL STAGE TIME"
+
+[node name="FinalTime" type="Label" parent="Center/Sheet/SheetBox/Body/DetailColumn/ResultBlock"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ResultTime"
+text = "00:00.000"
+
+[node name="DeltaGold" type="Label" parent="Center/Sheet/SheetBox/Body/DetailColumn/ResultBlock"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"DeltaNeutral"
+text = "GOLD +0.00"
+
+[node name="TimeRule" type="HSeparator" parent="Center/Sheet/SheetBox/Body/DetailColumn/ResultBlock"]
+layout_mode = 2
+
+[node name="SectorHeader" type="HBoxContainer" parent="Center/Sheet/SheetBox/Body/DetailColumn/ResultBlock"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SectorKicker" type="Label" parent="Center/Sheet/SheetBox/Body/DetailColumn/ResultBlock/SectorHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Kicker"
+text = "SECTOR"
+
+[node name="SectorTimeKicker" type="Label" parent="Center/Sheet/SheetBox/Body/DetailColumn/ResultBlock/SectorHeader"]
+custom_minimum_size = Vector2(104, 0)
+layout_mode = 2
+theme_type_variation = &"Kicker"
+text = "TIME"
+horizontal_alignment = 2
+
+[node name="SectorDeltaKicker" type="Label" parent="Center/Sheet/SheetBox/Body/DetailColumn/ResultBlock/SectorHeader"]
+custom_minimum_size = Vector2(84, 0)
+layout_mode = 2
+theme_type_variation = &"Kicker"
+text = "DELTA"
+horizontal_alignment = 2
+
+[node name="SectorList" type="VBoxContainer" parent="Center/Sheet/SheetBox/Body/DetailColumn/ResultBlock"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="SectorRule" type="HSeparator" parent="Center/Sheet/SheetBox/Body/DetailColumn/ResultBlock"]
+layout_mode = 2
+
+[node name="StatsRow" type="HBoxContainer" parent="Center/Sheet/SheetBox/Body/DetailColumn/ResultBlock"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="ServiceRow" type="HBoxContainer" parent="Center/Sheet/SheetBox/Body/DetailColumn"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ServiceLabel" type="Label" parent="Center/Sheet/SheetBox/Body/DetailColumn/ServiceRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"Kicker"
+text = "SERVICE PARK · READY"
+
+[node name="RepairButton" type="Button" parent="Center/Sheet/SheetBox/Body/DetailColumn/ServiceRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 40)
+layout_mode = 2
+theme_type_variation = &"GhostButton"
+text = "REPAIR"
+
+[node name="PauseBlock" type="VBoxContainer" parent="Center/Sheet/SheetBox/Body/DetailColumn"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="PausedTitle" type="Label" parent="Center/Sheet/SheetBox/Body/DetailColumn/PauseBlock"]
+layout_mode = 2
+theme_type_variation = &"H2"
+text = "STAGE PAUSED"
+horizontal_alignment = 1
+
+[node name="PausedSub" type="Label" parent="Center/Sheet/SheetBox/Body/DetailColumn/PauseBlock"]
+layout_mode = 2
+theme_type_variation = &"KickerAmber"
+text = "SESSION FROZEN  ·  TELEMETRY HOLDING"
+horizontal_alignment = 1
+
+[node name="PausedHint" type="Label" parent="Center/Sheet/SheetBox/Body/DetailColumn/PauseBlock"]
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "RESUME TO CONTINUE THE RUN, OR RESTART THE STAGE."
+horizontal_alignment = 1
+
+[node name="BottomRule" type="HSeparator" parent="Center/Sheet/SheetBox"]
+layout_mode = 2
+
+[node name="ButtonRow" type="HBoxContainer" parent="Center/Sheet/SheetBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="ResumeButton" type="Button" parent="Center/Sheet/SheetBox/ButtonRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 52)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "RESUME"
+
+[node name="RetryButton" type="Button" parent="Center/Sheet/SheetBox/ButtonRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(190, 52)
+layout_mode = 2
+theme_type_variation = &"GhostButton"
+text = "RETRY STAGE"
+
+[node name="NextButton" type="Button" parent="Center/Sheet/SheetBox/ButtonRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 52)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "NEXT STAGE"
+
+[node name="MenuButton" type="Button" parent="Center/Sheet/SheetBox/ButtonRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 52)
+layout_mode = 2
+theme_type_variation = &"GhostButton"
+text = "MAIN MENU"

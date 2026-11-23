@@ -1,0 +1,365 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://ui/rally_hud.gd" id="1_hud"]
+[ext_resource type="Script" path="res://ui/components/arrow_icon.gd" id="2_arrow"]
+[ext_resource type="Script" path="res://ui/components/stage_progress.gd" id="3_progress"]
+[ext_resource type="Script" path="res://ui/components/rpm_strip.gd" id="4_rpm"]
+
+[node name="RallyHUD" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_hud")
+
+[node name="PacenoteAnchor" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 240.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="PacenoteBanner" type="PanelContainer" parent="PacenoteAnchor"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = 26.0
+offset_bottom = 26.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"PacenoteBanner"
+
+[node name="BannerRow" type="HBoxContainer" parent="PacenoteAnchor/PacenoteBanner"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="SeverityBox" type="PanelContainer" parent="PacenoteAnchor/PacenoteBanner/BannerRow"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"SeverityBox"
+
+[node name="SeverityLabel" type="Label" parent="PacenoteAnchor/PacenoteBanner/BannerRow/SeverityBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SeverityValue"
+text = "4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DirectionArrow" type="Control" parent="PacenoteAnchor/PacenoteBanner/BannerRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("2_arrow")
+facing = 1
+tint = Color(0.960784, 0.619608, 0.0431373, 1)
+
+[node name="NoteStack" type="VBoxContainer" parent="PacenoteAnchor/PacenoteBanner/BannerRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="NoteLabel" type="Label" parent="PacenoteAnchor/PacenoteBanner/BannerRow/NoteStack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"H3"
+text = "LEFT 4 LONG"
+
+[node name="HazardRow" type="HBoxContainer" parent="PacenoteAnchor/PacenoteBanner/BannerRow/NoteStack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="DistanceBox" type="VBoxContainer" parent="PacenoteAnchor/PacenoteBanner/BannerRow"]
+custom_minimum_size = Vector2(66, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="DistanceLabel" type="Label" parent="PacenoteAnchor/PacenoteBanner/BannerRow/DistanceBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Mono"
+text = "120"
+horizontal_alignment = 2
+
+[node name="DistanceUnit" type="Label" parent="PacenoteAnchor/PacenoteBanner/BannerRow/DistanceBox"]
+layout_mode = 2
+theme_type_variation = &"Micro"
+text = "METRES"
+horizontal_alignment = 2
+
+[node name="StageMini" type="PanelContainer" parent="."]
+layout_mode = 1
+offset_left = 52.0
+offset_top = 44.0
+offset_right = 52.0
+offset_bottom = 44.0
+grow_horizontal = 1
+grow_vertical = 1
+mouse_filter = 2
+theme_type_variation = &"HudPanel"
+
+[node name="MiniBox" type="VBoxContainer" parent="StageMini"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="MiniKicker" type="Label" parent="StageMini/MiniBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"KickerAmber"
+text = "STAGE 01 / 03"
+
+[node name="MiniName" type="Label" parent="StageMini/MiniBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"H4"
+text = "NORDIC PINE FOREST"
+
+[node name="MiniRow" type="HBoxContainer" parent="StageMini/MiniBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CoDriverKicker" type="Label" parent="StageMini/MiniBox/MiniRow"]
+layout_mode = 2
+theme_type_variation = &"Kicker"
+text = "CO-DRIVER"
+
+[node name="CoDriverName" type="Label" parent="StageMini/MiniBox/MiniRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Micro"
+text = "E. LINDQVIST"
+
+[node name="TelemetryPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -392.0
+offset_top = 44.0
+offset_right = -52.0
+offset_bottom = 44.0
+grow_horizontal = 0
+grow_vertical = 1
+mouse_filter = 2
+theme_type_variation = &"HudPanel"
+
+[node name="TelemetryBox" type="VBoxContainer" parent="TelemetryPanel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TelemetryHead" type="HBoxContainer" parent="TelemetryPanel/TelemetryBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HeadKicker" type="Label" parent="TelemetryPanel/TelemetryBox/TelemetryHead"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"Kicker"
+text = "STAGE TIME"
+
+[node name="HeadSpacer" type="Control" parent="TelemetryPanel/TelemetryBox/TelemetryHead"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="SectorChip" type="PanelContainer" parent="TelemetryPanel/TelemetryBox/TelemetryHead"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"ChipTeal"
+
+[node name="SectorChipLabel" type="Label" parent="TelemetryPanel/TelemetryBox/TelemetryHead/SectorChip"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ChipLabelTeal"
+text = "S1"
+
+[node name="TimerLabel" type="Label" parent="TelemetryPanel/TelemetryBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TimerValue"
+text = "00:00.000"
+
+[node name="DeltaLabel" type="Label" parent="TelemetryPanel/TelemetryBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"DeltaNeutral"
+text = "+0.00"
+
+[node name="StageProgress" type="Control" parent="TelemetryPanel/TelemetryBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("3_progress")
+
+[node name="ProgressFoot" type="HBoxContainer" parent="TelemetryPanel/TelemetryBox"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="FootStart" type="Label" parent="TelemetryPanel/TelemetryBox/ProgressFoot"]
+layout_mode = 2
+theme_type_variation = &"Micro"
+text = "START"
+
+[node name="FootSpacer" type="Control" parent="TelemetryPanel/TelemetryBox/ProgressFoot"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="FootKm" type="Label" parent="TelemetryPanel/TelemetryBox/ProgressFoot"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Micro"
+text = "12.4 KM"
+
+[node name="FootSpacer2" type="Control" parent="TelemetryPanel/TelemetryBox/ProgressFoot"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="FootFinish" type="Label" parent="TelemetryPanel/TelemetryBox/ProgressFoot"]
+layout_mode = 2
+theme_type_variation = &"Micro"
+text = "FINISH"
+
+[node name="TachPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -612.0
+offset_top = -268.0
+offset_right = -52.0
+offset_bottom = -48.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_type_variation = &"HudPanel"
+
+[node name="TachBox" type="VBoxContainer" parent="TachPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ReadoutRow" type="HBoxContainer" parent="TachPanel/TachBox"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="GearColumn" type="VBoxContainer" parent="TachPanel/TachBox/ReadoutRow"]
+custom_minimum_size = Vector2(84, 0)
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="GearKicker" type="Label" parent="TachPanel/TachBox/ReadoutRow/GearColumn"]
+layout_mode = 2
+theme_type_variation = &"Kicker"
+text = "GEAR"
+horizontal_alignment = 1
+
+[node name="GearLabel" type="Label" parent="TachPanel/TachBox/ReadoutRow/GearColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"GearValue"
+text = "N"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SpeedColumn" type="VBoxContainer" parent="TachPanel/TachBox/ReadoutRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="SpeedRow" type="HBoxContainer" parent="TachPanel/TachBox/ReadoutRow/SpeedColumn"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SpeedLabel" type="Label" parent="TachPanel/TachBox/ReadoutRow/SpeedColumn/SpeedRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SpeedValue"
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="UnitStack" type="VBoxContainer" parent="TachPanel/TachBox/ReadoutRow/SpeedColumn/SpeedRow"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/separation = 0
+
+[node name="UnitLabel" type="Label" parent="TachPanel/TachBox/ReadoutRow/SpeedColumn/SpeedRow/UnitStack"]
+layout_mode = 2
+theme_type_variation = &"Kicker"
+text = "KM/H"
+
+[node name="MaxLabel" type="Label" parent="TachPanel/TachBox/ReadoutRow/SpeedColumn/SpeedRow/UnitStack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Micro"
+text = "MAX 214"
+
+[node name="RpmStrip" type="Control" parent="TachPanel/TachBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("4_rpm")
+
+[node name="RpmFoot" type="HBoxContainer" parent="TachPanel/TachBox"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="RpmKicker" type="Label" parent="TachPanel/TachBox/RpmFoot"]
+layout_mode = 2
+theme_type_variation = &"Micro"
+text = "RPM"
+
+[node name="RpmSpacer" type="Control" parent="TachPanel/TachBox/RpmFoot"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="DamageValue" type="Label" parent="TachPanel/TachBox/RpmFoot"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MonoMuted"
+text = "DMG 0%"
+
+[node name="DamageGap" type="Control" parent="TachPanel/TachBox/RpmFoot"]
+layout_mode = 2
+custom_minimum_size = Vector2(14, 0)
+mouse_filter = 2
+
+[node name="RpmValue" type="Label" parent="TachPanel/TachBox/RpmFoot"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MonoMuted"
+text = "0"
+
+[node name="PauseHint" type="Label" parent="."]
+layout_mode = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 56.0
+offset_top = -56.0
+offset_right = 240.0
+offset_bottom = -30.0
+grow_vertical = 0
+theme_type_variation = &"Kicker"
+text = "ESC  ·  PAUSE      R  ·  RESPAWN      BACKSPACE  ·  REWIND"

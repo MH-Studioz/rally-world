@@ -1,0 +1,499 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://ui/main_menu.gd" id="1_menu"]
+[ext_resource type="PackedScene" path="res://ui/garage/garage_backdrop.tscn" id="2_garage"]
+[ext_resource type="Shader" path="res://theme/shaders/vignette.gdshader" id="3_vignette"]
+[ext_resource type="Script" path="res://ui/components/arrow_icon.gd" id="4_arrow"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vignette"]
+shader = ExtResource("3_vignette")
+shader_parameter/edge_strength = 0.9
+shader_parameter/left_strength = 0.72
+shader_parameter/grain = 0.025
+shader_parameter/top_glow = 0.2
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Garage" parent="." instance=ExtResource("2_garage")]
+
+[node name="Vignette" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_vignette")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="SafeArea" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 96
+theme_override_constants/margin_top = 72
+theme_override_constants/margin_right = 76
+theme_override_constants/margin_bottom = 56
+
+[node name="Columns" type="HBoxContainer" parent="SafeArea"]
+layout_mode = 2
+theme_override_constants/separation = 48
+
+[node name="LeftStack" type="VBoxContainer" parent="SafeArea/Columns"]
+custom_minimum_size = Vector2(470, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="BrandRow" type="HBoxContainer" parent="SafeArea/Columns/LeftStack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="BrandBar" type="ColorRect" parent="SafeArea/Columns/LeftStack/BrandRow"]
+custom_minimum_size = Vector2(6, 74)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.0784314, 0.721569, 0.65098, 1)
+
+[node name="BrandText" type="VBoxContainer" parent="SafeArea/Columns/LeftStack/BrandRow"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 2
+
+[node name="Title" type="Label" parent="SafeArea/Columns/LeftStack/BrandRow/BrandText"]
+layout_mode = 2
+theme_type_variation = &"H1"
+text = "RALLY WORLD"
+
+[node name="Subtitle" type="Label" parent="SafeArea/Columns/LeftStack/BrandRow/BrandText"]
+layout_mode = 2
+theme_type_variation = &"KickerTeal"
+text = "TELEMETRY SYSTEM  //  BUILD 1.0.4"
+
+[node name="BrandGap" type="Control" parent="SafeArea/Columns/LeftStack"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="SeasonRow" type="HBoxContainer" parent="SafeArea/Columns/LeftStack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SeasonTick" type="ColorRect" parent="SafeArea/Columns/LeftStack/SeasonRow"]
+custom_minimum_size = Vector2(22, 2)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.960784, 0.619608, 0.0431373, 1)
+
+[node name="SeasonLabel" type="Label" parent="SafeArea/Columns/LeftStack/SeasonRow"]
+layout_mode = 2
+theme_type_variation = &"KickerAmber"
+text = "CAREER  ·  SEASON 04  /  12 RALLIES"
+
+[node name="NavGap" type="Control" parent="SafeArea/Columns/LeftStack"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="NavStack" type="VBoxContainer" parent="SafeArea/Columns/LeftStack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="NavPlay" type="Button" parent="SafeArea/Columns/LeftStack/NavStack"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+focus_mode = 2
+theme_type_variation = &"NavButton"
+tooltip_text = "Choose a rally stage"
+
+[node name="Row" type="HBoxContainer" parent="SafeArea/Columns/LeftStack/NavStack/NavPlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 26.0
+offset_right = -22.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Index" type="Label" parent="SafeArea/Columns/LeftStack/NavStack/NavPlay/Row"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"IndexLabel"
+text = "01"
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="SafeArea/Columns/LeftStack/NavStack/NavPlay/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"NavTitle"
+text = "PLAY STAGE"
+vertical_alignment = 1
+
+[node name="Chevron" type="Control" parent="SafeArea/Columns/LeftStack/NavStack/NavPlay/Row"]
+modulate = Color(1, 1, 1, 0.22)
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("4_arrow")
+tint = Color(0.0784314, 0.721569, 0.65098, 1)
+
+[node name="NavGarage" type="Button" parent="SafeArea/Columns/LeftStack/NavStack"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+focus_mode = 2
+theme_type_variation = &"NavButton"
+tooltip_text = "Car specification and tuning"
+
+[node name="Row" type="HBoxContainer" parent="SafeArea/Columns/LeftStack/NavStack/NavGarage"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 26.0
+offset_right = -22.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Index" type="Label" parent="SafeArea/Columns/LeftStack/NavStack/NavGarage/Row"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"IndexLabel"
+text = "02"
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="SafeArea/Columns/LeftStack/NavStack/NavGarage/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"NavTitle"
+text = "GARAGE & TUNING"
+vertical_alignment = 1
+
+[node name="Chevron" type="Control" parent="SafeArea/Columns/LeftStack/NavStack/NavGarage/Row"]
+modulate = Color(1, 1, 1, 0.22)
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("4_arrow")
+tint = Color(0.0784314, 0.721569, 0.65098, 1)
+
+[node name="NavLeaderboards" type="Button" parent="SafeArea/Columns/LeftStack/NavStack"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+focus_mode = 2
+theme_type_variation = &"NavButton"
+tooltip_text = "Stage records"
+
+[node name="Row" type="HBoxContainer" parent="SafeArea/Columns/LeftStack/NavStack/NavLeaderboards"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 26.0
+offset_right = -22.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Index" type="Label" parent="SafeArea/Columns/LeftStack/NavStack/NavLeaderboards/Row"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"IndexLabel"
+text = "03"
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="SafeArea/Columns/LeftStack/NavStack/NavLeaderboards/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"NavTitle"
+text = "LEADERBOARDS"
+vertical_alignment = 1
+
+[node name="Chevron" type="Control" parent="SafeArea/Columns/LeftStack/NavStack/NavLeaderboards/Row"]
+modulate = Color(1, 1, 1, 0.22)
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("4_arrow")
+tint = Color(0.0784314, 0.721569, 0.65098, 1)
+
+[node name="NavSettings" type="Button" parent="SafeArea/Columns/LeftStack/NavStack"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+focus_mode = 2
+theme_type_variation = &"NavButton"
+tooltip_text = "Display and audio"
+
+[node name="Row" type="HBoxContainer" parent="SafeArea/Columns/LeftStack/NavStack/NavSettings"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 26.0
+offset_right = -22.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Index" type="Label" parent="SafeArea/Columns/LeftStack/NavStack/NavSettings/Row"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"IndexLabel"
+text = "04"
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="SafeArea/Columns/LeftStack/NavStack/NavSettings/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"NavTitle"
+text = "SETTINGS"
+vertical_alignment = 1
+
+[node name="Chevron" type="Control" parent="SafeArea/Columns/LeftStack/NavStack/NavSettings/Row"]
+modulate = Color(1, 1, 1, 0.22)
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("4_arrow")
+tint = Color(0.0784314, 0.721569, 0.65098, 1)
+
+[node name="NavQuit" type="Button" parent="SafeArea/Columns/LeftStack/NavStack"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+focus_mode = 2
+theme_type_variation = &"NavButton"
+tooltip_text = "Leave Rally World"
+
+[node name="Row" type="HBoxContainer" parent="SafeArea/Columns/LeftStack/NavStack/NavQuit"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 26.0
+offset_right = -22.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Index" type="Label" parent="SafeArea/Columns/LeftStack/NavStack/NavQuit/Row"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"IndexLabel"
+text = "05"
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="SafeArea/Columns/LeftStack/NavStack/NavQuit/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"NavTitle"
+text = "QUIT"
+vertical_alignment = 1
+
+[node name="Chevron" type="Control" parent="SafeArea/Columns/LeftStack/NavStack/NavQuit/Row"]
+modulate = Color(1, 1, 1, 0.22)
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("4_arrow")
+tint = Color(0.0784314, 0.721569, 0.65098, 1)
+
+[node name="FooterGap" type="Control" parent="SafeArea/Columns/LeftStack"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="HintRow" type="HBoxContainer" parent="SafeArea/Columns/LeftStack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MidSpacer" type="Control" parent="SafeArea/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="RightStack" type="VBoxContainer" parent="SafeArea/Columns"]
+custom_minimum_size = Vector2(372, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="PlayerBadge" type="PanelContainer" parent="SafeArea/Columns/RightStack"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+theme_type_variation = &"BadgePanel"
+
+[node name="BadgeBox" type="VBoxContainer" parent="SafeArea/Columns/RightStack/PlayerBadge"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BadgeTop" type="HBoxContainer" parent="SafeArea/Columns/RightStack/PlayerBadge/BadgeBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BadgeKicker" type="Label" parent="SafeArea/Columns/RightStack/PlayerBadge/BadgeBox/BadgeTop"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"Kicker"
+text = "ACTIVE ENTRY"
+
+[node name="TopSpacer" type="Control" parent="SafeArea/Columns/RightStack/PlayerBadge/BadgeBox/BadgeTop"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="DriveChip" type="PanelContainer" parent="SafeArea/Columns/RightStack/PlayerBadge/BadgeBox/BadgeTop"]
+layout_mode = 2
+theme_type_variation = &"ChipTeal"
+
+[node name="DriveLabel" type="Label" parent="SafeArea/Columns/RightStack/PlayerBadge/BadgeBox/BadgeTop/DriveChip"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ChipLabelTeal"
+text = "AWD"
+
+[node name="CarName" type="Label" parent="SafeArea/Columns/RightStack/PlayerBadge/BadgeBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"H3"
+text = "AUDI QUATTRO S1"
+
+[node name="CarClass" type="Label" parent="SafeArea/Columns/RightStack/PlayerBadge/BadgeBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "GROUP B · 480 HP · 1090 KG"
+
+[node name="BadgeRule" type="HSeparator" parent="SafeArea/Columns/RightStack/PlayerBadge/BadgeBox"]
+layout_mode = 2
+
+[node name="PBBlock" type="VBoxContainer" parent="SafeArea/Columns/RightStack/PlayerBadge/BadgeBox"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="PBKicker" type="Label" parent="SafeArea/Columns/RightStack/PlayerBadge/BadgeBox/PBBlock"]
+layout_mode = 2
+theme_type_variation = &"Kicker"
+text = "PERSONAL BEST"
+
+[node name="PBValue" type="Label" parent="SafeArea/Columns/RightStack/PlayerBadge/BadgeBox/PBBlock"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MonoAmber"
+text = "00:00.000"
+
+[node name="PBStage" type="Label" parent="SafeArea/Columns/RightStack/PlayerBadge/BadgeBox/PBBlock"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Micro"
+text = "NORDIC PINE FOREST"
+
+[node name="BadgeRule2" type="HSeparator" parent="SafeArea/Columns/RightStack/PlayerBadge/BadgeBox"]
+layout_mode = 2
+
+[node name="InputGrid" type="VBoxContainer" parent="SafeArea/Columns/RightStack/PlayerBadge/BadgeBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SheetScrim" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0235294, 0.0392157, 0.0784314, 0.72)
+
+[node name="Sheet" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -560.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_type_variation = &"DrawerPanel"
+
+[node name="SheetBox" type="VBoxContainer" parent="Sheet"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="SheetHeader" type="HBoxContainer" parent="Sheet/SheetBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SheetTitle" type="Label" parent="Sheet/SheetBox/SheetHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"H3"
+text = "GARAGE & TUNING"
+
+[node name="CloseButton" type="Button" parent="Sheet/SheetBox/SheetHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"GhostButton"
+text = "CLOSE"
+
+[node name="SheetRule" type="HSeparator" parent="Sheet/SheetBox"]
+layout_mode = 2
+
+[node name="SheetScroll" type="ScrollContainer" parent="Sheet/SheetBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="SheetBody" type="VBoxContainer" parent="Sheet/SheetBox/SheetScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12

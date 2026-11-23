@@ -1,0 +1,565 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://ui/stage_select.gd" id="1_select"]
+[ext_resource type="Shader" path="res://theme/shaders/telemetry_grid.gdshader" id="2_grid"]
+[ext_resource type="Script" path="res://ui/components/biome_art.gd" id="3_biome"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_grid"]
+shader = ExtResource("2_grid")
+shader_parameter/cell = 72.0
+shader_parameter/line_strength = 0.3
+
+[node name="StageSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_select")
+
+[node name="Background" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_grid")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="SafeArea" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 40
+
+[node name="Page" type="VBoxContainer" parent="SafeArea"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="TopBar" type="HBoxContainer" parent="SafeArea/Page"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="BackButton" type="Button" parent="SafeArea/Page/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"GhostButton"
+text = "←  BACK"
+
+[node name="TitleSpacer" type="Control" parent="SafeArea/Page/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="TitleBlock" type="VBoxContainer" parent="SafeArea/Page/TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Title" type="Label" parent="SafeArea/Page/TopBar/TitleBlock"]
+layout_mode = 2
+theme_type_variation = &"H2"
+text = "SELECT STAGE"
+horizontal_alignment = 2
+
+[node name="Subtitle" type="Label" parent="SafeArea/Page/TopBar/TitleBlock"]
+layout_mode = 2
+theme_type_variation = &"KickerAmber"
+text = "SEASON 04  ·  RALLY TELEMETRY"
+horizontal_alignment = 2
+
+[node name="Rule" type="HSeparator" parent="SafeArea/Page"]
+layout_mode = 2
+
+[node name="CardRow" type="HBoxContainer" parent="SafeArea/Page"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 22
+
+[node name="CardNordic" type="Button" parent="SafeArea/Page/CardRow"]
+custom_minimum_size = Vector2(400, 460)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 2
+theme_type_variation = &"CardButton"
+
+[node name="Body" type="MarginContainer" parent="SafeArea/Page/CardRow/CardNordic"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Stack" type="VBoxContainer" parent="SafeArea/Page/CardRow/CardNordic/Body"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Art" type="Control" parent="SafeArea/Page/CardRow/CardNordic/Body/Stack"]
+clip_contents = true
+custom_minimum_size = Vector2(0, 248)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("3_biome")
+biome = 0
+
+[node name="ArtLabels" type="VBoxContainer" parent="SafeArea/Page/CardRow/CardNordic/Body/Stack/Art"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -96.0
+offset_right = -20.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 2
+
+[node name="BiomeKicker" type="Label" parent="SafeArea/Page/CardRow/CardNordic/Body/Stack/Art/ArtLabels"]
+layout_mode = 2
+theme_type_variation = &"KickerAmber"
+text = "PINE FOREST"
+
+[node name="StageName" type="Label" parent="SafeArea/Page/CardRow/CardNordic/Body/Stack/Art/ArtLabels"]
+layout_mode = 2
+theme_type_variation = &"H4"
+text = "NORDIC PINE FOREST"
+
+[node name="Region" type="Label" parent="SafeArea/Page/CardRow/CardNordic/Body/Stack/Art/ArtLabels"]
+layout_mode = 2
+theme_type_variation = &"Micro"
+text = "JÄMTLAND · SWEDEN"
+
+[node name="Info" type="MarginContainer" parent="SafeArea/Page/CardRow/CardNordic/Body/Stack"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 18
+
+[node name="InfoBox" type="VBoxContainer" parent="SafeArea/Page/CardRow/CardNordic/Body/Stack/Info"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ChipRow" type="HBoxContainer" parent="SafeArea/Page/CardRow/CardNordic/Body/Stack/Info/InfoBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SurfaceChip" type="PanelContainer" parent="SafeArea/Page/CardRow/CardNordic/Body/Stack/Info/InfoBox/ChipRow"]
+layout_mode = 2
+theme_type_variation = &"Chip"
+
+[node name="SurfaceLabel" type="Label" parent="SafeArea/Page/CardRow/CardNordic/Body/Stack/Info/InfoBox/ChipRow/SurfaceChip"]
+layout_mode = 2
+theme_type_variation = &"ChipLabel"
+text = "WET / MUD"
+
+[node name="WeatherChip" type="PanelContainer" parent="SafeArea/Page/CardRow/CardNordic/Body/Stack/Info/InfoBox/ChipRow"]
+layout_mode = 2
+theme_type_variation = &"ChipTeal"
+
+[node name="WeatherLabel" type="Label" parent="SafeArea/Page/CardRow/CardNordic/Body/Stack/Info/InfoBox/ChipRow/WeatherChip"]
+layout_mode = 2
+theme_type_variation = &"ChipLabelTeal"
+text = "HEAVY RAIN"
+
+[node name="StatRow" type="HBoxContainer" parent="SafeArea/Page/CardRow/CardNordic/Body/Stack/Info/InfoBox"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="LengthBlock" type="VBoxContainer" parent="SafeArea/Page/CardRow/CardNordic/Body/Stack/Info/InfoBox/StatRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="LengthKicker" type="Label" parent="SafeArea/Page/CardRow/CardNordic/Body/Stack/Info/InfoBox/StatRow/LengthBlock"]
+layout_mode = 2
+theme_type_variation = &"Kicker"
+text = "DISTANCE"
+
+[node name="LengthValue" type="Label" parent="SafeArea/Page/CardRow/CardNordic/Body/Stack/Info/InfoBox/StatRow/LengthBlock"]
+layout_mode = 2
+theme_type_variation = &"Mono"
+text = "12.4 KM"
+
+[node name="GripBlock" type="VBoxContainer" parent="SafeArea/Page/CardRow/CardNordic/Body/Stack/Info/InfoBox/StatRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="GripKicker" type="Label" parent="SafeArea/Page/CardRow/CardNordic/Body/Stack/Info/InfoBox/StatRow/GripBlock"]
+layout_mode = 2
+theme_type_variation = &"Kicker"
+text = "SURFACE GRIP"
+
+[node name="GripValue" type="Label" parent="SafeArea/Page/CardRow/CardNordic/Body/Stack/Info/InfoBox/StatRow/GripBlock"]
+layout_mode = 2
+theme_type_variation = &"Mono"
+text = "58%"
+
+[node name="GripBar" type="ProgressBar" parent="SafeArea/Page/CardRow/CardNordic/Body/Stack/Info/InfoBox"]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+theme_type_variation = &"GripBar"
+value = 58.0
+show_percentage = false
+
+[node name="RowSpacer" type="Control" parent="SafeArea/Page/CardRow/CardNordic/Body/Stack/Info/InfoBox"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MedalRule" type="HSeparator" parent="SafeArea/Page/CardRow/CardNordic/Body/Stack/Info/InfoBox"]
+layout_mode = 2
+
+[node name="MedalList" type="VBoxContainer" parent="SafeArea/Page/CardRow/CardNordic/Body/Stack/Info/InfoBox"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="CardCanyon" type="Button" parent="SafeArea/Page/CardRow"]
+custom_minimum_size = Vector2(400, 460)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 2
+theme_type_variation = &"CardButton"
+
+[node name="Body" type="MarginContainer" parent="SafeArea/Page/CardRow/CardCanyon"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Stack" type="VBoxContainer" parent="SafeArea/Page/CardRow/CardCanyon/Body"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Art" type="Control" parent="SafeArea/Page/CardRow/CardCanyon/Body/Stack"]
+clip_contents = true
+custom_minimum_size = Vector2(0, 248)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("3_biome")
+biome = 1
+
+[node name="ArtLabels" type="VBoxContainer" parent="SafeArea/Page/CardRow/CardCanyon/Body/Stack/Art"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -96.0
+offset_right = -20.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 2
+
+[node name="BiomeKicker" type="Label" parent="SafeArea/Page/CardRow/CardCanyon/Body/Stack/Art/ArtLabels"]
+layout_mode = 2
+theme_type_variation = &"KickerAmber"
+text = "CANYON"
+
+[node name="StageName" type="Label" parent="SafeArea/Page/CardRow/CardCanyon/Body/Stack/Art/ArtLabels"]
+layout_mode = 2
+theme_type_variation = &"H4"
+text = "SUN-BAKED CANYON"
+
+[node name="Region" type="Label" parent="SafeArea/Page/CardRow/CardCanyon/Body/Stack/Art/ArtLabels"]
+layout_mode = 2
+theme_type_variation = &"Micro"
+text = "ALMERÍA · SPAIN"
+
+[node name="Info" type="MarginContainer" parent="SafeArea/Page/CardRow/CardCanyon/Body/Stack"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 18
+
+[node name="InfoBox" type="VBoxContainer" parent="SafeArea/Page/CardRow/CardCanyon/Body/Stack/Info"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ChipRow" type="HBoxContainer" parent="SafeArea/Page/CardRow/CardCanyon/Body/Stack/Info/InfoBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SurfaceChip" type="PanelContainer" parent="SafeArea/Page/CardRow/CardCanyon/Body/Stack/Info/InfoBox/ChipRow"]
+layout_mode = 2
+theme_type_variation = &"Chip"
+
+[node name="SurfaceLabel" type="Label" parent="SafeArea/Page/CardRow/CardCanyon/Body/Stack/Info/InfoBox/ChipRow/SurfaceChip"]
+layout_mode = 2
+theme_type_variation = &"ChipLabel"
+text = "LOOSE GRAVEL"
+
+[node name="WeatherChip" type="PanelContainer" parent="SafeArea/Page/CardRow/CardCanyon/Body/Stack/Info/InfoBox/ChipRow"]
+layout_mode = 2
+theme_type_variation = &"ChipAmber"
+
+[node name="WeatherLabel" type="Label" parent="SafeArea/Page/CardRow/CardCanyon/Body/Stack/Info/InfoBox/ChipRow/WeatherChip"]
+layout_mode = 2
+theme_type_variation = &"ChipLabelAmber"
+text = "CLEAR / DUST"
+
+[node name="StatRow" type="HBoxContainer" parent="SafeArea/Page/CardRow/CardCanyon/Body/Stack/Info/InfoBox"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="LengthBlock" type="VBoxContainer" parent="SafeArea/Page/CardRow/CardCanyon/Body/Stack/Info/InfoBox/StatRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="LengthKicker" type="Label" parent="SafeArea/Page/CardRow/CardCanyon/Body/Stack/Info/InfoBox/StatRow/LengthBlock"]
+layout_mode = 2
+theme_type_variation = &"Kicker"
+text = "DISTANCE"
+
+[node name="LengthValue" type="Label" parent="SafeArea/Page/CardRow/CardCanyon/Body/Stack/Info/InfoBox/StatRow/LengthBlock"]
+layout_mode = 2
+theme_type_variation = &"Mono"
+text = "9.7 KM"
+
+[node name="GripBlock" type="VBoxContainer" parent="SafeArea/Page/CardRow/CardCanyon/Body/Stack/Info/InfoBox/StatRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="GripKicker" type="Label" parent="SafeArea/Page/CardRow/CardCanyon/Body/Stack/Info/InfoBox/StatRow/GripBlock"]
+layout_mode = 2
+theme_type_variation = &"Kicker"
+text = "SURFACE GRIP"
+
+[node name="GripValue" type="Label" parent="SafeArea/Page/CardRow/CardCanyon/Body/Stack/Info/InfoBox/StatRow/GripBlock"]
+layout_mode = 2
+theme_type_variation = &"Mono"
+text = "66%"
+
+[node name="GripBar" type="ProgressBar" parent="SafeArea/Page/CardRow/CardCanyon/Body/Stack/Info/InfoBox"]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+theme_type_variation = &"GripBar"
+value = 66.0
+show_percentage = false
+
+[node name="RowSpacer" type="Control" parent="SafeArea/Page/CardRow/CardCanyon/Body/Stack/Info/InfoBox"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MedalRule" type="HSeparator" parent="SafeArea/Page/CardRow/CardCanyon/Body/Stack/Info/InfoBox"]
+layout_mode = 2
+
+[node name="MedalList" type="VBoxContainer" parent="SafeArea/Page/CardRow/CardCanyon/Body/Stack/Info/InfoBox"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="CardAlpine" type="Button" parent="SafeArea/Page/CardRow"]
+custom_minimum_size = Vector2(400, 460)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 2
+theme_type_variation = &"CardButton"
+
+[node name="Body" type="MarginContainer" parent="SafeArea/Page/CardRow/CardAlpine"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Stack" type="VBoxContainer" parent="SafeArea/Page/CardRow/CardAlpine/Body"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Art" type="Control" parent="SafeArea/Page/CardRow/CardAlpine/Body/Stack"]
+clip_contents = true
+custom_minimum_size = Vector2(0, 248)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("3_biome")
+biome = 2
+
+[node name="ArtLabels" type="VBoxContainer" parent="SafeArea/Page/CardRow/CardAlpine/Body/Stack/Art"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -96.0
+offset_right = -20.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 2
+
+[node name="BiomeKicker" type="Label" parent="SafeArea/Page/CardRow/CardAlpine/Body/Stack/Art/ArtLabels"]
+layout_mode = 2
+theme_type_variation = &"KickerAmber"
+text = "ALPINE SNOW"
+
+[node name="StageName" type="Label" parent="SafeArea/Page/CardRow/CardAlpine/Body/Stack/Art/ArtLabels"]
+layout_mode = 2
+theme_type_variation = &"H4"
+text = "ALPINE SNOW PEAK"
+
+[node name="Region" type="Label" parent="SafeArea/Page/CardRow/CardAlpine/Body/Stack/Art/ArtLabels"]
+layout_mode = 2
+theme_type_variation = &"Micro"
+text = "VALAIS · SWITZERLAND"
+
+[node name="Info" type="MarginContainer" parent="SafeArea/Page/CardRow/CardAlpine/Body/Stack"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 18
+
+[node name="InfoBox" type="VBoxContainer" parent="SafeArea/Page/CardRow/CardAlpine/Body/Stack/Info"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ChipRow" type="HBoxContainer" parent="SafeArea/Page/CardRow/CardAlpine/Body/Stack/Info/InfoBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SurfaceChip" type="PanelContainer" parent="SafeArea/Page/CardRow/CardAlpine/Body/Stack/Info/InfoBox/ChipRow"]
+layout_mode = 2
+theme_type_variation = &"Chip"
+
+[node name="SurfaceLabel" type="Label" parent="SafeArea/Page/CardRow/CardAlpine/Body/Stack/Info/InfoBox/ChipRow/SurfaceChip"]
+layout_mode = 2
+theme_type_variation = &"ChipLabel"
+text = "ICE / SNOW"
+
+[node name="WeatherChip" type="PanelContainer" parent="SafeArea/Page/CardRow/CardAlpine/Body/Stack/Info/InfoBox/ChipRow"]
+layout_mode = 2
+theme_type_variation = &"ChipTeal"
+
+[node name="WeatherLabel" type="Label" parent="SafeArea/Page/CardRow/CardAlpine/Body/Stack/Info/InfoBox/ChipRow/WeatherChip"]
+layout_mode = 2
+theme_type_variation = &"ChipLabelTeal"
+text = "SNOW · -8°C"
+
+[node name="StatRow" type="HBoxContainer" parent="SafeArea/Page/CardRow/CardAlpine/Body/Stack/Info/InfoBox"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="LengthBlock" type="VBoxContainer" parent="SafeArea/Page/CardRow/CardAlpine/Body/Stack/Info/InfoBox/StatRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="LengthKicker" type="Label" parent="SafeArea/Page/CardRow/CardAlpine/Body/Stack/Info/InfoBox/StatRow/LengthBlock"]
+layout_mode = 2
+theme_type_variation = &"Kicker"
+text = "DISTANCE"
+
+[node name="LengthValue" type="Label" parent="SafeArea/Page/CardRow/CardAlpine/Body/Stack/Info/InfoBox/StatRow/LengthBlock"]
+layout_mode = 2
+theme_type_variation = &"Mono"
+text = "11.2 KM"
+
+[node name="GripBlock" type="VBoxContainer" parent="SafeArea/Page/CardRow/CardAlpine/Body/Stack/Info/InfoBox/StatRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="GripKicker" type="Label" parent="SafeArea/Page/CardRow/CardAlpine/Body/Stack/Info/InfoBox/StatRow/GripBlock"]
+layout_mode = 2
+theme_type_variation = &"Kicker"
+text = "SURFACE GRIP"
+
+[node name="GripValue" type="Label" parent="SafeArea/Page/CardRow/CardAlpine/Body/Stack/Info/InfoBox/StatRow/GripBlock"]
+layout_mode = 2
+theme_type_variation = &"Mono"
+text = "42%"
+
+[node name="GripBar" type="ProgressBar" parent="SafeArea/Page/CardRow/CardAlpine/Body/Stack/Info/InfoBox"]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+theme_type_variation = &"GripBar"
+value = 42.0
+show_percentage = false
+
+[node name="RowSpacer" type="Control" parent="SafeArea/Page/CardRow/CardAlpine/Body/Stack/Info/InfoBox"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MedalRule" type="HSeparator" parent="SafeArea/Page/CardRow/CardAlpine/Body/Stack/Info/InfoBox"]
+layout_mode = 2
+
+[node name="MedalList" type="VBoxContainer" parent="SafeArea/Page/CardRow/CardAlpine/Body/Stack/Info/InfoBox"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="BottomBar" type="HBoxContainer" parent="SafeArea/Page"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="SelectionBlock" type="VBoxContainer" parent="SafeArea/Page/BottomBar"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="SelectionKicker" type="Label" parent="SafeArea/Page/BottomBar/SelectionBlock"]
+layout_mode = 2
+theme_type_variation = &"Kicker"
+text = "SELECTED RALLY"
+
+[node name="SelectionInfo" type="Label" parent="SafeArea/Page/BottomBar/SelectionBlock"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"H4"
+text = "NORDIC PINE FOREST"
+
+[node name="SelectionBest" type="Label" parent="SafeArea/Page/BottomBar/SelectionBlock"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Micro"
+text = "PB 08:47.512"
+
+[node name="BottomSpacer" type="Control" parent="SafeArea/Page/BottomBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="StartButton" type="Button" parent="SafeArea/Page/BottomBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 58)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"PrimaryButton"
+text = "START STAGE"

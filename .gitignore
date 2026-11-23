@@ -1,0 +1,14 @@
+# Godot editor cache and imported resources
+.godot/
+
+# Local engine binary and launchers' target (127 MB, not project source)
+tools/
+
+# QA render captures and throwaway harness output
+screenshots/
+_shot/
+
+# Freebuff workspace metadata
+.freebuff/
+
+*.import

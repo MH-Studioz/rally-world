@@ -1,0 +1,39 @@
+; Engine configuration file.
+; Rally World — UI system
+; Generated for Godot 4.x (Forward+). UI is authored against a 1920x1080
+; design space and scales with display/window/stretch/mode = canvas_items.
+
+config_version=5
+
+[application]
+
+config/name="Rally World"
+config/description="Rally World — 3D rally racing UI system (Rally Telemetry theme)."
+run/main_scene="res://ui/main_menu.tscn"
+config/features=PackedStringArray("4.3", "Forward Plus")
+
+[autoload]
+
+ThemeManager="*res://theme/theme_manager.gd"
+Rally="*res://game/rally_state.gd"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/window_width_override=1600
+window/size/window_height_override=900
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/vsync/vsync_mode=1
+
+[gui]
+
+theme/default_font_multichannel_signed_distance_field=true
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+environment/defaults/default_clear_color=Color(0.0588235, 0.0901961, 0.164706, 1)
+anti_aliasing/quality/msaa_3d=1
+textures/default_filters/use_nearest_mipmap_filter=false
