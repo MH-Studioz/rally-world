@@ -52,6 +52,18 @@ func _ready() -> void:
 	Rally.service_repair()
 	_expect("service repair", Rally.stage_damage, 0.0, 0.001)
 
+	# 7. The results screen actually offers the repair and it clears the carry.
+	Rally.set_stage_damage(35.0)
+	var overlay := load("res://ui/stage_complete.tscn").instantiate() as StageCompleteScreen
+	add_child(overlay)
+	await get_tree().process_frame
+	overlay.show_result(Rally.make_result(18.2, [6.0, 6.1, 6.1], 180.0))
+	_expect_true("results shows service park", overlay.service_row.visible)
+	_expect_true("repair available", not overlay.repair_button.disabled)
+	overlay._repair()
+	_expect("repair button clears damage", Rally.stage_damage, 0.0, 0.001)
+	_expect_true("repair disabled afterwards", overlay.repair_button.disabled)
+
 	print("")
 	print("DAMAGE  hits to rebuild at 60 m/s: %d" % ceili(100.0 / 3.6))
 	if _fails.is_empty():
@@ -61,6 +73,12 @@ func _ready() -> void:
 			print("DAMAGE_FAIL  " + failure)
 		print("DAMAGE_FAILURES %d" % _fails.size())
 	get_tree().quit(1 if not _fails.is_empty() else 0)
+
+
+func _expect_true(label: String, value: bool) -> void:
+	print("  %-28s %7s                  %s" % [label, str(value), "ok" if value else "FAIL"])
+	if not value:
+		_fails.append(label)
 
 
 func _expect(label: String, actual: float, wanted: float, tolerance: float) -> void:
