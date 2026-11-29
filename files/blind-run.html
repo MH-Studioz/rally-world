@@ -106,6 +106,23 @@
     font-size:clamp(11.5px,1.28vw,14px);line-height:1.45;max-width:60em}
   .how li:before{content:counter(n);position:absolute;left:0;top:.1em;font-family:var(--mono);
     font-size:10px;font-weight:600;color:var(--red)}
+  .courses{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(16,22,25,.3);
+    border:1px solid rgba(16,22,25,.3);margin-top:14px}
+  .course{position:relative;background:rgba(219,227,232,.96);border:0;text-align:left;cursor:pointer;
+    padding:10px 12px 12px;font-family:var(--sans);color:var(--ink);min-width:0}
+  .course:hover{background:#e9eff3}
+  .course .no{display:flex;justify-content:space-between;gap:6px;font-family:var(--mono);
+    font-size:8.5px;letter-spacing:.18em;font-weight:600;opacity:.6;white-space:nowrap}
+  .course .nm{font-weight:800;text-transform:uppercase;letter-spacing:-.02em;line-height:1;
+    font-size:clamp(15px,1.7vw,21px);margin-top:6px}
+  .course .mt{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;opacity:.64;
+    margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .course .bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red);
+    transform:scaleX(0);transform-origin:left;transition:transform .18s ease}
+  .course.sel{background:var(--ink)}
+  .course.sel .nm{color:var(--snow)}
+  .course.sel .no,.course.sel .mt{color:var(--paper);opacity:.66}
+  .course.sel .bar{transform:scaleX(1)}
   .actions{display:flex;gap:10px;margin-top:clamp(14px,2.4vh,24px);flex-wrap:wrap}
   .btn{font-family:var(--mono);font-size:clamp(10px,1.15vw,12px);letter-spacing:.14em;font-weight:600;
     text-transform:uppercase;background:var(--ink);color:var(--snow);border:1px solid var(--ink);
@@ -127,6 +144,7 @@
   .missedLine{font-family:var(--mono);font-size:11px;letter-spacing:.1em;opacity:.7;margin-top:10px}
   @media(max-width:900px){.navTag{display:none}}
   @media(max-width:620px){.ctrlGrid{grid-template-columns:1fr}.rGrid{grid-template-columns:1fr 1fr}
+    .courses{grid-template-columns:1fr}.course .mt{white-space:normal}
     .stat:nth-child(3){display:none}}
   @media(max-height:620px){h1{font-size:clamp(38px,7vw,64px)}.sheet{padding:14px 18px}
     .how li{margin:3px 0}.rule{margin:9px 0}.actions{margin-top:10px}}
@@ -186,37 +204,38 @@
       <footer class="navFoot">
         <div class="stat"><div class="k">SPEED</div><div class="v"><span id="nSpeed">0</span><small>km/h</small></div></div>
         <div class="stat"><div class="k" id="nGateLabel">TO GATE 1</div><div class="v"><span id="nDist">0</span><small>m</small></div></div>
-        <div class="stat"><div class="k">GATES</div><div class="v"><span id="nGates">0</span><small>/ 6</small></div></div>
+        <div class="stat"><div class="k">GATES</div><div class="v"><span id="nGates">0</span><small id="nTotal">/ 8</small></div></div>
       </footer>
     </section>
   </div>
 
   <div id="titleScreen" class="screen">
     <div class="sheet">
-      <div class="kicker"><span>FALL LINE · A WHITEOUT DESCENT</span><span>TWO PLAYERS · ONE KEYBOARD</span></div>
+      <div class="kicker"><span id="tCourse">FALL LINE · A WHITEOUT DESCENT</span><span>TWO PLAYERS · ONE KEYBOARD</span></div>
       <h1>BLIND <span>RUN</span></h1>
       <p class="tagline">&ldquo;You go. They see. Don&rsquo;t stop.&rdquo;</p>
       <div class="rule"></div>
       <div class="ctrlGrid">
         <div class="ctrl"><div class="who">SKIER — LEFT SCREEN</div><div class="what"><kbd>A</kbd><kbd>D</kbd> steer &middot; <kbd>W</kbd> tuck &middot; <kbd>S</kbd> brake. You see about fifteen metres.</div></div>
-        <div class="ctrl"><div class="who">NAVIGATOR — RIGHT SCREEN</div><div class="what">Watch the map. Call the line out loud. Six gates, in order.</div></div>
+        <div class="ctrl"><div class="who">NAVIGATOR — RIGHT SCREEN</div><div class="what">Watch the map. Call the line out loud. Every gate, in order.</div></div>
       </div>
+      <div class="courses" id="courseList"></div>
       <ol class="how">
-        <li>The fog eats everything past about 15&nbsp;m. The map sees all of it: gates, trees, the jump, the cliff edges.</li>
-        <li>Talk them down. Crash and you lose seconds; miss a gate and it costs five. Finish inside 2:15.</li>
-        <li>One keyboard, two views, no markers. Solo mode adds a synthetic navigator that is only almost right.</li>
+        <li>The fog eats everything past about 15&nbsp;m. The map sees all of it: gates, trees, rocks, the jump, the cliff edges.</li>
+        <li>Talk them down. A crash is a real tumble that costs you seconds; miss a gate and it costs five. Every descent has its own clock.</li>
+        <li>One keyboard, two views, no markers. Solo mode adds a synthetic navigator with a clean line and no map.</li>
       </ol>
       <div class="actions">
         <button class="btn" id="btnCoop">Two players &mdash; Enter</button>
         <button class="btn ghost" id="btnSolo">Solo &mdash; auto-nav</button>
       </div>
-      <div class="footNote"><span>ENTER two players &middot; 2 solo &middot; M mute</span><span>PAR 1:35 &middot; TIME LIMIT 2:15</span></div>
+      <div class="footNote"><span id="tKeys">1&ndash;3 course &middot; ENTER two players &middot; S solo &middot; M mute</span><span id="tMeta">PAR 1:26 &middot; LIMIT 1:52</span></div>
     </div>
   </div>
 
   <div id="resultScreen" class="screen hidden">
     <div class="sheet">
-      <div class="kicker"><span>FALL LINE · RUN REPORT</span><span id="rMode">TWO PLAYERS</span></div>
+      <div class="kicker"><span id="rKicker">FALL LINE · RUN REPORT</span><span id="rMode">TWO PLAYERS</span></div>
       <h2 id="rTitle">RUN COMPLETE</h2>
       <div class="gradeLine"><div class="grade" id="rGrade">A</div><div class="verdict" id="rVerdict">STRONG DESCENT</div></div>
       <div class="rGrid">
@@ -283,22 +302,46 @@
   /* ============================================================
      COURSE / PALETTE
   ============================================================ */
-  var FINISH_Z = 1560;
-  var ZMAX = 1750;
-  var TIME_LIMIT = 135;
-  var PAR = 95;
-  var GATES = [
-    { n: 1, z: 110, x: 0, half: 13 },
-    { n: 2, z: 372, x: -15, half: 6.5 },
-    { n: 3, z: 560, x: 17, half: 6 },
-    { n: 4, z: 690, x: -20, half: 6 },
-    { n: 5, z: 1225, x: -8, half: 6.5 },
-    { n: 6, z: 1410, x: 12, half: 6 }
-  ];
-  var GAPS = [
-    { x: -24, w: 10 },
-    { x: 4, w: 12 },
-    { x: 30, w: 9 }
+  var COURSES = [
+    {
+      id: 'fall', num: '01', name: 'FALL LINE', sub: 'THE CLASSIC WHITEOUT', rank: 'II',
+      seed: 20261128, zmax: 1780, finishZ: 1560, timeLimit: 94, par: 74,
+      width: [44, 8, 5], chutes: [],
+      grade: [[0, .30], [90, .30], [160, .24], [260, .30], [350, .35], [440, .50],
+        [560, .54], [700, .58], [780, .62], [820, .34], [900, .30], [1000, .34],
+        [1150, .30], [1300, .26], [1430, .20], [1520, .12], [1600, .06], [1780, .04]],
+      jumpZ: 806,
+      gateStart: 118, gateEnd: 1432, gates: 10, gateWide: 8.5, gateTight: 4.2,
+      gateSwing: 3.4, curveAmp: 24, curveFreq: 2.4,
+      bands: [{ z0: 958, z1: 1148, stepZ: 7.4, stepX: 6.6 }],
+      edgeTrees: 26, midTrees: 7, rocks: 44
+    },
+    {
+      id: 'chute', num: '02', name: 'THE CHUTE', sub: 'STEEP, NARROW, NO MERCY', rank: 'III',
+      seed: 771903, zmax: 1720, finishZ: 1500, timeLimit: 92, par: 74,
+      width: [31, 5.5, 3.5], chutes: [[430, 780, .62]],
+      grade: [[0, .34], [80, .36], [150, .30], [240, .40], [330, .46], [420, .64],
+        [540, .68], [660, .72], [760, .66], [820, .42], [900, .40], [1000, .48],
+        [1120, .44], [1240, .36], [1360, .26], [1450, .16], [1520, .08], [1720, .05]],
+      jumpZ: 700,
+      gateStart: 112, gateEnd: 1370, gates: 11, gateWide: 7.5, gateTight: 3.6,
+      gateSwing: 3, curveAmp: 18, curveFreq: 2.9,
+      bands: [{ z0: 900, z1: 1042, stepZ: 6.6, stepX: 5.8 }],
+      edgeTrees: 24, midTrees: 5, rocks: 58
+    },
+    {
+      id: 'timber', num: '03', name: 'TIMBER', sub: 'A KILOMETRE OF TREES', rank: 'III',
+      seed: 441208, zmax: 1900, finishZ: 1680, timeLimit: 98, par: 78,
+      width: [40, 9, 6], chutes: [[700, 860, .78]],
+      grade: [[0, .28], [100, .30], [200, .26], [300, .32], [420, .36], [520, .40],
+        [640, .44], [760, .40], [860, .34], [980, .38], [1100, .36], [1220, .40],
+        [1340, .34], [1450, .26], [1560, .18], [1650, .10], [1900, .05]],
+      jumpZ: 880,
+      gateStart: 120, gateEnd: 1560, gates: 12, gateWide: 8, gateTight: 3.9,
+      gateSwing: 3.6, curveAmp: 26, curveFreq: 2.5,
+      bands: [{ z0: 980, z1: 1122, stepZ: 7, stepX: 6.2 }, { z0: 1270, z1: 1388, stepZ: 7, stepX: 6.4 }],
+      edgeTrees: 40, midTrees: 16, rocks: 34
+    }
   ];
   var PAL = {
     ink: [16, 22, 25], ink2: [30, 40, 46],
@@ -313,148 +356,220 @@
   /* ============================================================
      TERRAIN
   ============================================================ */
-  var GRADE_KEYS = [
-    [0, .32], [80, .32], [140, .25], [220, .27], [300, .33], [400, .31],
-    [440, .50], [560, .53], [700, .56], [780, .60], [820, .34], [900, .30],
-    [1000, .34], [1150, .30], [1300, .26], [1430, .20], [1520, .12],
-    [1600, .06], [1750, .04]
-  ];
-  function gradeAt(z) {
-    if (z <= 0) return GRADE_KEYS[0][1];
-    for (var i = 1; i < GRADE_KEYS.length; i++) {
-      if (z <= GRADE_KEYS[i][0]) {
-        var a = GRADE_KEYS[i - 1], b = GRADE_KEYS[i];
-        var t = (z - a[0]) / (b[0] - a[0]);
+  /* ============================================================
+     WORLD — courses, terrain, obstacles
+  ============================================================ */
+  var WORLDS = {};
+  var WORLD = null;
+  var SKIER_R = 0.31;
+  var LINE_STEP = 4;
+
+  function gradeIn(d, z) {
+    var g = d.grade;
+    if (z <= 0) return g[0][1];
+    for (var i = 1; i < g.length; i++) {
+      if (z <= g[i][0]) {
+        var a = g[i - 1], b = g[i];
+        var t = (z - a[0]) / Math.max(1, b[0] - a[0]);
         t = t * t * (3 - 2 * t);
         return lerp(a[1], b[1], t);
       }
     }
-    return GRADE_KEYS[GRADE_KEYS.length - 1][1];
+    return g[g.length - 1][1];
   }
-  var DH = new Float32Array(ZMAX + 2);
-  (function () {
+  function featureOf(w, z) {
+    var jz = w.def.jumpZ;
     var h = 0;
-    for (var i = 0; i <= ZMAX; i++) { DH[i] = h; h += gradeAt(i + .5); }
-  })();
-  function baseH(z) {
-    z = clamp(z, 0, ZMAX - 1);
-    var i = z | 0, f = z - i;
-    return -(DH[i] + (DH[i + 1] - DH[i]) * f);
-  }
-  function featureH(z) {
-    var h = 0;
-    h += 2.45 * Math.exp(-Math.pow((z - 332) / 17, 2));
-    if (z > 778) {
-      h += 2.5 * smooth(778, 806, z) - 4.3 * smooth(806, 820, z) + 1.8 * smooth(820, 852, z);
-    }
+    h += 2.4 * Math.exp(-Math.pow((z - jz * .41) / 17, 2));
+    h += 2.5 * smooth(jz - 30, jz, z) - 4.6 * smooth(jz, jz + 15, z) + 1.9 * smooth(jz + 15, jz + 50, z);
     h += 0.22 * Math.sin(z * 0.21) + 0.11 * Math.sin(z * 0.53 + 1.7);
     return h;
   }
-  function runHalf(z) {
-    return 46 + 9 * Math.sin(z * 0.0047 + 0.6) + 5 * Math.sin(z * 0.0121 + 2.1);
+  function halfOf(w, z) {
+    var wd = w.def.width;
+    var h = wd[0] + wd[1] * Math.sin(z * 0.0047 + 0.6) + wd[2] * Math.sin(z * 0.0121 + 2.1);
+    for (var i = 0; i < w.chutes.length; i++) {
+      var c = w.chutes[i];
+      var f = smooth(c[0], c[0] + 45, z) - smooth(c[1] - 45, c[1], z);
+      h *= lerp(1, c[2], clamp(f, 0, 1));
+    }
+    return h;
   }
-  var TX = 150, TZ = ZMAX, TSX = 2, TSZ = 1;
-  var TNX = Math.floor(TX * 2 / TSX) + 1;
-  var TNZ = Math.floor(TZ / TSZ) + 1;
-  var HG = new Float32Array(TNX * TNZ);
-  (function buildTerrain() {
-    for (var iz = 0; iz < TNZ; iz++) {
-      var z = iz * TSZ;
-      var W = runHalf(z);
-      var bh = baseH(z) + featureH(z);
-      for (var ix = 0; ix < TNX; ix++) {
-        var x = -TX + ix * TSX;
-        var ax = Math.abs(x);
-        var h = bh + 0.00075 * x * x;
-        if (ax > W) {
-          var d = ax - W;
-          h -= d * 1.7 + d * d * 0.045;
-        }
-        h += 0.45 * Math.sin(x * 0.083 + z * 0.047) + 0.27 * Math.sin(x * 0.19 - z * 0.09 + 2.4);
-        h += 0.22 * Math.sin(x * 0.9 + z * 0.6) + 0.11 * Math.sin(x * 1.7 - z * 1.1 + 1.3);
-        HG[iz * TNX + ix] = h;
+  function baseOf(w, z) {
+    z = clamp(z, 0, w.zmax - 1);
+    var i = z | 0, f = z - i;
+    return -(w.dh[i] + (w.dh[i + 1] - w.dh[i]) * f);
+  }
+  function lineX(w, z) {
+    if (!w.line.length) return 0;
+    var i = clamp(Math.round(z / LINE_STEP), 0, w.line.length - 1);
+    return w.line[i];
+  }
+  function corridorHalf(w, z) {
+    var gs = w.gates;
+    if (!gs.length) return 9;
+    if (z <= gs[0].z) return gs[0].half + 1.2;
+    if (z >= gs[gs.length - 1].z) return gs[gs.length - 1].half + 1.2;
+    for (var i = 1; i < gs.length; i++) {
+      if (z <= gs[i].z) {
+        var a = gs[i - 1], b = gs[i];
+        var t = (z - a.z) / Math.max(.001, b.z - a.z);
+        t = t * t * (3 - 2 * t);
+        return lerp(a.half, b.half, t) + 1.2;
       }
     }
-  })();
+    return 8;
+  }
+
+  function buildWorld(d) {
+    var w = {
+      def: d, zmax: d.zmax, finishZ: d.finishZ, timeLimit: d.timeLimit, par: d.par,
+      gates: [], trees: [], rocks: [], line: [], chutes: d.chutes || []
+    };
+    w.dh = new Float32Array(d.zmax + 2);
+    var h = 0;
+    for (var i = 0; i <= d.zmax; i++) { w.dh[i] = h; h += gradeIn(d, i + .5); }
+
+    /* gates: a swinging line, wide at the top, tight at the bottom */
+    var R = makeRng(d.seed);
+    var lastZ = 0;
+    for (var gi = 0; gi < d.gates; gi++) {
+      var t = d.gates === 1 ? 0 : gi / (d.gates - 1);
+      var gz = d.gateStart + t * (d.gateEnd - d.gateStart);
+      if (gi > 0 && gi < d.gates - 1) gz += (R() - .5) * (d.gateEnd - d.gateStart) / d.gates * .5;
+      gz = Math.round(gz);
+      if (gi > 0 && gz < lastZ + 32) gz = lastZ + 32;
+      lastZ = gz;
+      var wob = Math.sin(t * Math.PI * d.curveFreq) * d.curveAmp * Math.sin(t * Math.PI * .9 + .35);
+      var gx = wob * (1 - .55 * t * t) + (R() - .5) * d.gateSwing;
+      if (gi === 0) gx = 0;
+      var lim = Math.max(10, halfOf(w, gz) * .56);
+      gx = clamp(gx, -lim, lim);
+      var half = lerp(d.gateWide, d.gateTight, Math.pow(t, .85)) * (.94 + R() * .12);
+      if (gi === 0) half = d.gateWide + 2.5;
+      w.gates.push({ n: gi + 1, z: gz, x: Math.round(gx * 10) / 10, half: Math.round(half * 10) / 10 });
+    }
+
+    /* the line through the gates, sampled every LINE_STEP metres */
+    var nodes = [{ x: 0, z: 0 }];
+    for (i = 0; i < w.gates.length; i++) nodes.push({ x: w.gates[i].x, z: w.gates[i].z });
+    nodes.push({ x: 0, z: d.finishZ + 60 });
+    nodes.push({ x: 0, z: d.zmax });
+    var ni = 1;
+    for (var zz = 0; zz <= d.zmax; zz += LINE_STEP) {
+      while (ni < nodes.length - 1 && nodes[ni].z <= zz) ni++;
+      var A = nodes[ni - 1], B = nodes[ni];
+      var xl;
+      if (B.z <= A.z) xl = B.x;
+      else {
+        var tt = clamp((zz - A.z) / (B.z - A.z), 0, 1);
+        tt = tt * tt * (3 - 2 * tt);
+        xl = lerp(A.x, B.x, tt);
+      }
+      w.line.push(xl);
+    }
+
+    /* terrain height grid */
+    var TX2 = 150, TSX2 = 2, TSZ2 = 1;
+    w.tx = TX2; w.tsx = TSX2; w.tsz = TSZ2;
+    w.tnx = Math.floor(TX2 * 2 / TSX2) + 1;
+    w.tnz = Math.floor(d.zmax / TSZ2) + 1;
+    w.hg = new Float32Array(w.tnx * w.tnz);
+    for (var iz = 0; iz < w.tnz; iz++) {
+      var z0 = iz * TSZ2;
+      var bh = baseOf(w, z0) + featureOf(w, z0);
+      var W0 = halfOf(w, z0);
+      for (var ix = 0; ix < w.tnx; ix++) {
+        var x0 = -TX2 + ix * TSX2;
+        var ax = Math.abs(x0);
+        var hh = bh + 0.00075 * x0 * x0;
+        if (ax > W0) { var dd = ax - W0; hh -= dd * 1.7 + dd * dd * .045; }
+        hh += 0.45 * Math.sin(x0 * 0.083 + z0 * 0.047) + 0.27 * Math.sin(x0 * 0.19 - z0 * 0.09 + 2.4);
+        hh += 0.22 * Math.sin(x0 * 0.9 + z0 * 0.6) + 0.11 * Math.sin(x0 * 1.7 - z0 * 1.1 + 1.3);
+        w.hg[iz * w.tnx + ix] = hh;
+      }
+    }
+
+    /* trees: two walls of forest with the line cut through them */
+    for (var b = 0; b < d.bands.length; b++) {
+      var bd = d.bands[b];
+      for (var bz = bd.z0; bz <= bd.z1; bz += bd.stepZ) {
+        var bw = halfOf(w, bz);
+        for (var bx = -bw + 2.5; bx < bw - 2.5; bx += bd.stepX) {
+          var jx = bx + (R() - .5) * bd.stepX * .62;
+          var jz = bz + (R() - .5) * bd.stepZ * .62;
+          if (Math.abs(jx) > halfOf(w, jz) - 2.4) continue;
+          if (Math.abs(jx - lineX(w, jz)) < corridorHalf(w, jz)) continue;
+          w.trees.push({ x: jx, z: jz, h: 6 + R() * 4.8, w: 2.2 + R() * 1.5, s: R() });
+        }
+      }
+    }
+    for (i = 0; i < d.edgeTrees; i++) {
+      var ez = 120 + R() * (d.finishZ - 210);
+      var ew = halfOf(w, ez);
+      var ex = (R() < .5 ? -1 : 1) * (ew - 5 - R() * 15);
+      if (Math.abs(ex) > ew - 2.5) continue;
+      if (Math.abs(ex - lineX(w, ez)) < corridorHalf(w, ez)) continue;
+      w.trees.push({ x: ex, z: ez, h: 5.5 + R() * 4.2, w: 2 + R() * 1.4, s: R() });
+    }
+    for (i = 0; i < d.midTrees; i++) {
+      var mz = 180 + R() * (d.finishZ - 300);
+      var mw = halfOf(w, mz);
+      var mx2 = lineX(w, mz) + (R() < .5 ? -1 : 1) * (corridorHalf(w, mz) + 1.4 + R() * 6);
+      if (Math.abs(mx2) > mw - 3) continue;
+      w.trees.push({ x: mx2, z: mz, h: 6 + R() * 4, w: 2.1 + R() * 1.3, s: R() });
+    }
+
+    /* rocks: solid, half of them sitting just off the line */
+    for (i = 0; i < d.rocks; i++) {
+      var rz = 80 + R() * (d.finishZ - 140);
+      var rw = halfOf(w, rz);
+      var rx;
+      if (R() < .55) rx = (R() < .5 ? -1 : 1) * (rw - 5.5 - R() * 15);
+      else rx = lineX(w, rz) + (R() < .5 ? -1 : 1) * (corridorHalf(w, rz) + .7 + R() * 6.5);
+      if (Math.abs(rx) > rw - 2) continue;
+      w.rocks.push({ x: rx, z: rz, s: 0.55 + R() * 1.35, a: R() * TAU });
+    }
+    return w;
+  }
+
+  function loadCourse(i) {
+    if (!WORLDS[i]) WORLDS[i] = buildWorld(COURSES[i]);
+    WORLD = WORLDS[i];
+    return WORLD;
+  }
+  loadCourse(0);
+
   function H(x, z) {
-    var fx = (clamp(x, -TX, TX - TSX) + TX) / TSX;
-    var fz = clamp(z, 0, TZ - TSZ) / TSZ;
+    var w = WORLD;
+    var fx = (clamp(x, -w.tx, w.tx - w.tsx) + w.tx) / w.tsx;
+    var fz = clamp(z, 0, w.zmax - w.tsz) / w.tsz;
     var ix = fx | 0, iz = fz | 0;
     var tx = fx - ix, tz = fz - iz;
-    var i = iz * TNX + ix;
-    var a = HG[i], b = HG[i + 1], c = HG[i + TNX], d = HG[i + TNX + 1];
+    var i = iz * w.tnx + ix;
+    var a = w.hg[i], b = w.hg[i + 1], c = w.hg[i + w.tnx], d = w.hg[i + w.tnx + 1];
     var ab = a + (b - a) * tx, cd = c + (d - c) * tx;
     return ab + (cd - ab) * tz;
   }
+  function runHalf(z) { return halfOf(WORLD, z); }
   function terrainJitter(x, z) {
     return (hash2(Math.round(x * 8), Math.round(z * 8)) - .5) * 0.24;
   }
-
-  /* ============================================================
-     TREES
-  ============================================================ */
-  var TREES = [];
-  (function buildTrees() {
-    var R = makeRng(20261128);
-    function inGap(x) {
-      for (var i = 0; i < GAPS.length; i++) {
-        if (Math.abs(x - GAPS[i].x) < GAPS[i].w / 2) return true;
-      }
-      return false;
-    }
-    var z, x, W;
-    for (z = 958; z <= 1152; z += 8.5) {
-      W = runHalf(z);
-      for (x = -W + 3; x < W - 3; x += 7.2) {
-        var jx = x + (R() - .5) * 3.6;
-        var jz = z + (R() - .5) * 3.6;
-        if (inGap(jx)) continue;
-        W = runHalf(jz);
-        if (Math.abs(jx) > W - 2) continue;
-        TREES.push({ x: jx, z: jz, h: 6 + R() * 4.8, w: 2.2 + R() * 1.5, s: R() });
-      }
-    }
-    for (var i = 0; i < 22; i++) {
-      z = 200 + R() * 700;
-      W = runHalf(z);
-      var side = R() < .5 ? -1 : 1;
-      x = side * (W - 7 - R() * 15);
-      TREES.push({ x: x, z: z, h: 5.5 + R() * 4.2, w: 2 + R() * 1.4, s: R() });
-    }
-    for (var j = 0; j < 7; j++) {
-      z = 500 + R() * 300;
-      W = runHalf(z);
-      x = (R() - .5) * 2 * (W - 16);
-      TREES.push({ x: x, z: z, h: 6 + R() * 4, w: 2.2 + R() * 1.2, s: R() });
-    }
-    for (var k = 0; k < 26; k++) {
-      z = 1180 + R() * 350;
-      W = runHalf(z);
-      x = (R() < .5 ? -1 : 1) * (W - 6 - R() * 14);
-      TREES.push({ x: x, z: z, h: 5.5 + R() * 4.5, w: 2 + R() * 1.5, s: R() });
-    }
-  })();
-  var ROCKS = [];
-  (function buildRocks() {
-    var R = makeRng(77123);
-    for (var i = 0; i < 34; i++) {
-      var z = 60 + R() * 1450;
-      if (z > 930 && z < 1180) z = 1200 + R() * 320;
-      var W = runHalf(z);
-      var x = (R() < .5 ? -1 : 1) * (W - 4 - R() * 15);
-      ROCKS.push({ x: x, z: z, s: 0.55 + R() * 1.35, a: R() * TAU });
-    }
-  })();
-  function nearTree(x, z, rad) {
-    for (var i = 0; i < TREES.length; i++) {
-      var t = TREES[i];
-      if (Math.abs(t.z - z) > 4) continue;
+  function spotClear(x, z, rad) {
+    for (var i = 0; i < WORLD.trees.length; i++) {
+      var t = WORLD.trees[i];
+      if (Math.abs(t.z - z) > rad + 3) continue;
       var dx = t.x - x, dz = t.z - z;
-      if (dx * dx + dz * dz < rad * rad) return t;
+      if (dx * dx + dz * dz < (rad + .55) * (rad + .55)) return false;
     }
-    return null;
+    for (i = 0; i < WORLD.rocks.length; i++) {
+      var r = WORLD.rocks[i];
+      if (Math.abs(r.z - z) > rad + 3) continue;
+      var rx = r.x - x, rz = r.z - z;
+      if (rx * rx + rz * rz < (rad + r.s * .6) * (rad + r.s * .6)) return false;
+    }
+    return true;
   }
-  function clearSpot(x, z, rad) { return !nearTree(x, z, rad); }
 
   /* ============================================================
      AUDIO (procedural)
@@ -580,21 +695,25 @@
     rTitle: $('#rTitle'), rGrade: $('#rGrade'), rVerdict: $('#rVerdict'),
     rTime: $('#rTime'), rGates: $('#rGates'), rCrashes: $('#rCrashes'),
     rTop: $('#rTop'), rMissed: $('#rMissed'), rMode: $('#rMode'), rFoot: $('#rFoot'),
+    rKicker: $('#rKicker'), tCourse: $('#tCourse'), tMeta: $('#tMeta'),
+    nTotal: $('#nTotal'), courseList: $('#courseList'),
     rpCalls: $('#rpCalls'), rpTime: $('#rpTime'), rpGates: $('#rpGates'),
     rpBar: $('#rpBar'), rpSpeed: $('#rpSpeed'), rpMode: $('#rpMode'), rpEnd: $('#rpEnd'),
     btnCoop: $('#btnCoop'), btnSolo: $('#btnSolo'), btnReplay: $('#btnReplay'),
     btnAgain: $('#btnAgain'), btnMenu: $('#btnMenu')
   };
   var CHIPS = [];
-  (function buildChips() {
-    for (var i = 0; i < 6; i++) {
+  function buildChips(n) {
+    el.chips.innerHTML = '';
+    CHIPS = [];
+    for (var i = 0; i < n; i++) {
       var d = document.createElement('div');
       d.className = 'chip';
       d.textContent = String(i + 1);
       el.chips.appendChild(d);
       CHIPS.push(d);
     }
-  })();
+  }
 
   /* ============================================================
      STATE
@@ -602,6 +721,7 @@
   var game = {
     mode: 'title',
     play: 'coop',
+    course: 0,
     flashToken: 0,
     lastCall: 0
   };
@@ -627,12 +747,16 @@
       vy: 0, gy: 0, vGround: 0, grounded: true, air: 0,
       steer: 0, tuck: false, brake: false,
       crashed: false, crashT: 0, crashes: 0, crashKind: '',
+      vx: 0, vz: 0, tumbleSpin: 0, edgeT: 0,
+      safeX: 0, safeZ: 0, safeT: 0,
       gate: 0, hit: 0, missed: [], pen: 0,
       started: false, finished: false, finishT: 0, ended: false,
       time: 0, top: 0, shake: 0, stuckT: 0, ev: []
     };
     st.y = H(st.x, st.z);
     st.gy = st.y;
+    st.safeX = st.x;
+    st.safeZ = st.z;
     return st;
   }
   function resetSkier(st, x, z) {
@@ -658,58 +782,166 @@
   function say(text, delay) {
     addCall(text, delay);
   }
-  function triggerCrash(st, kind) {
+  /* ---------- crashes: momentum, contact, tumble ---------- */
+  function startTumble(st, vx, vz, impact, kind) {
     if (st.crashed) return;
     st.crashed = true;
     st.crashKind = kind;
     st.crashT = 0;
     st.crashes++;
-    st.speed = Math.min(st.speed, kind === 'cliff' ? 6 : 9);
-    st.vy = 0;
-    st.ev.push({ t: 'crash', kind: kind });
+    st.edgeT = 0;
+    st.vx = vx;
+    st.vz = vz;
+    st.speed = Math.hypot(vx, vz);
+    st.tumbleSpin = (Math.random() < .5 ? -1 : 1) * clamp(3.6 + impact * .5, 3.6, 13);
+    st.vy = clamp(impact * .16, .7, 3.2);
+    st.grounded = false;
+    st.air = 0;
+    st.shake = 1;
+    st.ev.push({ t: 'crash', kind: kind, v: impact });
   }
-  function corridorClear(x, z, len, rad) {
-    for (var i = 0; i <= len; i += 2.5) {
-      if (!clearSpot(x, z + i, rad)) return false;
+  function bump(st, ox, oz, orad, kind, solid) {
+    var sy = Math.sin(st.heading), cy = Math.cos(st.heading);
+    for (var k = -1; k <= 1; k++) {
+      var px = st.x + sy * k * 0.42, pz = st.z + cy * k * 0.42;
+      var dx = px - ox, dz = pz - oz;
+      var rr = orad + SKIER_R;
+      var d2 = dx * dx + dz * dz;
+      if (d2 >= rr * rr) continue;
+      var d = Math.sqrt(d2) || .001;
+      var nx = dx / d, nz = dz / d;
+      st.x += nx * (rr - d);
+      st.z += nz * (rr - d);
+      var vx = Math.sin(st.heading) * st.speed;
+      var vz = Math.cos(st.heading) * st.speed;
+      var vn = vx * nx + vz * nz;
+      var hard = -vn;
+      var sp = Math.hypot(vx, vz);
+      var tx = vx - vn * nx, tz = vz - vn * nz;
+      if (solid && (hard > 2.4 || sp > 10.5)) {
+        startTumble(st,
+          tx * .5 + nx * Math.max(1.6, hard * .32),
+          tz * .5 + nz * Math.max(1.6, hard * .32), hard, kind);
+        return true;
+      }
+      var nsp = Math.hypot(tx, tz) * .68;
+      st.speed = Math.max(1.6, nsp);
+      if (nsp > 1.8) st.heading = Math.atan2(tx, tz);
+      st.shake = Math.max(st.shake, .4);
+      st.ev.push({ t: 'scrape', kind: kind });
+      return false;
     }
-    return true;
+    return false;
+  }
+  function slideBounce(st) {
+    var rad = .42;
+    for (var i = 0; i < WORLD.trees.length; i++) {
+      var t = WORLD.trees[i];
+      if (Math.abs(t.z - st.z) > 3) continue;
+      var dx = st.x - t.x, dz = st.z - t.z;
+      var rr = rad + .38 + t.w * .045;
+      var d2 = dx * dx + dz * dz;
+      if (d2 >= rr * rr) continue;
+      var d = Math.sqrt(d2) || .001, nx = dx / d, nz = dz / d;
+      st.x = t.x + nx * rr;
+      st.z = t.z + nz * rr;
+      var vn = st.vx * nx + st.vz * nz;
+      if (vn < 0) { st.vx -= 1.6 * vn * nx; st.vz -= 1.6 * vn * nz; st.tumbleSpin *= .82; }
+    }
+    for (i = 0; i < WORLD.rocks.length; i++) {
+      var r = WORLD.rocks[i];
+      if (Math.abs(r.z - st.z) > 3) continue;
+      var rx = st.x - r.x, rz = st.z - r.z;
+      var rr2 = rad + r.s * .55;
+      var rd2 = rx * rx + rz * rz;
+      if (rd2 >= rr2 * rr2) continue;
+      var rd = Math.sqrt(rd2) || .001, rnx = rx / rd, rnz = rz / rd;
+      st.x = r.x + rnx * rr2;
+      st.z = r.z + rnz * rr2;
+      var rvn = st.vx * rnx + st.vz * rnz;
+      if (rvn < 0) { st.vx -= 1.5 * rvn * rnx; st.vz -= 1.5 * rvn * rnz; }
+    }
+  }
+  function collideObstacles(st) {
+    if (st.crashed) return false;
+    var gy = H(st.x, st.z);
+    var air = st.y - gy;
+    for (var i = 0; i < WORLD.trees.length; i++) {
+      var t = WORLD.trees[i];
+      if (Math.abs(t.z - st.z) > 3.4) continue;
+      if (air > 1.1) continue;
+      if (bump(st, t.x, t.z, .34 + t.w * .045, 'tree', true)) return true;
+    }
+    for (i = 0; i < WORLD.rocks.length; i++) {
+      var r = WORLD.rocks[i];
+      if (Math.abs(r.z - st.z) > 3) continue;
+      if (air > r.s * 1.05) continue;
+      if (bump(st, r.x, r.z, r.s * .55, 'rock', true)) return true;
+    }
+    for (i = 0; i < WORLD.gates.length; i++) {
+      var g = WORLD.gates[i];
+      if (Math.abs(g.z - st.z) > 2.3) continue;
+      if (bump(st, g.x - g.half, g.z, .2, 'pole', true)) return true;
+      if (bump(st, g.x + g.half, g.z, .2, 'pole', true)) return true;
+    }
+    return false;
   }
   function respawn(st) {
-    var baseZ = Math.max(2, st.z - 6.5);
-    var sx = clamp(st.x, -runHalf(baseZ) + 4, runHalf(baseZ) - 4);
-    var bx = sx, bz = baseZ, found = false;
-    for (var back = 0; back <= 3 && !found; back++) {
-      bz = Math.max(2, baseZ - back * 9);
-      var lim = runHalf(bz) - 3.5;
-      for (var d = 0; d <= 17 && !found; d += 1.7) {
-        var offs = d === 0 ? [0] : [d, -d];
-        for (var s = 0; s < offs.length; s++) {
-          var tx = clamp(sx + offs[s], -lim, lim);
-          if (corridorClear(tx, bz, 15, 1.5)) { bx = tx; found = true; break; }
+    var z = clamp(st.safeZ || st.z - 8, 4, WORLD.finishZ - 8);
+    var x = lineX(WORLD, z), found = false;
+    for (var back = 0; back < 7 && !found; back++) {
+      var zz = Math.max(4, z - back * 7);
+      var lx = lineX(WORLD, zz);
+      for (var off = 0; off <= 12 && !found; off += 2) {
+        var cands = off === 0 ? [lx] : [lx + off, lx - off];
+        for (var c = 0; c < cands.length; c++) {
+          var cx = clamp(cands[c], -runHalf(zz) + 3, runHalf(zz) - 3);
+          if (!found && spotClear(cx, zz, 1.5)) { x = cx; z = zz; found = true; }
         }
       }
     }
-    var x = bx, z = bz;
     st.x = x;
     st.z = z;
-    st.heading = clamp(st.heading * 0.25, -0.3, 0.3);
-    st.speed = 4.2;
+    st.heading = clamp(Math.atan2(lineX(WORLD, z + 14) - x, 14), -.5, .5);
+    st.speed = 3.4;
+    st.vx = 0; st.vz = 0;
     st.vy = 0;
     st.grounded = true;
+    st.air = 0;
     st.gy = H(st.x, st.z);
     st.vGround = 0;
+    st.edgeT = 0;
+    st.tumbleSpin = 0;
     primeVertical(st);
     st.crashed = false;
     st.crashT = 0;
+    st.safeX = st.x; st.safeZ = st.z; st.safeT = 0;
     st.ev.push({ t: 'respawn' });
+  }
+  function recover(st) {
+    st.crashed = false;
+    st.crashT = 0;
+    st.tumbleSpin = 0;
+    st.vx = 0; st.vz = 0;
+    st.vy = 0;
+    st.grounded = true;
+    st.air = 0;
+    st.edgeT = 0;
+    if (!spotClear(st.x, st.z, 1.1)) st.x = lineX(WORLD, st.z);
+    st.heading = clamp(Math.atan2(lineX(WORLD, st.z + 14) - st.x, 14), -.65, .65);
+    st.speed = 3.0;
+    st.stuckT = 0;
+    st.ev.push({ t: 'up' });
   }
   function land(st) {
     var impact = -st.vy;
     st.ev.push({ t: 'land', v: impact });
     st.shake = Math.max(st.shake, clamp(impact / 18, 0, .8));
     var sideways = Math.abs(st.heading);
-    if (st.air > 0.32 && sideways > 0.52) triggerCrash(st, 'landing');
-    else if (impact > 17 && sideways > 0.34) triggerCrash(st, 'landing');
+    if ((st.air > .5 && sideways > .62) || (impact > 21 && sideways > .42)) {
+      var vx = Math.sin(st.heading) * st.speed, vz = Math.cos(st.heading) * st.speed;
+      startTumble(st, vx, vz, impact * .5, 'landing');
+    }
     st.air = 0;
     st.grounded = true;
   }
@@ -730,18 +962,44 @@
       return;
     }
     st.time += dt;
-    if (st.time >= TIME_LIMIT) {
-      st.time = TIME_LIMIT;
+    if (st.time >= WORLD.timeLimit) {
+      st.time = WORLD.timeLimit;
       st.ended = 'timeout';
       return;
     }
     if (st.crashed) {
       st.crashT += dt;
-      st.speed = Math.max(0, st.speed - 24 * dt);
-      st.x += Math.sin(st.heading) * st.speed * dt;
-      st.z += Math.cos(st.heading) * st.speed * dt;
-      st.y = H(st.x, st.z) + Math.max(0, .55 - st.crashT * .55);
-      if (st.crashT > 1.25) respawn(st);
+      st.vy -= 12.5 * dt;
+      st.y += st.vy * dt;
+      st.x += st.vx * dt;
+      st.z += st.vz * dt;
+      var cgy = H(st.x, st.z);
+      if (st.y <= cgy) {
+        st.y = cgy;
+        st.grounded = true;
+        if (st.vy < -2.4) {
+          st.vy = -st.vy * .26;
+          st.shake = .6;
+          sfx.thump(-st.vy * 2.4);
+          st.tumbleSpin *= .87;
+        } else st.vy = 0;
+        var gxp = (H(st.x + .8, st.z) - H(st.x - .8, st.z)) / 1.6;
+        var gzp = (H(st.x, st.z + .8) - H(st.x, st.z - .8)) / 1.6;
+        st.vx -= gxp * 26 * dt;
+        st.vz -= gzp * 26 * dt;
+        var csp = Math.hypot(st.vx, st.vz);
+        if (csp > .01) {
+          var cns = Math.max(0, csp - (3.4 + csp * .7) * dt);
+          st.vx *= cns / csp;
+          st.vz *= cns / csp;
+        }
+      } else st.grounded = false;
+      slideBounce(st);
+      st.speed = Math.hypot(st.vx, st.vz);
+      if (st.z < 0) { st.z = 0; st.vx = Math.max(.4, st.vx); }
+      if (Math.abs(st.x) > runHalf(st.z) - .2) st.edgeT += dt;
+      if (st.edgeT > 1.5 || st.z > WORLD.finishZ + 40) { respawn(st); return; }
+      if (st.crashT > 3.2 || (st.crashT > 1.9 && st.speed < 2.3)) recover(st);
       return;
     }
 
@@ -755,14 +1013,14 @@
     if (st.brake) turn *= 1.32;
     if (st.grounded) st.heading += st.steer * turn * dt;
     else st.heading += st.steer * turn * 0.35 * dt;
-    st.heading = clamp(st.heading, -1.28, 1.28);
+    st.heading = clamp(st.heading, -1.24, 1.24);
 
     var dx = Math.sin(st.heading), dz = Math.cos(st.heading);
     st.prevZ = st.z;
     var ahead = 2.2;
     var slope = (H(st.x, st.z) - H(st.x + dx * ahead, st.z + dz * ahead)) / ahead;
     var acc = 9.8 * Math.max(-0.22, slope) * 0.92;
-    var k = st.tuck ? 0.0052 : 0.0084;
+    var k = st.tuck ? 0.0046 : 0.0076;
     if (st.brake) k = 0.036;
     acc -= k * st.speed * st.speed;
     acc -= Math.abs(st.steer) * (0.9 + st.speed * 0.035);
@@ -775,21 +1033,22 @@
       st.stuckT += dt;
       if (st.stuckT > 2.4) st.speed += 4 * dt;
     } else st.stuckT = 0;
-    st.speed = clamp(st.speed, 0, 38);
+    st.speed = clamp(st.speed, 0, 40);
     if (st.speed > st.top) st.top = st.speed;
 
     st.x += dx * st.speed * dt;
     st.z += dz * st.speed * dt;
     if (st.z < 0) { st.z = 0; st.speed = Math.max(st.speed, 2); }
+
+    if (collideObstacles(st)) return;
     var W = runHalf(st.z);
-    if (st.x > W + 1.2) triggerCrash(st, 'cliff');
-    else if (st.x < -W - 1.2) triggerCrash(st, 'cliff');
-    if (!st.crashed) {
-      var tr = nearTree(st.x, st.z, 1.15);
-      if (tr) triggerCrash(st, 'tree');
+    if (Math.abs(st.x) > W + 0.55) {
+      startTumble(st, dx * st.speed * 1.05, dz * st.speed * 1.05, st.speed, 'cliff');
+      return;
     }
-    if (st.crashed) return;
-    if (st.grounded && st.prevZ < 806 && st.z >= 806 && st.speed > 10) {
+
+    var jz = WORLD.def.jumpZ;
+    if (st.grounded && st.prevZ < jz && st.z >= jz && st.speed > 10) {
       st.grounded = false;
       st.air = 0;
       st.vy = 2.2 + (st.tuck ? 1.7 : 0.6);
@@ -800,17 +1059,9 @@
     var gyNew = H(st.x, st.z);
     var vG = (gyNew - st.gy) / Math.max(dt, 1e-4);
     if (st.grounded) {
-      var drop = vG - st.vGround;
-      if (drop < -7 && st.speed > 8) {
-        st.grounded = false;
-        st.air = 0;
-        st.y = gyNew + Math.max(0, st.vGround) * dt;
-        st.vy = st.vGround;
-      } else {
-        st.y = gyNew;
-        st.vy = vG;
-        st.air = 0;
-      }
+      st.y = gyNew;
+      st.vy = vG;
+      st.air = 0;
     } else {
       st.air += dt;
       st.vy -= 9.8 * dt;
@@ -825,7 +1076,12 @@
     st.vGround = vG;
     if (st.crashed) return;
 
-    var g = GATES[st.gate];
+    if (st.grounded && Math.abs(st.x) < W - 3.5) {
+      st.safeT += dt;
+      if (st.safeT > .6) { st.safeT = 0; st.safeX = st.x; st.safeZ = st.z; }
+    }
+
+    var g = WORLD.gates[st.gate];
     if (g && st.z > g.z) {
       if (Math.abs(st.x - g.x) <= g.half + 0.5) {
         st.hit++;
@@ -838,42 +1094,11 @@
       }
       st.gate++;
     }
-    if (st.z >= FINISH_Z && !st.finished) {
+    if (st.z >= WORLD.finishZ && !st.finished) {
       st.finished = true;
       st.speed = Math.min(st.speed, 22);
       st.ev.push({ t: 'finish' });
     }
-  }
-  function autoInput(st, bad) {
-    if (bad) {
-      var bt;
-      if (st.z >= 900 && st.z < 1170) bt = [15, 1170];
-      else {
-        var bg = GATES[st.gate];
-        bt = bg ? [bg.x + 16, bg.z + 8] : [0, FINISH_Z];
-      }
-      var bdx = bt[0] - st.x, bdz = Math.max(5, bt[1] - st.z);
-      var bwant = clamp(Math.atan2(bdx, bdz), -1.1, 1.1);
-      return { steer: clamp((bwant - st.heading) * 4.2, -1, 1), tuck: false, brake: false, any: true };
-    }
-    var targets = [
-      [0, 110], [-15, 372], [17, 560], [-20, 690], [0, 800], [0, 880],
-      [-24, 1000], [-24, 1120], [-8, 1225], [12, 1410], [0, 1520]
-    ];
-    var tgt = targets[targets.length - 1];
-    for (var i = 0; i < targets.length; i++) {
-      if (targets[i][1] > st.z + 14) { tgt = targets[i]; break; }
-    }
-    var dx = tgt[0] - st.x;
-    var dz = Math.max(5, tgt[1] - st.z);
-    var want = clamp(Math.atan2(dx, dz), -1.1, 1.1);
-    var dh = want - st.heading;
-    return {
-      steer: clamp(dh * 4.2, -1, 1),
-      tuck: (Math.abs(dh) < 0.16 && st.speed < 24 && st.z < 900) || (st.z > 760 && st.z < 805),
-      brake: false,
-      any: true
-    };
   }
 
   /* ============================================================
@@ -900,17 +1125,17 @@
     while (dyaw < -Math.PI) dyaw += TAU;
     c.yaw += dyaw * (1 - Math.exp(-dt * 9));
     var dx = Math.sin(c.yaw), dz = Math.cos(c.yaw);
-    if (!st.crashed) {
-      c.px = st.x - dx * 4.8;
-      c.pz = st.z - dz * 4.8;
-      var wantY = Math.max(st.y + 2.05, H(c.px, c.pz) + 1.2);
-      c.py = lerp(c.py, wantY, 1 - Math.exp(-dt * 11));
-      c.tx = st.x + dx * 7.4;
-      c.tz = st.z + dz * 7.4;
-      var gTy = H(c.tx, c.tz) + 1.5;
-      var wantTy = st.grounded ? gTy : Math.max(gTy, st.y - 2.6);
-      c.ty = lerp(c.ty, wantTy, 1 - Math.exp(-dt * 11));
-    }
+    var behind = st.crashed ? 6.6 : 4.8;
+    var aheadD = st.crashed ? 1.4 : 7.4;
+    c.px = st.x - dx * behind;
+    c.pz = st.z - dz * behind;
+    var wantY = Math.max(st.y + (st.crashed ? 2.7 : 2.05), H(c.px, c.pz) + 1.2);
+    c.py = lerp(c.py, wantY, 1 - Math.exp(-dt * (st.crashed ? 7 : 11)));
+    c.tx = st.x + dx * aheadD;
+    c.tz = st.z + dz * aheadD;
+    var gTy = H(c.tx, c.tz) + 1.5;
+    var wantTy = st.grounded ? gTy : Math.max(gTy, st.y - (st.crashed ? 1.2 : 2.6));
+    c.ty = lerp(c.ty, wantTy, 1 - Math.exp(-dt * 9));
     var sp = clamp(st.speed / 34, 0, 1.1);
     var wantFov = 58 + 12 * sp + (st.grounded ? 0 : 2.5);
     c.fov = lerp(c.fov, wantFov, 1 - Math.exp(-dt * 3));
@@ -1076,8 +1301,8 @@
     }
   }
   function addRocks(st) {
-    for (var i = 0; i < ROCKS.length; i++) {
-      var rk = ROCKS[i];
+    for (var i = 0; i < WORLD.rocks.length; i++) {
+      var rk = WORLD.rocks[i];
       if (Math.abs(rk.z - st.z) > 55 || Math.abs(rk.x - st.x) > 55) continue;
       var by = H(rk.x, rk.z);
       var cd = (rk.x - VIEW.px) * VIEW.fx + (by - VIEW.py) * VIEW.fy + (rk.z - VIEW.pz) * VIEW.fz;
@@ -1101,8 +1326,8 @@
     }
   }
   function addTrees(st) {
-    for (var i = 0; i < TREES.length; i++) {
-      var tr = TREES[i];
+    for (var i = 0; i < WORLD.trees.length; i++) {
+      var tr = WORLD.trees[i];
       var dz = Math.abs(tr.z - st.z);
       if (dz > 62) continue;
       var dx = Math.abs(tr.x - st.x);
@@ -1148,10 +1373,9 @@
       PAL.red, .34);
   }
   function addFinish(st) {
-    if (st.z < 1350) return;
-    var fz = FINISH_Z;
+    if (st.z < WORLD.finishZ - 210) return;
+    var fz = WORLD.finishZ;
     var W = runHalf(fz);
-    var px = W * 0.62;
     var bx = Math.min(24, W - 8);
     var yl = H(-bx, fz), yr = H(bx, fz);
     var h = 4.9;
@@ -1230,18 +1454,38 @@
   function addSkierModel(st) {
     var crash = st.crashed;
     var t = st.crashT;
-    var baseY = st.y + (crash ? 0.55 + Math.sin(t * 4.2) * 0.3 : 0);
+    var baseY = st.y + (crash ? 0.16 : 0);
     var crouch = st.tuck ? 1 : 0;
     var pitch = 0.02;
     var roll = -st.steer * 0.26;
     if (!st.grounded && !crash) pitch = clamp(-(st.vy || 0) * 0.035, -0.25, 0.3);
-    if (crash) { pitch = t * 8.5; roll = t * 11.5; }
-    var yaw = st.heading + (crash ? t * 2.2 : 0);
+    if (crash) {
+      var spin = st.tumbleSpin || 8;
+      pitch = t * spin;
+      roll = t * spin * .72;
+    }
+    var yaw = st.heading + (crash ? t * (st.tumbleSpin || 4) * .28 : 0);
     modelMat(yaw, pitch, roll);
     var bx = st.x, bz = st.z;
     DEPTH_BIAS = -3.4;
     addSkierBoxes(bx, baseY, bz, crouch);
     DEPTH_BIAS = 0;
+
+    // snow thrown up by the wipeout
+    if (crash) {
+      ALPHA = .72;
+      DEPTH_BIAS = -2.9;
+      for (var pi = 0; pi < 6; pi++) {
+        var pa = Math.random() * TAU;
+        var pr = .5 + Math.random() * 1.5;
+        var px2 = bx + Math.cos(pa) * pr;
+        var pz2 = bz + Math.sin(pa) * pr * .85;
+        addTri(px2 - .22, st.y + .06, pz2 - .16, px2 + .24, st.y + .06, pz2 + .18,
+          px2, st.y + .3 + Math.random() * .5, pz2, [232, 240, 245], 1.25);
+      }
+      ALPHA = 1;
+      DEPTH_BIAS = 0;
+    }
     // contact shadow
     var shy = function (px, pz) { return H(px, pz) + 0.05; };
     DEPTH_BIAS = -2.2;
@@ -1261,9 +1505,10 @@
   ============================================================ */
   function drawTris(ctx) {
     TRIS.sort(function (a, b) { return b.d - a.d; });
-    var n = Math.min(TRIS.length, 1800);
+    var n = TRIS.length;
+    var from = Math.max(0, n - 1800);
     var lastA = 1;
-    for (var i = 0; i < n; i++) {
+    for (var i = from; i < n; i++) {
       var t = TRIS[i], p = t.p, ta = t.a === undefined ? 1 : t.a;
       if (ta !== lastA) { ctx.globalAlpha = ta; lastA = ta; }
       ctx.beginPath();
@@ -1332,7 +1577,7 @@
   function drawSkierView(ctx, W, Hh, st, c, time, replayMode) {
     TRIS = [];
     VIEW.hasLamp = false;
-    var clear = smooth(1220, 1520, st.z);
+    var clear = smooth(WORLD.finishZ - 340, WORLD.finishZ - 40, st.z);
     var fogD = lerp(18, 58, clear);
     var fogCol = [
       lerp(PAL.fog[0], PAL.fogClear[0], clear),
@@ -1403,11 +1648,11 @@
     addRocks(st);
     addTrees(st);
     // gates
-    for (var i = 0; i < GATES.length; i++) {
-      var g = GATES[i];
+    for (var i = 0; i < WORLD.gates.length; i++) {
+      var g = WORLD.gates[i];
       if (Math.abs(g.z - st.z) > 70) continue;
       if (g.z < st.z - 20) continue;
-      addGate3D(g, st, g.n === (GATES[st.gate] ? GATES[st.gate].n : -1));
+      addGate3D(g, st, g.n === (WORLD.gates[st.gate] ? WORLD.gates[st.gate].n : -1));
     }
     addFinish(st);
     addSkierModel(st);
@@ -1415,7 +1660,7 @@
 
     // lantern glow
     if (VIEW.hasLamp) {
-      var lp = toCam(0, VIEW.lampY, FINISH_Z - .2);
+      var lp = toCam(0, VIEW.lampY, WORLD.finishZ - .2);
       if (lp.z > .4) {
         var lx = VIEW.cx + lp.x * VIEW.foc / lp.z;
         var ly = VIEW.cy - lp.y * VIEW.foc / lp.z;
@@ -1430,8 +1675,8 @@
     }
 
     // gate numbers
-    for (var gi = 0; gi < GATES.length; gi++) {
-      var gg2 = GATES[gi];
+    for (var gi = 0; gi < WORLD.gates.length; gi++) {
+      var gg2 = WORLD.gates[gi];
       if (gg2.z < st.z - 10 || gg2.z > st.z + 60) continue;
       var p = toCam(gg2.x, H(gg2.x, gg2.z) + 3.05, gg2.z);
       if (p.z < 1 || p.z > fogD * 2.1) continue;
@@ -1441,8 +1686,8 @@
       label(ctx, String(gg2.n), sx, sy, clamp(Hh * 0.028, 11, 26), '#f2f6f8');
     }
     // finish label
-    if (st.z > 1320) {
-      var fp = toCam(0, H(0, FINISH_Z) + 4.35, FINISH_Z - .6);
+    if (st.z > WORLD.finishZ - 240) {
+      var fp = toCam(0, H(0, WORLD.finishZ) + 4.35, WORLD.finishZ - .6);
       if (fp.z > .8) {
         var fx2 = VIEW.cx + fp.x * VIEW.foc / fp.z;
         var fy2 = VIEW.cy - fp.y * VIEW.foc / fp.z;
@@ -1481,7 +1726,7 @@
   function drawMap(ctx, W, Hh, st, c) {
     var padL = 34, padR = 16, padT = 14, padB = 20;
     var iw = Math.max(20, W - padL - padR), ih = Math.max(20, Hh - padT - padB);
-    var zTop = 0, zBot = FINISH_Z + 42;
+    var zTop = 0, zBot = WORLD.finishZ + 42;
     function mx(x) { return padL + (x + MAPHALF) / (MAPHALF * 2) * iw; }
     function my(z) { return padT + (z - zTop) / (zBot - zTop) * ih; }
 
@@ -1507,11 +1752,11 @@
     // run polygon
     ctx.beginPath();
     var zz, first = true;
-    for (zz = 0; zz <= FINISH_Z + 30; zz += 16) {
+    for (zz = 0; zz <= WORLD.finishZ + 30; zz += 16) {
       var x = mx(-runHalf(zz)), y = my(zz);
       if (first) { ctx.moveTo(x, y); first = false; } else ctx.lineTo(x, y);
     }
-    for (zz = FINISH_Z + 30; zz >= 0; zz -= 16) {
+    for (zz = WORLD.finishZ + 30; zz >= 0; zz -= 16) {
       ctx.lineTo(mx(runHalf(zz)), my(zz));
     }
     ctx.closePath();
@@ -1525,7 +1770,7 @@
     ctx.save();
     ctx.strokeStyle = 'rgba(16,22,25,.42)';
     ctx.lineWidth = 1;
-    for (zz = 10; zz <= FINISH_Z; zz += 28) {
+    for (zz = 10; zz <= WORLD.finishZ; zz += 28) {
       var w = runHalf(zz);
       var y2 = my(zz);
       var lx = mx(-w), rx = mx(w);
@@ -1540,14 +1785,14 @@
     ctx.strokeStyle = 'rgba(16,22,25,.18)';
     ctx.beginPath();
     ctx.moveTo(mx(0), my(0));
-    ctx.lineTo(mx(0), my(FINISH_Z));
+    ctx.lineTo(mx(0), my(WORLD.finishZ));
     ctx.stroke();
     ctx.restore();
 
     // trees
     ctx.fillStyle = 'rgba(20,28,32,.82)';
-    for (var i = 0; i < TREES.length; i++) {
-      var t = TREES[i];
+    for (var i = 0; i < WORLD.trees.length; i++) {
+      var t = WORLD.trees[i];
       var tx = mx(t.x), ty = my(t.z);
       ctx.beginPath();
       ctx.moveTo(tx, ty - 2.8);
@@ -1557,12 +1802,27 @@
       ctx.fill();
     }
 
+    // rocks
+    ctx.fillStyle = 'rgba(16,22,25,.52)';
+    for (i = 0; i < WORLD.rocks.length; i++) {
+      var rk2 = WORLD.rocks[i];
+      var rkx = mx(rk2.x), rky = my(rk2.z);
+      ctx.beginPath();
+      ctx.moveTo(rkx, rky - 1.8);
+      ctx.lineTo(rkx + 1.8, rky);
+      ctx.lineTo(rkx, rky + 1.8);
+      ctx.lineTo(rkx - 1.8, rky);
+      ctx.closePath();
+      ctx.fill();
+    }
+
     // jump marker
     ctx.save();
     ctx.strokeStyle = 'rgba(16,22,25,.75)';
     ctx.lineWidth = 1.4;
+    var jz = WORLD.def.jumpZ;
     for (var j = 0; j < 2; j++) {
-      var jy = my(795 + j * 16);
+      var jy = my(jz - 6 + j * 16);
       ctx.beginPath();
       ctx.moveTo(mx(-8), jy + 5);
       ctx.lineTo(mx(0), jy - 4);
@@ -1573,8 +1833,11 @@
     ctx.font = '600 9px ui-monospace, Consolas, monospace';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
-    ctx.fillText('JUMP', mx(runHalf(800)) + 6, my(803));
-    ctx.fillText('TREES', mx(runHalf(1055)) + 6, my(1055));
+    ctx.fillText('JUMP', mx(runHalf(jz)) + 6, my(jz + 3));
+    if (WORLD.def.bands.length) {
+      var tb = (WORLD.def.bands[0].z0 + WORLD.def.bands[0].z1) / 2;
+      ctx.fillText('TREES', mx(runHalf(tb)) + 6, my(tb));
+    }
     ctx.restore();
 
     // route
@@ -1583,30 +1846,29 @@
     ctx.strokeStyle = 'rgba(197,59,46,.42)';
     ctx.lineWidth = 1.2;
     ctx.beginPath();
-    ctx.moveTo(mx(0), my(8));
-    for (var q = 0; q < GATES.length; q++) ctx.lineTo(mx(GATES[q].x), my(GATES[q].z));
-    ctx.lineTo(mx(0), my(FINISH_Z));
+    ctx.moveTo(mx(lineX(WORLD, 0)), my(0));
+    for (var q = 20; q <= WORLD.finishZ; q += 20) ctx.lineTo(mx(lineX(WORLD, q)), my(q));
     ctx.stroke();
     ctx.restore();
 
     // finish line
-    var fw = runHalf(FINISH_Z);
+    var fw = runHalf(WORLD.finishZ);
     ctx.save();
     ctx.strokeStyle = '#c07a3c';
     ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.moveTo(mx(-fw), my(FINISH_Z));
-    ctx.lineTo(mx(fw), my(FINISH_Z));
+    ctx.moveTo(mx(-fw), my(WORLD.finishZ));
+    ctx.lineTo(mx(fw), my(WORLD.finishZ));
     ctx.stroke();
     ctx.fillStyle = '#8b5427';
     ctx.font = '600 9px ui-monospace, Consolas, monospace';
     ctx.textAlign = 'left';
-    ctx.fillText('FINISH', mx(fw) + 6, my(FINISH_Z));
+    ctx.fillText('FINISH', mx(fw) + 6, my(WORLD.finishZ));
     ctx.restore();
 
     // gates
-    for (var gi = 0; gi < GATES.length; gi++) {
-      var g = GATES[gi];
+    for (var gi = 0; gi < WORLD.gates.length; gi++) {
+      var g = WORLD.gates[gi];
       var gx = mx(g.x), gy = my(g.z);
       var done = gi < st.gate;
       var missed = st.missed.indexOf(g.n) >= 0;
@@ -1653,7 +1915,7 @@
     }
 
     // next-gate connector + skier
-    var ng = GATES[st.gate];
+    var ng = WORLD.gates[st.gate];
     var px = mx(st.x), py = my(st.z);
     if (ng) {
       ctx.save();
@@ -1719,24 +1981,30 @@
     }, 5600);
     while (el.autoNav.children.length > 2) el.autoNav.removeChild(el.autoNav.firstChild);
   }
+  function fmtShort(sec) {
+    var m = Math.floor(sec / 60), s = Math.round(sec % 60);
+    if (s === 60) { m++; s = 0; }
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
   function syncHud() {
     if (!S) return;
+    var total = WORLD.gates.length;
     setText(el.clock, fmt(S.time));
     setText(el.navClock, fmt(S.time));
-    setText(el.gateCount, 'GATES ' + S.hit + ' / 6');
+    setText(el.gateCount, 'GATES ' + S.hit + ' / ' + total);
     var spd = Math.round(S.speed * 3.6);
     setText(el.nSpeed, String(spd));
     setText(el.nGates, String(S.hit));
-    var ng = GATES[S.gate];
+    var ng = WORLD.gates[S.gate];
     setText(el.nGateLabel, ng ? ('TO GATE ' + ng.n) : 'TO FINISH');
     var dist = 0;
     if (ng) dist = Math.hypot(ng.x - S.x, ng.z - S.z);
-    else dist = Math.hypot(0 - S.x, FINISH_Z - S.z);
+    else dist = Math.hypot(0 - S.x, WORLD.finishZ - S.z);
     setText(el.nDist, String(Math.max(0, Math.round(dist))));
     var sig = S.gate + '|' + S.missed.join(',') + '|' + S.hit;
     if (hudCache.chips !== sig) {
       hudCache.chips = sig;
-      for (var i = 0; i < 6; i++) {
+      for (var i = 0; i < total; i++) {
         var ch = CHIPS[i];
         ch.className = 'chip';
         if (S.missed.indexOf(i + 1) >= 0) ch.className = 'chip missed';
@@ -1753,6 +2021,42 @@
     el.replay.classList.toggle('hidden', name !== 'replay');
     el.split.classList.toggle('hidden', name === 'replay');
   }
+  var COURSE_BTNS = [];
+  function buildCourseList() {
+    for (var i = 0; i < COURSES.length; i++) {
+      (function (idx) {
+        var d = COURSES[idx];
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'course';
+        b.innerHTML = '<div class="no"><span>' + d.num + ' / DESCENT</span><span>' + d.rank + '</span></div>' +
+          '<div class="nm">' + d.name + '</div><div class="mt">' + d.sub + '</div><i class="bar"></i>';
+        b.addEventListener('click', function (e) { e.currentTarget.blur(); selectCourse(idx); });
+        el.courseList.appendChild(b);
+        COURSE_BTNS.push(b);
+      })(i);
+    }
+  }
+  function updateCourseUI() {
+    var d = COURSES[game.course];
+    for (var i = 0; i < COURSE_BTNS.length; i++) COURSE_BTNS[i].classList.toggle('sel', i === game.course);
+    el.tCourse.textContent = d.name + ' · ' + d.sub;
+    el.tMeta.textContent = 'PAR ' + fmtShort(d.par) + ' · LIMIT ' + fmtShort(d.timeLimit);
+    el.nTotal.textContent = '/ ' + WORLD.gates.length;
+    el.gateCount.textContent = 'GATES 0 / ' + WORLD.gates.length;
+    buildChips(WORLD.gates.length);
+    hudCache = {};
+  }
+  function selectCourse(i) {
+    game.course = ((i % COURSES.length) + COURSES.length) % COURSES.length;
+    loadCourse(game.course);
+    updateCourseUI();
+    if (game.mode === 'title') {
+      idleState();
+      resizeAll();
+      syncHud();
+    }
+  }
   function idleState() {
     S = newSkier(0, 8);
     snapCam(cam, S);
@@ -1767,8 +2071,10 @@
     el.flash.classList.remove('on');
   }
   function startRun(mode) {
+    loadCourse(game.course);
     game.play = mode === 'solo' ? 'solo' : 'coop';
     game.mode = 'run';
+    game.lastCall = 0;
     el.split.classList.toggle('solo', game.play === 'solo');
     S = newSkier(0, 8);
     snapCam(cam, S);
@@ -1794,32 +2100,37 @@
     S.ended = reason;
     el.startPrompt.style.display = 'none';
     var finished = !!S.finished;
-    var g = gradeFor(finished, S.hit, S.time, S.crashes);
+    var def = WORLD.def;
+    var total = WORLD.gates.length;
+    var g = gradeFor(finished, S.hit, S.time, S.crashes, total, def.par);
     el.rTitle.textContent = finished ? 'RUN COMPLETE' : 'RUN FAILED';
+    el.rKicker.textContent = def.name + ' · RUN REPORT';
     el.rGrade.textContent = g.g;
     el.rVerdict.textContent = finished ? g.t : 'THE CLOCK BEAT YOU DOWN';
     el.rTime.textContent = fmt(S.time);
-    el.rGates.textContent = S.hit + ' / 6';
+    el.rGates.textContent = S.hit + ' / ' + total;
     el.rCrashes.textContent = String(S.crashes);
     el.rTop.innerHTML = Math.round(S.top * 3.6) + ' <small style="font-size:.45em;opacity:.6">km/h</small>';
     el.rMissed.textContent = !finished
       ? (S.missed.length ? ('MISSED GATES: ' + S.missed.join(', ')) : 'NO FINISH — NO SCORE')
       : (S.missed.length ? ('MISSED GATES: ' + S.missed.join(', ') + '  ·  +5s EACH') : 'ALL GATES CLEAN');
     el.rMode.textContent = game.play === 'solo' ? 'SOLO · AUTO-NAV' : 'TWO PLAYERS';
-    el.rFoot.textContent = 'PAR 1:35 · LIMIT 2:15 · ' + (finished ? 'FINISHED' : 'DNF');
+    el.rFoot.textContent = 'PAR ' + fmtShort(def.par) + ' · LIMIT ' + fmtShort(def.timeLimit) + ' · ' + (finished ? 'FINISHED' : 'DNF');
     showScreen('result');
     sfx.setEnv(0, 0, false);
   }
-  function gradeFor(finished, hit, time, crashes) {
+  function gradeFor(finished, hit, time, crashes, total, par) {
     if (!finished) return { g: 'F', t: 'LOST IN THE WHITEOUT' };
-    if (hit === 6 && time <= 88 && crashes <= 1) return { g: 'S', t: 'CLEAN LINE. THE VOICE DID THE WORK.' };
-    if (hit === 6 && time <= 112) return { g: 'A', t: 'STRONG DESCENT.' };
-    if (hit >= 5 && time <= 136) return { g: 'B', t: 'SOLID RUN. THE FOG TOOK A BITE.' };
+    if (hit === total && time <= par + 8 && crashes === 0) return { g: 'S', t: 'CLEAN LINE. THE VOICE DID THE WORK.' };
+    if (hit === total && time <= par + 28) return { g: 'A', t: 'STRONG DESCENT.' };
+    if (hit >= total - 1 && time <= par + 48) return { g: 'B', t: 'SOLID RUN. THE FOG TOOK A BITE.' };
     return { g: 'C', t: 'MADE IT DOWN. BARELY.' };
   }
   function toTitle() {
     game.mode = 'title';
     sfx.setEnv(0, 0, false);
+    loadCourse(game.course);
+    updateCourseUI();
     idleState();
     showScreen('title');
     el.split.classList.remove('solo');
@@ -1833,69 +2144,75 @@
   /* ============================================================
      AUTO-NAV
   ============================================================ */
-  function opp(side) { return side === 'left' ? 'right' : 'left'; }
-  function sideOf(dx) { return dx < 0 ? 'left' : 'right'; }
+  /* left/right as the skier sees it, not as the map is drawn */
+  function relSide(st, tx, tz) {
+    var dx = tx - st.x, dz = tz - st.z;
+    var rx = Math.cos(st.heading), rz = -Math.sin(st.heading);
+    return (dx * rx + dz * rz) < 0 ? 'left' : 'right';
+  }
+  function gapMeters(v) { return Math.max(10, Math.round(v / 10) * 10); }
   function navUpdate() {
     if (!S.started || S.ended) return;
     var t = S.time;
-    if (!navDone.start && t > 0.7) {
+    if (!navDone.start && t > .7) {
       navDone.start = 1;
       say('Okay — go. I have you.', .15);
     }
     if (!navDone.start) return;
-    var g = GATES[S.gate];
-    if (g && !navDone['gf' + g.n] && (g.z - S.z) < 108 && (g.z - S.z) > 12) {
+    var G = WORLD.gates;
+    var g = G[S.gate];
+    if (g && !navDone['gf' + g.n] && (g.z - S.z) < 125 && (g.z - S.z) > 10) {
       navDone['gf' + g.n] = 1;
-      var side = sideOf(g.x - S.x);
-      var wrong = Math.random() < 0.2;
-      var dist = Math.max(10, Math.round((g.z - S.z) / 10) * 10);
-      if (Math.random() < 0.2) dist += (Math.random() < .5 ? -10 : 10);
+      var dist = gapMeters(g.z - S.z);
+      var off = Math.abs(g.x - S.x);
+      var guide = off < 2.2 ? 'right on your line' : relSide(S, g.x, g.z) + ', ' + gapMeters(off) + ' off it';
+      var tight = g.half < 5.2;
+      var lead = g.n === 1
+        ? 'Gate 1, dead ahead, wide. Straight through.'
+        : 'Gate ' + g.n + ', ' + dist + ' metres. ' + (tight ? 'Tight' : 'Hold') + ' — ' + guide + '.';
       var toGate = (g.z - S.z) / Math.max(9, S.speed);
-      var delay = clamp(0.8 + Math.random() * 1.1, 0, Math.max(.2, toGate - .7));
-      if (g.n === 1) {
-        say('Gate 1, dead ahead, wide. Straight through.', delay);
-      } else {
-        say('Gate ' + g.n + ', ' + dist + ' metres. ' + (wrong ? opp(side) : side) + '.', delay);
-      }
+      var delay = clamp(.7 + Math.random() * .8, .2, Math.max(.3, toGate - .8));
+      say(lead, delay);
     }
-    if (g && !navDone['gn' + g.n] && (g.z - S.z) < 34) {
+    if (g && !navDone['gn' + g.n] && (g.z - S.z) < 38) {
       navDone['gn' + g.n] = 1;
-      if (Math.random() < 0.75) say('Gate ' + g.n + ' — eyes up, straight through.', .5);
+      say('Gate ' + g.n + ' — ' + (g.half < 5.2 ? 'tight, do not drift.' : 'straight through.'), .4);
     }
-    if (!navDone.jump && S.z > 730 && S.z < 800) {
+    var jz = WORLD.def.jumpZ;
+    if (!navDone.jump && S.z > jz - 95 && S.z < jz - 12) {
       navDone.jump = 1;
-      if (Math.random() < 0.22) say('Jump coming. Brake a little before the lip.', 1.2);
-      else say('Jump ahead. Tuck it for distance — land it straight.', 1.2);
+      say('Jump in ' + gapMeters(jz - S.z) + ' metres. Tuck it and land it straight.', 1.1);
     }
-    if (!navDone.trees && S.z > 830 && S.z < 960) {
-      navDone.trees = 1;
-      var best = GAPS[0], bd = 1e9;
-      for (var i = 0; i < GAPS.length; i++) {
-        var d = Math.abs(GAPS[i].x - S.x);
-        if (d < bd) { bd = d; best = GAPS[i]; }
+    for (var bi = 0; bi < WORLD.def.bands.length; bi++) {
+      var bd = WORLD.def.bands[bi];
+      if (!navDone['tr' + bd.z0] && S.z > bd.z0 - 110 && S.z < bd.z0 - 30) {
+        navDone['tr' + bd.z0] = 1;
+        var gapX = lineX(WORLD, bd.z0 + 25);
+        var sideT = relSide(S, gapX, bd.z0 + 25);
+        say('Trees from ' + gapMeters(bd.z0 - S.z) + ' metres. Gap is ' +
+          gapMeters(Math.abs(gapX - S.x)) + ' to your ' + sideT + '.', 1.1);
       }
-      var ts = sideOf(best.x - S.x);
-      if (Math.random() < 0.22) ts = opp(ts);
-      say('Trees at ' + Math.max(10, Math.round((955 - S.z) / 10) * 10) + '. Gap on your ' + ts + '.', 1.1);
     }
-    if (!navDone.steep && S.z > 425 && S.z < 500) {
-      navDone.steep = 1;
-      say('Steep section now. It is going to run.', .8);
+    for (var ci = 0; ci < WORLD.chutes.length; ci++) {
+      var ch = WORLD.chutes[ci];
+      if (!navDone['ch' + ch[0]] && S.z > ch[0] - 90 && S.z < ch[0] - 20) {
+        navDone['ch' + ch[0]] = 1;
+        say('Chute ahead. The walls come in — stay off the edge.', 1);
+      }
     }
-    if (!navDone.finish && S.z > 1430) {
+    if (!navDone.finish && S.z > WORLD.finishZ - 170) {
       navDone.finish = 1;
-      say('Finish, ' + Math.max(20, Math.round((FINISH_Z - S.z) / 10) * 10) + ' metres. Straight down. Do not stop.', 1);
+      say('Finish, ' + gapMeters(WORLD.finishZ - S.z) + ' metres. Straight down. Do not stop.', 1);
     }
     var W = runHalf(S.z);
-    if (t - game.lastCall > 2.2 && Math.abs(S.x) > W - 9) {
-      var toCenter = sideOf(-S.x);
-      var wrongDir = Math.random() < 0.25;
+    if (t - game.lastCall > 2.4 && Math.abs(S.x) > W - 9) {
       game.lastCall = t;
-      say('Edge! You are close to the ' + (S.x > 0 ? 'right' : 'left') + ' — come ' + (wrongDir ? opp(toCenter) : toCenter) + ', now.', .5);
+      var centre = lineX(WORLD, S.z + 16);
+      say('Edge! Come ' + relSide(S, centre, S.z + 16) + ' to the line — now.', .4);
     }
     if (S.crashed && !navDone['c' + S.crashes]) {
       navDone['c' + S.crashes] = 1;
-      say('You are down. Get up and keep it straight.', .9);
+      say('You are down. Get up, find the line, keep it straight.', .9);
     }
   }
   function navTick() {
@@ -1911,7 +2228,8 @@
   function pushSample() {
     rec.push([
       S.time, S.x, S.z, S.y, S.heading, S.speed, S.grounded ? 1 : 0,
-      S.crashed ? 1 : 0, S.crashT, S.steer, S.tuck ? 1 : 0, S.brake ? 1 : 0, S.hit
+      S.crashed ? 1 : 0, S.crashT, S.steer, S.tuck ? 1 : 0, S.brake ? 1 : 0, S.hit,
+      S.tumbleSpin || 0, S.vy || 0
     ]);
   }
   function replayAt(t) {
@@ -1933,14 +2251,16 @@
       crashed: f < .5 ? !!A[7] : !!B[7],
       crashT: f < .5 ? A[8] : B[8], steer: f < .5 ? A[9] : B[9],
       tuck: f < .5 ? !!A[10] : !!B[10], brake: f < .5 ? !!A[11] : !!B[11],
-      vy: 0, shake: 0, air: 0, hit: f < .5 ? A[12] : B[12], gate: 0, missed: []
+      vy: lerp(A[14], B[14], f), tumbleSpin: lerp(A[13], B[13], f),
+      shake: 0, air: 0, hit: f < .5 ? A[12] : B[12], gate: 0, missed: []
     };
   }
   function sampleState(A, B) {
     return {
       x: A[1], z: A[2], y: A[3], heading: A[4], speed: A[5],
       grounded: !!A[6], crashed: !!A[7], crashT: A[8], steer: A[9],
-      tuck: !!A[10], brake: !!A[11], vy: 0, shake: 0, air: 0, hit: A[12], gate: 0, missed: []
+      tuck: !!A[10], brake: !!A[11], vy: A[14], tumbleSpin: A[13],
+      shake: 0, air: 0, hit: A[12], gate: 0, missed: []
     };
   }
   function startReplay() {
@@ -1998,8 +2318,7 @@
       }
     }
     setText(el.rpTime, fmt(Math.min(rp.t, rp.total)));
-    setText(el.rpGates, '?');
-    setText(el.rpGates, (st.hit || 0) + '/6');
+    setText(el.rpGates, (st.hit || 0) + '/' + WORLD.gates.length);
     setText(el.rpSpeed, rp.speed + '×');
     el.rpBar.style.width = (clamp(rp.t / Math.max(1, rp.total), 0, 1) * 100) + '%';
     sfx.setEnv(clamp(st.speed / 34, 0, 1), Math.abs(st.steer), true);
@@ -2020,7 +2339,7 @@
   window.addEventListener('keydown', function (e) {
     var code = e.code;
     if (code === 'ArrowUp' || code === 'ArrowDown' || code === 'ArrowLeft' || code === 'ArrowRight' || code === 'Space') {
-      if (game.mode === 'run' || game.mode === 'replay') e.preventDefault();
+      if (game.mode === 'run' || game.mode === 'replay' || game.mode === 'title') e.preventDefault();
     }
     if (e.repeat) return;
     sfx.init();
@@ -2030,8 +2349,11 @@
       return;
     }
     if (game.mode === 'title') {
-      if (code === 'Enter' || code === 'Digit1') startRun('coop');
-      else if (code === 'Digit2') startRun('solo');
+      if (code === 'Enter') startRun('coop');
+      else if (code === 'Digit1' || code === 'Digit2' || code === 'Digit3') selectCourse(Number(code.slice(5)) - 1);
+      else if (code === 'KeyS') startRun('solo');
+      else if (code === 'ArrowLeft') selectCourse(game.course - 1);
+      else if (code === 'ArrowRight') selectCourse(game.course + 1);
       return;
     }
     if (game.mode === 'run') {
@@ -2121,7 +2443,15 @@
           var e = S.ev[i];
           if (e.t === 'gate') { sfx.gate(e.n); flash('GATE ' + e.n, 1000); }
           else if (e.t === 'miss') { sfx.miss(); flash('GATE MISSED · +5s', 1900); }
-          else if (e.t === 'crash') { sfx.crash(); flash(S.crashKind === 'cliff' ? 'OVER THE EDGE' : 'CRASH', 1000); }
+          else if (e.t === 'crash') {
+            sfx.crash();
+            var cm = e.kind === 'cliff' ? 'OVER THE EDGE' :
+              e.kind === 'tree' ? 'TREE STRIKE' :
+              e.kind === 'rock' ? 'ROCK STRIKE' :
+              e.kind === 'pole' ? 'GATE POST' :
+              e.kind === 'landing' ? 'BAD LANDING' : 'CRASH';
+            flash(cm, 1100);
+          }
           else if (e.t === 'land') { if (e.v > 4) sfx.thump(e.v); }
           else if (e.t === 'finish') { sfx.chime(); flash('FINISH', 1800); }
         }
@@ -2177,6 +2507,8 @@
   /* ============================================================
      INIT
   ============================================================ */
+  buildCourseList();
+  updateCourseUI();
   idleState();
   showScreen('title');
   resizeAll();
