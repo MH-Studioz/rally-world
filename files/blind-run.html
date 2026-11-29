@@ -18,7 +18,9 @@
   #stage{position:fixed;inset:0;overflow:hidden}
   .hidden{display:none !important}
   #split{display:flex;height:100%;width:100%}
-  #split.solo #navPane{display:none}
+  #split.skiOnly #navPane{display:none}
+  #split.roomNav #skierPane{display:none}
+  #split.roomNav #navPane{border-left:0}
   .pane{position:relative;flex:1 1 50%;min-width:0;min-height:0;overflow:hidden}
   #skierPane{background:#aebac2}
   #navPane{background:var(--paper);border-left:1px solid #0b1114;display:flex;flex-direction:column;min-height:0}
@@ -26,6 +28,12 @@
   #cvSkier,#cvReplay{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
   .mapWrap{position:relative;flex:1 1 auto;min-height:0;min-width:0}
   #cvMap{position:absolute;inset:0;width:100%;height:100%}
+  .navNote{position:absolute;left:50%;bottom:9%;transform:translate(-50%,8px);z-index:4;
+    background:rgba(16,22,25,.9);color:#eaf1f5;border-left:3px solid var(--red);
+    font-family:var(--mono);font-size:clamp(11px,1.25vw,15px);letter-spacing:.12em;
+    padding:8px 14px;opacity:0;pointer-events:none;white-space:nowrap;
+    transition:opacity .25s ease,transform .25s ease}
+  .navNote.on{opacity:1;transform:translate(-50%,0)}
 
   /* ---------- skier HUD ---------- */
   .hudTop{position:absolute;left:14px;right:14px;top:12px;display:flex;justify-content:space-between;
@@ -142,6 +150,20 @@
   .grade{font-size:clamp(40px,6vw,68px);font-weight:800;line-height:.8;letter-spacing:-.05em;color:var(--red)}
   .verdict{font-family:var(--mono);font-size:clamp(10px,1.2vw,13px);letter-spacing:.14em;font-weight:600}
   .missedLine{font-family:var(--mono);font-size:11px;letter-spacing:.1em;opacity:.7;margin-top:10px}
+  /* ---------- rooms ---------- */
+  .roomSheet{width:min(620px,97vw)}
+  .roomCode{font-family:var(--mono);font-weight:700;font-size:clamp(44px,9vw,92px);line-height:1;
+    letter-spacing:.14em;margin:10px 0 2px;color:var(--ink);font-variant-numeric:tabular-nums}
+  .roomWait{font-family:var(--mono);font-size:10px;letter-spacing:.18em;font-weight:600;opacity:.72;
+    margin-top:8px;min-height:1.4em}
+  .joinRow{display:flex;gap:8px;margin:16px 0 4px;flex-wrap:wrap}
+  #joinCode{font-family:var(--mono);font-size:clamp(24px,4vw,38px);letter-spacing:.24em;
+    width:min(300px,68vw);padding:8px 12px;background:rgba(255,255,255,.5);
+    border:1px solid var(--ink);color:var(--ink);outline:none;font-variant-numeric:tabular-nums}
+  #joinCode:focus{background:#fff}
+  .roomMsg{font-family:var(--mono);font-size:10px;letter-spacing:.12em;opacity:.78;min-height:1.5em;margin-top:8px}
+  .btn[disabled]{opacity:.34;cursor:not-allowed;background:transparent;color:var(--ink);border-color:rgba(16,22,25,.3)}
+  .btn[disabled]:hover{background:transparent;color:var(--ink);border-color:rgba(16,22,25,.3)}
   @media(max-width:900px){.navTag{display:none}}
   @media(max-width:620px){.ctrlGrid{grid-template-columns:1fr}.rGrid{grid-template-columns:1fr 1fr}
     .courses{grid-template-columns:1fr}.course .mt{white-space:normal}
@@ -200,7 +222,7 @@
         <div class="chips" id="chips"></div>
         <div id="navClock">0:00.0</div>
       </header>
-      <div class="mapWrap"><canvas id="cvMap"></canvas></div>
+      <div class="mapWrap"><canvas id="cvMap"></canvas><div class="navNote" id="navNote"></div></div>
       <footer class="navFoot">
         <div class="stat"><div class="k">SPEED</div><div class="v"><span id="nSpeed">0</span><small>km/h</small></div></div>
         <div class="stat"><div class="k" id="nGateLabel">TO GATE 1</div><div class="v"><span id="nDist">0</span><small>m</small></div></div>
@@ -211,25 +233,26 @@
 
   <div id="titleScreen" class="screen">
     <div class="sheet">
-      <div class="kicker"><span id="tCourse">FALL LINE · A WHITEOUT DESCENT</span><span>TWO PLAYERS · ONE KEYBOARD</span></div>
+      <div class="kicker"><span id="tCourse">FALL LINE · A WHITEOUT DESCENT</span><span>TWO SCREENS · ONE ROOM</span></div>
       <h1>BLIND <span>RUN</span></h1>
       <p class="tagline">&ldquo;You go. They see. Don&rsquo;t stop.&rdquo;</p>
       <div class="rule"></div>
       <div class="ctrlGrid">
-        <div class="ctrl"><div class="who">SKIER — LEFT SCREEN</div><div class="what"><kbd>A</kbd><kbd>D</kbd> steer &middot; <kbd>W</kbd> tuck &middot; <kbd>S</kbd> brake. You see about fifteen metres.</div></div>
-        <div class="ctrl"><div class="who">NAVIGATOR — RIGHT SCREEN</div><div class="what">Watch the map. Call the line out loud. Every gate, in order.</div></div>
+        <div class="ctrl"><div class="who">SKIER — HOSTS THE ROOM</div><div class="what"><kbd>A</kbd><kbd>D</kbd> steer &middot; <kbd>W</kbd> tuck &middot; <kbd>S</kbd> brake. You see about fifteen metres. Host, then share the six digits.</div></div>
+        <div class="ctrl"><div class="who">NAVIGATOR — JOINS THE ROOM</div><div class="what">Open this page on your own screen, join with the code, and watch the whole mountain. Call every gate out loud.</div></div>
       </div>
       <div class="courses" id="courseList"></div>
       <ol class="how">
-        <li>The fog eats everything past about 15&nbsp;m. The map sees all of it: gates, trees, rocks, the jump, the cliff edges.</li>
-        <li>Talk them down. A crash is a real tumble that costs you seconds; miss a gate and it costs five. Every descent has its own clock.</li>
-        <li>One keyboard, two views, no markers. Solo mode adds a synthetic navigator with a clean line and no map.</li>
+        <li>No split screen. The skier hosts a room that sees fifteen metres. The navigator joins from another screen with the six-digit code and gets the whole mountain.</li>
+        <li>Talk them down &mdash; same room or a call. A crash is a real tumble that costs you seconds; miss a gate and it costs five. Every descent has its own clock.</li>
+        <li>One run, two jobs: gates, trees, rocks, the jump and the cliff edges for the navigator; fog and the line for the skier. Solo mode keeps a synthetic navigator with no map.</li>
       </ol>
       <div class="actions">
-        <button class="btn" id="btnCoop">Two players &mdash; Enter</button>
+        <button class="btn" id="btnHost">Host a room &mdash; Enter</button>
+        <button class="btn ghost" id="btnJoin">Join a room &mdash; J</button>
         <button class="btn ghost" id="btnSolo">Solo &mdash; auto-nav</button>
       </div>
-      <div class="footNote"><span id="tKeys">1&ndash;3 course &middot; ENTER two players &middot; S solo &middot; M mute</span><span id="tMeta">PAR 1:26 &middot; LIMIT 1:52</span></div>
+      <div class="footNote"><span id="tKeys">1&ndash;3 course &middot; ENTER host &middot; J join &middot; S solo &middot; M mute</span><span id="tMeta">PAR 1:26 &middot; LIMIT 1:52</span></div>
     </div>
   </div>
 
@@ -251,6 +274,27 @@
         <button class="btn ghost" id="btnMenu">Menu</button>
       </div>
       <div class="footNote"><span id="rFoot">PAR 1:35 &middot; TIME LIMIT 2:15</span><span>SPACE replay &middot; R restart</span></div>
+    </div>
+  </div>
+
+  <div id="roomScreen" class="screen hidden">
+    <div class="sheet roomSheet">
+      <div class="kicker"><span id="roomKicker">ROOM &middot; YOU SKI</span><span id="roomStatus">READY</span></div>
+      <h2 id="roomTitle">HOST A ROOM</h2>
+      <p class="tagline" id="roomCopy"></p>
+      <div class="roomCode" id="roomCode">000000</div>
+      <div class="roomWait" id="roomWait">WAITING FOR NAVIGATOR&hellip;</div>
+      <div class="joinRow hidden" id="joinRow">
+        <input id="joinCode" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="off" aria-label="Six-digit room code">
+        <button class="btn" id="btnJoinGo">Join</button>
+      </div>
+      <div class="roomMsg" id="roomMsg"></div>
+      <div class="actions">
+        <button class="btn" id="btnDrop" disabled>Drop in &mdash; Enter</button>
+        <button class="btn ghost" id="btnLeaveRoom">Leave room</button>
+        <button class="btn ghost hidden" id="btnBack">Back</button>
+      </div>
+      <div class="footNote"><span>SKIER SEES 15 M &middot; NAVIGATOR SEES THE MOUNTAIN</span><span>ESC BACK</span></div>
     </div>
   </div>
 
@@ -421,7 +465,7 @@
     return 8;
   }
 
-  function buildWorld(d) {
+  function buildWorld(d, seed) {
     var w = {
       def: d, zmax: d.zmax, finishZ: d.finishZ, timeLimit: d.timeLimit, par: d.par,
       gates: [], trees: [], rocks: [], line: [], chutes: d.chutes || []
@@ -431,7 +475,7 @@
     for (var i = 0; i <= d.zmax; i++) { w.dh[i] = h; h += gradeIn(d, i + .5); }
 
     /* gates: a swinging line, wide at the top, tight at the bottom */
-    var R = makeRng(d.seed);
+    var R = makeRng(seed === undefined ? d.seed : seed);
     var lastZ = 0;
     for (var gi = 0; gi < d.gates; gi++) {
       var t = d.gates === 1 ? 0 : gi / (d.gates - 1);
@@ -533,9 +577,10 @@
     return w;
   }
 
-  function loadCourse(i) {
-    if (!WORLDS[i]) WORLDS[i] = buildWorld(COURSES[i]);
-    WORLD = WORLDS[i];
+  function loadCourse(i, seed) {
+    var key = i + ':' + (seed === undefined ? 'base' : seed);
+    if (!WORLDS[key]) WORLDS[key] = buildWorld(COURSES[i], seed);
+    WORLD = WORLDS[key];
     return WORLD;
   }
   loadCourse(0);
@@ -699,8 +744,14 @@
     nTotal: $('#nTotal'), courseList: $('#courseList'),
     rpCalls: $('#rpCalls'), rpTime: $('#rpTime'), rpGates: $('#rpGates'),
     rpBar: $('#rpBar'), rpSpeed: $('#rpSpeed'), rpMode: $('#rpMode'), rpEnd: $('#rpEnd'),
-    btnCoop: $('#btnCoop'), btnSolo: $('#btnSolo'), btnReplay: $('#btnReplay'),
-    btnAgain: $('#btnAgain'), btnMenu: $('#btnMenu')
+    btnHost: $('#btnHost'), btnJoin: $('#btnJoin'), btnSolo: $('#btnSolo'),
+    btnReplay: $('#btnReplay'), btnAgain: $('#btnAgain'), btnMenu: $('#btnMenu'),
+    navTag: $('.navTag'), navNote: $('#navNote'),
+    room: $('#roomScreen'), roomKicker: $('#roomKicker'), roomStatus: $('#roomStatus'),
+    roomTitle: $('#roomTitle'), roomCopy: $('#roomCopy'), roomCode: $('#roomCode'),
+    roomWait: $('#roomWait'), joinRow: $('#joinRow'), joinCode: $('#joinCode'),
+    roomMsg: $('#roomMsg'), btnDrop: $('#btnDrop'), btnLeaveRoom: $('#btnLeaveRoom'),
+    btnBack: $('#btnBack'), btnJoinGo: $('#btnJoinGo')
   };
   var CHIPS = [];
   function buildChips(n) {
@@ -720,7 +771,7 @@
   ============================================================ */
   var game = {
     mode: 'title',
-    play: 'coop',
+    play: 'solo',
     course: 0,
     flashToken: 0,
     lastCall: 0
@@ -2012,7 +2063,8 @@
         else if (i === S.gate) ch.className = 'chip next';
       }
     }
-    setText(el.soloTag, game.play === 'solo' ? 'SOLO · AUTO-NAV' : 'SKIER · 15 M VISIBILITY');
+    setText(el.soloTag, game.play === 'solo' ? 'SOLO · AUTO-NAV' :
+      ('ROOM ' + room.code + (room.linked ? ' · NAVIGATOR LINKED' : ' · NO NAVIGATOR')));
     el.startPrompt.style.display = (game.mode === 'run' && !S.started) ? '' : 'none';
   }
   function showScreen(name) {
@@ -2070,12 +2122,22 @@
     el.startPrompt.style.display = 'none';
     el.flash.classList.remove('on');
   }
+  function againRun() {
+    if (game.play === 'room') {
+      if (room.role === 'host') beginHostRun();
+      return;
+    }
+    startRun('solo');
+  }
   function startRun(mode) {
-    loadCourse(game.course);
-    game.play = mode === 'solo' ? 'solo' : 'coop';
+    var seed = mode === 'room' ? room.seed : undefined;
+    loadCourse(game.course, seed);
+    game.play = mode === 'solo' ? 'solo' : 'room';
     game.mode = 'run';
     game.lastCall = 0;
-    el.split.classList.toggle('solo', game.play === 'solo');
+    el.split.classList.remove('roomNav');
+    el.split.classList.add('skiOnly');
+    el.room.classList.add('hidden');
     S = newSkier(0, 8);
     snapCam(cam, S);
     rec = [];
@@ -2100,24 +2162,37 @@
     S.ended = reason;
     el.startPrompt.style.display = 'none';
     var finished = !!S.finished;
-    var def = WORLD.def;
     var total = WORLD.gates.length;
-    var g = gradeFor(finished, S.hit, S.time, S.crashes, total, def.par);
+    var g = gradeFor(finished, S.hit, S.time, S.crashes, total, WORLD.def.par);
+    fillResult(finished, g, S.time, S.hit, S.crashes, S.top, S.missed, total, game.play);
+    if (game.play === 'room' && room.role === 'host') {
+      sendMsg({
+        t: 'end', finished: finished ? 1 : 0, time: S.time, hit: S.hit,
+        crashes: S.crashes, top: S.top, missed: S.missed.slice()
+      });
+    }
+    sfx.setEnv(0, 0, false);
+  }
+  function fillResult(finished, g, time, hit, crashes, top, missed, total, mode) {
+    var def = WORLD.def;
     el.rTitle.textContent = finished ? 'RUN COMPLETE' : 'RUN FAILED';
     el.rKicker.textContent = def.name + ' · RUN REPORT';
     el.rGrade.textContent = g.g;
     el.rVerdict.textContent = finished ? g.t : 'THE CLOCK BEAT YOU DOWN';
-    el.rTime.textContent = fmt(S.time);
-    el.rGates.textContent = S.hit + ' / ' + total;
-    el.rCrashes.textContent = String(S.crashes);
-    el.rTop.innerHTML = Math.round(S.top * 3.6) + ' <small style="font-size:.45em;opacity:.6">km/h</small>';
+    el.rTime.textContent = fmt(time);
+    el.rGates.textContent = hit + ' / ' + total;
+    el.rCrashes.textContent = String(crashes);
+    el.rTop.innerHTML = Math.round(top * 3.6) + ' <small style="font-size:.45em;opacity:.6">km/h</small>';
     el.rMissed.textContent = !finished
-      ? (S.missed.length ? ('MISSED GATES: ' + S.missed.join(', ')) : 'NO FINISH — NO SCORE')
-      : (S.missed.length ? ('MISSED GATES: ' + S.missed.join(', ') + '  ·  +5s EACH') : 'ALL GATES CLEAN');
-    el.rMode.textContent = game.play === 'solo' ? 'SOLO · AUTO-NAV' : 'TWO PLAYERS';
+      ? (missed.length ? ('MISSED GATES: ' + missed.join(', ')) : 'NO FINISH — NO SCORE')
+      : (missed.length ? ('MISSED GATES: ' + missed.join(', ') + '  ·  +5s EACH') : 'ALL GATES CLEAN');
+    var guest = mode === 'room-guest';
+    el.rMode.textContent = mode === 'solo' ? 'SOLO · AUTO-NAV' : (guest ? 'ROOM · NAVIGATOR' : 'ROOM · SKIER');
     el.rFoot.textContent = 'PAR ' + fmtShort(def.par) + ' · LIMIT ' + fmtShort(def.timeLimit) + ' · ' + (finished ? 'FINISHED' : 'DNF');
+    el.btnReplay.classList.toggle('hidden', guest);
+    el.btnAgain.classList.toggle('hidden', guest);
+    el.btnMenu.textContent = mode === 'solo' ? 'Menu' : 'Leave room';
     showScreen('result');
-    sfx.setEnv(0, 0, false);
   }
   function gradeFor(finished, hit, time, crashes, total, par) {
     if (!finished) return { g: 'F', t: 'LOST IN THE WHITEOUT' };
@@ -2127,18 +2202,22 @@
     return { g: 'C', t: 'MADE IT DOWN. BARELY.' };
   }
   function toTitle() {
+    leaveRoom();
     game.mode = 'title';
+    game.play = 'solo';
     sfx.setEnv(0, 0, false);
     loadCourse(game.course);
     updateCourseUI();
     idleState();
     showScreen('title');
-    el.split.classList.remove('solo');
+    el.split.classList.remove('roomNav');
+    el.split.classList.add('skiOnly');
     resizeAll();
     updateChipsReset();
   }
   function updateChipsReset() {
-    el.split.classList.remove('solo');
+    el.split.classList.add('skiOnly');
+    el.split.classList.remove('roomNav');
   }
 
   /* ============================================================
@@ -2223,6 +2302,405 @@
   }
 
   /* ============================================================
+     ROOMS — skier hosts, navigator joins with six digits
+     Same model as the other MH Studioz games: PeerJS, no server,
+     nothing stored. The host runs the sim; the guest draws the map.
+  ============================================================ */
+  var PEER_SRC = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js';
+  var peerLib = null;
+  var room = {
+    role: null, code: '', peer: null, conn: null, linked: false,
+    course: 0, seed: 0, lastSend: 0, screen: null
+  };
+  var noteToken = 0;
+
+  function navNote(text, ms) {
+    if (!el.navNote) return;
+    el.navNote.textContent = text;
+    el.navNote.classList.add('on');
+    var tk = ++noteToken;
+    setTimeout(function () {
+      if (tk === noteToken) el.navNote.classList.remove('on');
+    }, ms || 2600);
+  }
+  function loadPeerLib() {
+    if (window.Peer) return Promise.resolve(window.Peer);
+    if (!peerLib) {
+      peerLib = new Promise(function (resolve, reject) {
+        var s = document.createElement('script');
+        s.src = PEER_SRC;
+        s.async = true;
+        s.onload = function () {
+          if (window.Peer) resolve(window.Peer);
+          else { peerLib = null; reject(new Error('ROOM SERVICE DID NOT LOAD')); }
+        };
+        s.onerror = function () {
+          peerLib = null;
+          reject(new Error('ROOM SERVICE UNREACHABLE — CHECK YOUR CONNECTION'));
+        };
+        document.head.appendChild(s);
+      });
+    }
+    return peerLib;
+  }
+  function randomDigits() {
+    var v = new Uint32Array(1);
+    crypto.getRandomValues(v);
+    return String(100000 + (v[0] % 900000));
+  }
+  function randomSeed() {
+    var v = new Uint32Array(1);
+    crypto.getRandomValues(v);
+    return (v[0] >>> 0) || 1;
+  }
+  function openPeer(id) {
+    return loadPeerLib().then(function (Peer) {
+      return new Promise(function (resolve, reject) {
+        var opts = {
+          debug: 0,
+          config: {
+            iceServers: [
+              { urls: 'stun:stun.l.google.com:19302' },
+              { urls: 'stun:stun1.l.google.com:19302' },
+              { urls: 'stun:stun.cloudflare.com:3478' }
+            ]
+          }
+        };
+        var peer = id ? new Peer(id, opts) : new Peer(opts);
+        var settled = false;
+        var timer = setTimeout(function () {
+          if (settled) return;
+          settled = true;
+          peer.destroy();
+          reject(new Error('ROOM SERVICE TIMED OUT — TRY AGAIN'));
+        }, 12000);
+        peer.on('open', function () {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          resolve(peer);
+        });
+        peer.on('error', function (err) {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          peer.destroy();
+          reject(new Error((err && err.message) || 'ROOM SERVICE UNAVAILABLE'));
+        });
+      });
+    });
+  }
+  function sendMsg(msg) {
+    if (!room.conn || !room.conn.open) return;
+    try { room.conn.send(msg); } catch (e) { /* link dropped mid-frame */ }
+  }
+  function roomMsg(text) {
+    if (el.roomMsg) el.roomMsg.textContent = text;
+  }
+  function setStatus(text) {
+    if (el.roomStatus) el.roomStatus.textContent = text;
+  }
+  function showRoomScreen(kind) {
+    var host = kind === 'host';
+    room.screen = kind;
+    el.room.classList.remove('hidden');
+    el.roomKicker.textContent = host ? 'ROOM · YOU SKI' : 'ROOM · YOU NAVIGATE';
+    el.roomTitle.textContent = host ? 'HOST A ROOM' : 'JOIN A ROOM';
+    el.roomCopy.textContent = host
+      ? 'You ski. Your navigator opens this page on another screen, joins with the code below, and sees the whole mountain while you see fifteen metres.'
+      : 'Enter the six-digit code from the skier. You get the map; they get the fog. Keep this tab open for the whole descent.';
+    el.roomCode.classList.toggle('hidden', !host);
+    el.roomWait.classList.toggle('hidden', !host);
+    el.joinRow.classList.toggle('hidden', host);
+    el.btnDrop.classList.toggle('hidden', !host);
+    el.btnLeaveRoom.classList.toggle('hidden', !host);
+    el.btnBack.classList.toggle('hidden', host);
+    if (host) updateHostRoomUI();
+    else {
+      el.joinCode.value = '';
+      setTimeout(function () { try { el.joinCode.focus(); } catch (e) {} }, 40);
+    }
+    roomMsg('');
+  }
+  function updateHostRoomUI() {
+    if (room.role !== 'host') return;
+    el.roomCode.textContent = room.code;
+    el.btnDrop.disabled = !room.linked;
+    el.roomWait.textContent = 'DESCENT: ' + COURSES[game.course].name + ' · ' +
+      (room.linked ? 'NAVIGATOR LINKED' : 'WAITING FOR NAVIGATOR…');
+  }
+  function acceptGuest(conn) {
+    if (room.role !== 'host') { try { conn.close(); } catch (e) {} return; }
+    if (room.conn && room.conn.open) { try { conn.close(); } catch (e) {} return; }
+    conn.on('open', function () {
+      room.conn = conn;
+      room.linked = true;
+      el.navTag.textContent = 'NAVIGATOR · ' + room.code;
+      sendMsg({ t: 'welcome', course: game.course, seed: room.seed });
+      if (game.mode === 'run' && S) sendState();
+      updateHostRoomUI();
+      setStatus('NAVIGATOR LINKED');
+      roomMsg('The navigator has the map. You have the fog.');
+      sfx.ping(660, .2, .06, 'sine');
+    });
+    conn.on('data', function (msg) { onHostMessage(msg); });
+    conn.on('close', function () {
+      if (room.conn === conn) room.conn = null;
+      room.linked = false;
+      if (room.role === 'host') {
+        updateHostRoomUI();
+        setStatus('ROOM OPEN');
+        roomMsg('NAVIGATOR LEFT — SHARE THE CODE TO BRING THEM BACK');
+        if (game.mode === 'run') flash('NAVIGATOR LOST', 1800);
+      }
+    });
+    conn.on('error', function () {});
+  }
+  function onHostMessage(msg) {
+    if (!msg || typeof msg !== 'object') return;
+    if (msg.t === 'hello') {
+      if (game.mode === 'run' && S) sendState();
+    } else if (msg.t === 'bye') {
+      room.linked = false;
+      room.conn = null;
+      updateHostRoomUI();
+    }
+  }
+  function hostRoom() {
+    closeNet();
+    room.role = 'host';
+    room.course = game.course;
+    room.seed = randomSeed();
+    room.linked = false;
+    showRoomScreen('host');
+    setStatus('OPENING ROOM…');
+    var attempts = 0;
+    function attempt() {
+      room.code = randomDigits();
+      openPeer('blindrun-' + room.code).then(function (peer) {
+        if (room.role !== 'host') { peer.destroy(); return; }
+        room.peer = peer;
+        peer.on('connection', acceptGuest);
+        peer.on('error', function (err) {
+          if (!err || err.type === 'peer-unavailable') return;
+          setStatus('ROOM SERVICE LOST');
+          roomMsg('THE ROOM DROPPED — LEAVE AND HOST AGAIN');
+        });
+        updateHostRoomUI();
+        setStatus('SHARE THIS CODE');
+        roomMsg('Keep this tab open. The room closes when you leave.');
+      }).catch(function (err) {
+        if (attempts++ < 4 && /unavailable|taken/i.test(err.message)) { attempt(); return; }
+        room.role = null;
+        setStatus('ROOM FAILED');
+        roomMsg(err.message || 'COULD NOT OPEN A ROOM');
+      });
+    }
+    attempt();
+  }
+  function showJoinRoom() {
+    closeNet();
+    room.role = 'guest';
+    room.linked = false;
+    el.navTag.textContent = 'NAVIGATOR';
+    showRoomScreen('join');
+    setStatus('JOIN A ROOM');
+  }
+  function joinRoom(code) {
+    code = String(code || '').replace(/\D/g, '').slice(0, 6);
+    if (code.length !== 6) { roomMsg('THE CODE IS SIX DIGITS'); return; }
+    closeNet();
+    room.role = 'guest';
+    room.code = code;
+    room.linked = false;
+    setStatus('CONNECTING…');
+    roomMsg('REACHING THE ROOM…');
+    openPeer().then(function (peer) {
+      if (room.role !== 'guest') { peer.destroy(); return; }
+      room.peer = peer;
+      peer.on('error', function () { roomMsg('ROOM CONNECTION FAILED'); });
+      var conn = peer.connect('blindrun-' + code, { reliable: true });
+      room.conn = conn;
+      var opened = false;
+      var timer = setTimeout(function () {
+        if (opened) return;
+        opened = true;
+        roomMsg('ROOM NOT FOUND — CHECK THE SIX DIGITS');
+        setStatus('JOIN FAILED');
+        closeNet();
+      }, 12000);
+      conn.on('open', function () {
+        if (opened) return;
+        opened = true;
+        clearTimeout(timer);
+        room.linked = true;
+        setStatus('LINKED');
+        roomMsg('WAITING FOR THE SKIER TO DROP IN…');
+        el.navTag.textContent = 'NAVIGATOR · ' + code;
+        sendMsg({ t: 'hello' });
+      });
+      conn.on('data', function (msg) { onGuestMessage(msg); });
+      conn.on('close', function () {
+        if (room.role !== 'guest') return;
+        room.linked = false;
+        setStatus('LINK LOST');
+        roomMsg('THE SKIER LEFT THE ROOM');
+        if (game.mode === 'run') navNote('HOST LEFT THE ROOM', 6000);
+      });
+      conn.on('error', function () { roomMsg('ROOM CONNECTION FAILED'); });
+    }).catch(function (err) {
+      setStatus('JOIN FAILED');
+      roomMsg(err.message || 'COULD NOT REACH THE ROOM SERVICE');
+      closeNet();
+    });
+  }
+  function submitJoin() {
+    if (!room.role) room.role = 'guest';
+    joinRoom(el.joinCode.value);
+  }
+  function onGuestMessage(msg) {
+    if (!msg || typeof msg !== 'object') return;
+    if (msg.t === 'welcome' || msg.t === 'restart') {
+      var idx = clamp(msg.course | 0, 0, COURSES.length - 1);
+      room.course = idx;
+      room.seed = msg.seed >>> 0;
+      game.course = idx;
+      loadCourse(idx, room.seed);
+      updateCourseUI();
+      enterGuestRun();
+      if (msg.t === 'restart') navNote('NEW DESCENT', 2200);
+    } else if (msg.t === 'state') {
+      applyNetState(msg.s);
+    } else if (msg.t === 'end') {
+      guestResult(msg);
+    }
+  }
+  function enterGuestRun() {
+    game.play = 'room';
+    game.mode = 'run';
+    el.split.classList.remove('skiOnly');
+    el.split.classList.add('roomNav');
+    el.room.classList.add('hidden');
+    S = newSkier(0, 8);
+    S.started = false;
+    trail = [[0, 8]];
+    hudCache = {};
+    showScreen(null);
+    resizeAll();
+    sfx.init();
+    syncHud();
+    navNote('WAITING FOR THE SKIER', 3200);
+  }
+  function sendState() {
+    if (!S || !room.linked) return;
+    var mask = 0;
+    for (var i = 0; i < S.missed.length; i++) mask |= 1 << (S.missed[i] - 1);
+    sendMsg({
+      t: 'state',
+      s: [
+        Math.round(S.time * 10) / 10, Math.round(S.x * 10) / 10, Math.round(S.z * 10) / 10,
+        Math.round(S.heading * 1000) / 1000, Math.round(S.speed * 100) / 100,
+        S.gate, S.hit, S.crashes, Math.round(S.top * 10) / 10,
+        S.started ? 1 : 0, S.finished ? 1 : 0, S.ended ? 1 : 0,
+        S.crashed ? 1 : 0, mask, Math.round(S.steer * 100) / 100, crashKindId(S.crashKind)
+      ]
+    });
+  }
+  function roomTick(dt) {
+    if (game.play !== 'room' || room.role !== 'host') return;
+    room.lastSend += dt;
+    if (room.lastSend < 0.1) return;
+    room.lastSend = 0;
+    sendState();
+  }
+  function crashKindId(kind) {
+    return kind === 'tree' ? 1 : kind === 'rock' ? 2 : kind === 'pole' ? 3 :
+      kind === 'landing' ? 4 : kind === 'cliff' ? 5 : 0;
+  }
+  function decodeMissed(mask) {
+    var out = [];
+    for (var i = 0; i < 20; i++) if (mask & (1 << i)) out.push(i + 1);
+    return out;
+  }
+  function applyNetState(s) {
+    if (!S || !s || room.role !== 'guest') return;
+    var wasStarted = S.started, wasFinished = S.finished;
+    var prevHit = S.hit, prevCrash = S.crashes, prevMiss = S.missed.length;
+    S.time = s[0]; S.x = s[1]; S.z = s[2]; S.heading = s[3]; S.speed = s[4];
+    S.gate = s[5]; S.hit = s[6]; S.crashes = s[7]; S.top = s[8];
+    S.started = !!s[9]; S.finished = !!s[10]; S.ended = !!s[11];
+    S.crashed = s[12] === 1;
+    S.missed = decodeMissed(s[13]);
+    S.steer = s[14] || 0;
+    var kinds = ['', 'tree', 'rock', 'pole', 'landing', 'cliff'];
+    S.crashKind = kinds[s[15]] || '';
+    if (!trail.length || Math.hypot(S.x - trail[trail.length - 1][0], S.z - trail[trail.length - 1][1]) > 3) {
+      trail.push([S.x, S.z]);
+      if (trail.length > 260) trail.shift();
+    }
+    if (!wasStarted && S.started) navNote('SKIER IS AWAY', 2400);
+    if (S.hit > prevHit) { navNote('GATE ' + S.hit + ' — CLEAN', 1800); sfx.gate(S.hit); }
+    if (S.missed.length > prevMiss) { navNote('GATE MISSED · +5s', 2200); sfx.miss(); }
+    if (S.crashes > prevCrash) {
+      navNote('CRASH' + (S.crashKind ? ' — ' + S.crashKind.toUpperCase() : ''), 2600);
+      sfx.crash();
+    }
+    if (S.finished && !wasFinished) navNote('FINISH — ' + fmt(S.time), 3000);
+    syncHud();
+  }
+  function guestResult(msg) {
+    if (game.mode !== 'run') return;
+    game.mode = 'results';
+    var finished = !!msg.finished;
+    var total = WORLD.gates.length;
+    var hit = Math.max(0, msg.hit | 0);
+    var crashes = Math.max(0, msg.crashes | 0);
+    var g = gradeFor(finished, hit, msg.time, crashes, total, WORLD.def.par);
+    fillResult(finished, g, msg.time, hit, crashes, msg.top, msg.missed || [], total, 'room-guest');
+    S.ended = 'finish';
+    sfx.setEnv(0, 0, false);
+  }
+  function beginHostRun() {
+    if (room.role !== 'host') return;
+    if (!room.linked) { roomMsg('WAITING FOR A NAVIGATOR — SHARE THE CODE'); return; }
+    room.seed = randomSeed();
+    room.lastSend = 1;
+    sendMsg({ t: 'restart', course: game.course, seed: room.seed });
+    startRun('room');
+  }
+  function closeNet() {
+    if (room.conn) {
+      try { room.conn.send({ t: 'bye' }); } catch (e) {}
+      try { room.conn.close(); } catch (e) {}
+    }
+    if (room.peer) {
+      try { room.peer.destroy(); } catch (e) {}
+    }
+    room.peer = null;
+    room.conn = null;
+    room.linked = false;
+    room.role = null;
+    room.code = '';
+    if (el.navTag) el.navTag.textContent = 'NAVIGATOR';
+    if (el.navNote) el.navNote.classList.remove('on');
+  }
+  function leaveRoom() {
+    closeNet();
+    room.screen = null;
+    if (el.room) el.room.classList.add('hidden');
+  }
+  function cancelRoom() {
+    leaveRoom();
+    game.mode = 'title';
+    game.play = 'solo';
+    idleState();
+    showScreen('title');
+    el.split.classList.remove('roomNav');
+    el.split.classList.add('skiOnly');
+    resizeAll();
+  }
+
+  /* ============================================================
      RECORD / REPLAY
   ============================================================ */
   function pushSample() {
@@ -2276,7 +2754,7 @@
     snapCam(rp.cam, rp.st);
     el.rpCalls.innerHTML = '';
     el.rpEnd.classList.remove('on');
-    el.rpMode.textContent = game.play === 'solo' ? '· AUTO-NAV CALLS' : '· CALL SHEET';
+    el.rpMode.textContent = game.play === 'solo' ? '· AUTO-NAV CALLS' : '· THE DESCENT';
     sfx.init();
   }
   function endReplayToResults() {
@@ -2343,13 +2821,22 @@
     }
     if (e.repeat) return;
     sfx.init();
+    if (!el.room.classList.contains('hidden')) {
+      if (code === 'Escape') cancelRoom();
+      else if (code === 'Enter') {
+        if (room.screen === 'host') beginHostRun();
+        else submitJoin();
+      }
+      return;
+    }
     if (code === 'KeyM') {
       var m = sfx.mute();
       flash(m ? 'SOUND OFF' : 'SOUND ON', 900);
       return;
     }
     if (game.mode === 'title') {
-      if (code === 'Enter') startRun('coop');
+      if (code === 'Enter') hostRoom();
+      else if (code === 'KeyJ') showJoinRoom();
       else if (code === 'Digit1' || code === 'Digit2' || code === 'Digit3') selectCourse(Number(code.slice(5)) - 1);
       else if (code === 'KeyS') startRun('solo');
       else if (code === 'ArrowLeft') selectCourse(game.course - 1);
@@ -2357,6 +2844,10 @@
       return;
     }
     if (game.mode === 'run') {
+      if (room.role === 'guest') {
+        if (code === 'Escape') toTitle();
+        return;
+      }
       if (code === 'KeyA' || code === 'ArrowLeft') keys.left = true;
       if (code === 'KeyD' || code === 'ArrowRight') keys.right = true;
       if (code === 'KeyW' || code === 'ArrowUp') keys.tuck = true;
@@ -2365,7 +2856,7 @@
     }
     if (game.mode === 'results') {
       if (code === 'Space' || code === 'Enter') startReplay();
-      else if (code === 'KeyR') startRun(game.play);
+      else if (code === 'KeyR') againRun();
       else if (code === 'Escape') toTitle();
       return;
     }
@@ -2386,10 +2877,18 @@
   });
   window.addEventListener('blur', clearKeys);
 
-  el.btnCoop.addEventListener('click', function (e) { e.target.blur(); startRun('coop'); });
+  el.btnHost.addEventListener('click', function (e) { e.target.blur(); hostRoom(); });
+  el.btnJoin.addEventListener('click', function (e) { e.target.blur(); showJoinRoom(); });
   el.btnSolo.addEventListener('click', function (e) { e.target.blur(); startRun('solo'); });
+  el.btnDrop.addEventListener('click', function (e) { e.target.blur(); beginHostRun(); });
+  el.btnLeaveRoom.addEventListener('click', function (e) { e.target.blur(); cancelRoom(); });
+  el.btnBack.addEventListener('click', function (e) { e.target.blur(); cancelRoom(); });
+  el.btnJoinGo.addEventListener('click', function (e) { e.target.blur(); submitJoin(); });
+  el.joinCode.addEventListener('keydown', function (e) {
+    if (e.code === 'Enter') { e.preventDefault(); e.stopPropagation(); submitJoin(); }
+  });
   el.btnReplay.addEventListener('click', function (e) { e.target.blur(); startReplay(); });
-  el.btnAgain.addEventListener('click', function (e) { e.target.blur(); startRun(game.play); });
+  el.btnAgain.addEventListener('click', function (e) { e.target.blur(); againRun(); });
   el.btnMenu.addEventListener('click', function (e) { e.target.blur(); toTitle(); });
 
   /* ============================================================
@@ -2397,14 +2896,14 @@
   ============================================================ */
   function fitCanvas(cv, cssW, cssH, scaleTarget) {
     if (cssW < 2 || cssH < 2) return;
-    var iw = Math.max(240, Math.min(1000, Math.round(cssW * scaleTarget)));
+    var iw = Math.max(240, Math.min(1600, Math.round(cssW * scaleTarget)));
     var ih = Math.round(iw * (cssH / cssW));
     cv.width = iw;
     cv.height = Math.max(160, ih);
   }
   function resizeAll() {
     var sk = el.cvSk.parentNode;
-    fitCanvas(el.cvSk, sk.clientWidth, sk.clientHeight, 0.85);
+    fitCanvas(el.cvSk, sk.clientWidth, sk.clientHeight, 1);
     var mw = el.cvMap.parentNode;
     var dpr = Math.min(2, window.devicePixelRatio || 1);
     if (mw.clientWidth > 2) {
@@ -2435,7 +2934,9 @@
   function stepAll(dt) {
     tNow += dt;
     if (game.mode === 'run') {
-      if (S && !S.ended) {
+      if (room.role === 'guest') {
+        /* the navigator's map is fed by the host's stream */
+      } else if (S && !S.ended) {
         var inp = readInput();
         stepSkier(S, dt, inp);
         // events
@@ -2457,8 +2958,8 @@
         }
         S.ev.length = 0;
         updateCam(cam, S, dt);
-        navUpdate();
-        navTick();
+        if (game.play === 'solo') { navUpdate(); navTick(); }
+        roomTick(dt);
         // trail
         if (!trail.length || Math.hypot(S.x - trail[trail.length - 1][0], S.z - trail[trail.length - 1][1]) > 3) {
           trail.push([S.x, S.z]);
@@ -2482,10 +2983,10 @@
   function drawAll() {
     if (game.mode === 'run' || game.mode === 'title' || game.mode === 'results') {
       if (S) {
-        if (el.cvSk.width > 2 && el.cvSk.height > 2) {
+        if (room.role !== 'guest' && el.cvSk.width > 2 && el.cvSk.height > 2) {
           drawSkierView(el.cvSk.getContext('2d'), el.cvSk.width, el.cvSk.height, S, cam, tNow * 1000, false);
         }
-        if (el.cvMap.width > 2 && el.cvMap.height > 2 && game.mode !== 'replay') {
+        if (!el.split.classList.contains('skiOnly') && el.cvMap.width > 2 && el.cvMap.height > 2 && game.mode !== 'replay') {
           var mctx = el.cvMap.getContext('2d');
           var dpr = el.cvMap.width / Math.max(1, el.cvMap.parentNode.clientWidth);
           mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -2509,6 +3010,7 @@
   ============================================================ */
   buildCourseList();
   updateCourseUI();
+  el.split.classList.add('skiOnly');
   idleState();
   showScreen('title');
   resizeAll();
