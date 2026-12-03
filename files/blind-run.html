@@ -2558,7 +2558,8 @@
      the same generated mountain locally and only positions move.
   ============================================================ */
   var PEER_SRC = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js';
-  var PEER_MAX = 8;
+  var RIDER_MAX = 8;
+  var PEER_MAX = RIDER_MAX - 1;
   var RIDER_COLORS = ['#c53b2e', '#3d7fb8', '#3f9c6a', '#c9932f', '#7d5fb2', '#c46a3a', '#3f9aa0', '#b0547e'];
   var RIDER_KITS = [
     [197, 59, 46], [61, 127, 184], [63, 156, 106], [201, 147, 47],
@@ -2796,7 +2797,7 @@
       el.roomKicker.textContent = room.mode === 'race' ? 'RACE · YOU HOST' : 'BLIND PAIR · YOU SKI';
       el.roomWait.textContent = room.mode === 'pair'
         ? 'DESCENT: ' + d.name + ' · ' + d.runName + (room.linked ? ' · NAVIGATOR LINKED' : ' · WAITING FOR NAVIGATOR…')
-        : 'RIDERS ' + (room.conns.length + 1) + ' / ' + PEER_MAX + ' · ' +
+        : 'RIDERS ' + (room.conns.length + 1) + ' / ' + RIDER_MAX + ' · ' +
           (room.racing ? 'RACE RUNNING' : 'WAITING TO START');
       if (room.mode === 'pair') {
         el.roomWait.textContent = 'DESCENT: ' + d.name + ' · ' + d.runName +
