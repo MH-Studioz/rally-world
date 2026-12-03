@@ -107,6 +107,7 @@
   .ctrl{background:rgba(219,227,232,.96);padding:10px 13px}
   .ctrl .who{font-family:var(--mono);font-size:9px;letter-spacing:.22em;font-weight:600;opacity:.65}
   .ctrl .what{font-size:clamp(12px,1.3vw,15px);line-height:1.4;margin-top:3px}
+  .ctrl.wide{grid-column:1/-1}
   .ctrl kbd{font-family:var(--mono);font-size:.9em;border:1px solid rgba(16,22,25,.45);
     padding:0 3px;background:rgba(255,255,255,.35)}
   .how{margin:12px 0 0;padding:0;list-style:none;counter-reset:n}
@@ -114,15 +115,15 @@
     font-size:clamp(11.5px,1.28vw,14px);line-height:1.45;max-width:60em}
   .how li:before{content:counter(n);position:absolute;left:0;top:.1em;font-family:var(--mono);
     font-size:10px;font-weight:600;color:var(--red)}
-  .courses{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(16,22,25,.3);
+  .courses{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(16,22,25,.3);
     border:1px solid rgba(16,22,25,.3);margin-top:14px}
   .course{position:relative;background:rgba(219,227,232,.96);border:0;text-align:left;cursor:pointer;
     padding:10px 12px 12px;font-family:var(--sans);color:var(--ink);min-width:0}
   .course:hover{background:#e9eff3}
   .course .no{display:flex;justify-content:space-between;gap:6px;font-family:var(--mono);
     font-size:8.5px;letter-spacing:.18em;font-weight:600;opacity:.6;white-space:nowrap}
-  .course .nm{font-weight:800;text-transform:uppercase;letter-spacing:-.02em;line-height:1;
-    font-size:clamp(15px,1.7vw,21px);margin-top:6px}
+  .course .nm{font-weight:800;text-transform:uppercase;letter-spacing:-.03em;line-height:1;
+    font-size:clamp(12px,1.32vw,17px);margin-top:6px}
   .course .mt{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;opacity:.64;
     margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .course .bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red);
@@ -164,7 +165,63 @@
   .roomMsg{font-family:var(--mono);font-size:10px;letter-spacing:.12em;opacity:.78;min-height:1.5em;margin-top:8px}
   .btn[disabled]{opacity:.34;cursor:not-allowed;background:transparent;color:var(--ink);border-color:rgba(16,22,25,.3)}
   .btn[disabled]:hover{background:transparent;color:var(--ink);border-color:rgba(16,22,25,.3)}
-  @media(max-width:900px){.navTag{display:none}}
+
+  /* ---------- race room / live board ---------- */
+  .raceBoard{position:absolute;right:14px;top:64px;z-index:5;width:min(212px,46vw);
+    background:rgba(16,22,25,.82);color:#e8eff3;font-family:var(--mono);pointer-events:none;
+    border-left:3px solid var(--red)}
+  .rbHead{display:flex;justify-content:space-between;gap:8px;padding:6px 9px;
+    font-size:9px;letter-spacing:.18em;opacity:.7;border-bottom:1px solid rgba(232,239,243,.18)}
+  .rbRow{display:flex;align-items:center;gap:6px;padding:5px 9px;font-size:10.5px;line-height:1.1;
+    border-bottom:1px solid rgba(232,239,243,.08);white-space:nowrap}
+  .rbRow:last-child{border-bottom:0}
+  .rbRow.me{background:rgba(197,59,46,.24)}
+  .rbRow b{width:11px;font-weight:600;opacity:.72;flex:0 0 auto}
+  .rbRow i{width:5px;height:5px;border-radius:50%;flex:0 0 auto}
+  .rbRow span{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;letter-spacing:.05em}
+  .rbRow em{font-style:normal;opacity:.8;font-size:9.5px;flex:0 0 auto}
+  .raceCount{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:8;
+    font-family:var(--mono);font-weight:700;font-size:clamp(74px,16vw,190px);line-height:1;
+    color:#f2f7f9;text-shadow:0 4px 0 rgba(16,22,25,.35),0 0 60px rgba(16,22,25,.5);
+    pointer-events:none;letter-spacing:-.05em}
+  .raceCount.go{color:var(--warm);font-size:clamp(52px,10vw,120px);letter-spacing:.06em}
+  .modeTabs{display:flex;gap:1px;background:rgba(16,22,25,.3);border:1px solid rgba(16,22,25,.3);
+    margin:12px 0 0}
+  .modeTab{flex:1 1 50%;border:0;background:rgba(219,227,232,.96);color:var(--ink);cursor:pointer;
+    font-family:var(--mono);font-size:10px;letter-spacing:.14em;font-weight:600;padding:10px 8px}
+  .modeTab:hover{background:#e9eff3}
+  .modeTab.sel{background:var(--ink);color:var(--snow)}
+  .modeTab[disabled]{opacity:.4;cursor:not-allowed}
+  .roomMap{font-family:var(--mono);font-size:10px;letter-spacing:.09em;line-height:1.55;
+    color:var(--ink);opacity:.8;margin-top:10px;border-left:2px solid var(--red);padding-left:9px}
+  .nameRow{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .nameRow label{font-family:var(--mono);font-size:9px;letter-spacing:.2em;font-weight:600;opacity:.62}
+  #riderName{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+    padding:7px 9px;width:min(190px,58vw);background:rgba(255,255,255,.45);
+    border:1px solid rgba(16,22,25,.4);color:var(--ink);outline:none}
+  #riderName:focus{background:#fff;border-color:var(--ink)}
+  .riderList{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;min-height:0}
+  .riderRow{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9.5px;
+    letter-spacing:.1em;border:1px solid rgba(16,22,25,.3);padding:4px 7px;background:rgba(255,255,255,.22)}
+  .riderRow i{width:6px;height:6px;border-radius:50%;flex:0 0 auto}
+  .riderRow.you{background:var(--ink);color:var(--snow);border-color:var(--ink)}
+  .riderRow .host{font-size:8px;opacity:.55;letter-spacing:.16em}
+  .raceTableWrap{margin-top:14px;border:1px solid rgba(16,22,25,.3);background:rgba(219,227,232,.96)}
+  .rtHead{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;
+    border-bottom:1px solid rgba(16,22,25,.3);font-family:var(--mono);font-size:9px;
+    letter-spacing:.2em;font-weight:600;opacity:.72}
+  .raceTable{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:11px}
+  .raceTable th{font-size:8px;letter-spacing:.16em;font-weight:600;text-align:left;opacity:.6;
+    padding:5px 10px;border-bottom:1px solid rgba(16,22,25,.18)}
+  .raceTable td{padding:6px 10px;border-bottom:1px solid rgba(16,22,25,.12);white-space:nowrap}
+  .raceTable tr:last-child td{border-bottom:0}
+  .raceTable tr.me td{background:rgba(197,59,46,.12);font-weight:600}
+  .raceTable td.pl{width:44px;font-weight:600;color:var(--red)}
+  .raceTable td.nm{max-width:180px;overflow:hidden;text-overflow:ellipsis}
+  .raceTable td.tm{text-align:right;font-variant-numeric:tabular-nums}
+  .raceNote{font-family:var(--mono);font-size:9px;letter-spacing:.12em;opacity:.62;
+    padding:8px 10px;border-top:1px solid rgba(16,22,25,.18);line-height:1.5}
+  @media(max-width:900px){.navTag{display:none}.courses{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:620px){.ctrlGrid{grid-template-columns:1fr}.rGrid{grid-template-columns:1fr 1fr}
     .courses{grid-template-columns:1fr}.course .mt{white-space:normal}
     .stat:nth-child(3){display:none}}
@@ -211,6 +268,8 @@
         <div class="plate" id="clock">0:00.0</div>
         <div class="plate" id="gateCount">GATES 0 / 6</div>
       </div>
+      <div class="raceBoard hidden" id="raceBoard"></div>
+      <div class="raceCount hidden" id="raceCount">3</div>
       <div class="flash" id="flash"></div>
       <div class="autoNav" id="autoNav"></div>
       <div class="soloTag" id="soloTag">SKIER</div>
@@ -233,26 +292,28 @@
 
   <div id="titleScreen" class="screen">
     <div class="sheet">
-      <div class="kicker"><span id="tCourse">FALL LINE · A WHITEOUT DESCENT</span><span>TWO SCREENS · ONE ROOM</span></div>
+      <div class="kicker"><span id="tCourse">INTERMEDIATE · A GENERATED DESCENT</span><span>RACE A ROOM · OR GO BLIND</span></div>
       <h1>BLIND <span>RUN</span></h1>
-      <p class="tagline">&ldquo;You go. They see. Don&rsquo;t stop.&rdquo;</p>
+      <p class="tagline">&ldquo;Four mountains. One line. Bring friends.&rdquo;</p>
       <div class="rule"></div>
       <div class="ctrlGrid">
-        <div class="ctrl"><div class="who">SKIER — HOSTS THE ROOM</div><div class="what"><kbd>A</kbd><kbd>D</kbd> steer &middot; <kbd>W</kbd> tuck &middot; <kbd>S</kbd> brake. You see about fifteen metres. Host, then share the six digits.</div></div>
-        <div class="ctrl"><div class="who">NAVIGATOR — JOINS THE ROOM</div><div class="what">Open this page on your own screen, join with the code, and watch the whole mountain. Call every gate out loud.</div></div>
+        <div class="ctrl"><div class="who">RACE ROOM — EVERYONE SKIS</div><div class="what">Same seeded mountain, up to eight riders, one full screen each. Host, share the six digits, and drop in together. <kbd>A</kbd><kbd>D</kbd> steer &middot; <kbd>W</kbd> tuck &middot; <kbd>S</kbd> brake.</div></div>
+        <div class="ctrl"><div class="who">BLIND PAIR — TWO JOBS</div><div class="what">One skier sees about fifteen metres. One navigator joins with the code and sees the whole mountain. Talk them through the gates.</div></div>
+        <div class="ctrl wide"><div class="who">FOUR DIFFICULTIES</div><div class="what">Every run is generated from a six-digit seed: easy glades, balanced trees, hard chutes, expert darkness. The seed is the mountain &mdash; share it and race the exact same line.</div></div>
       </div>
       <div class="courses" id="courseList"></div>
       <ol class="how">
-        <li>No split screen. The skier hosts a room that sees fifteen metres. The navigator joins from another screen with the six-digit code and gets the whole mountain.</li>
-        <li>Talk them down &mdash; same room or a call. A crash is a real tumble that costs you seconds; miss a gate and it costs five. Every descent has its own clock.</li>
-        <li>One run, two jobs: gates, trees, rocks, the jump and the cliff edges for the navigator; fog and the line for the skier. Solo mode keeps a synthetic navigator with no map.</li>
+        <li>Pick a difficulty. Every run is generated from a seed, so the same six digits rebuild the same gates, trees and rocks on every screen.</li>
+        <li>Race room: host, share the code, up to eight riders drop in together. Blind pair: one skier in the fog, one navigator with the map.</li>
+        <li>Miss a gate and five seconds goes on your clock; a crash is a real tumble. Finish, then send the challenge link so a friend opens the same run with your time as the target.</li>
       </ol>
       <div class="actions">
-        <button class="btn" id="btnHost">Host a room &mdash; Enter</button>
+        <button class="btn" id="btnRace">Race a room &mdash; R</button>
+        <button class="btn ghost" id="btnHost">Host blind pair &mdash; Enter</button>
         <button class="btn ghost" id="btnJoin">Join a room &mdash; J</button>
-        <button class="btn ghost" id="btnSolo">Solo &mdash; auto-nav</button>
+        <button class="btn ghost" id="btnSolo">Solo &mdash; S</button>
       </div>
-      <div class="footNote"><span id="tKeys">1&ndash;3 course &middot; ENTER host &middot; J join &middot; S solo &middot; M mute</span><span id="tMeta">PAR 1:26 &middot; LIMIT 1:52</span></div>
+      <div class="footNote"><span id="tKeys">1&ndash;4 difficulty &middot; R race &middot; ENTER blind pair &middot; J join &middot; S solo &middot; M mute</span><span id="tMeta">SEED 731904 &middot; PAR 1:08 &middot; LIMIT 1:32</span></div>
     </div>
   </div>
 
@@ -267,10 +328,20 @@
         <div><div class="k">CRASHES</div><div class="v" id="rCrashes">0</div></div>
         <div><div class="k">TOP SPEED</div><div class="v" id="rTop">0 <small style="font-size:.45em;opacity:.6">km/h</small></div></div>
       </div>
+      <div class="raceTableWrap hidden" id="raceWrap">
+        <div class="rtHead"><span>RACE STANDINGS</span><span id="raceMeta">LIVE</span></div>
+        <table class="raceTable">
+          <thead><tr><th>PL</th><th>RIDER</th><th>TIME</th><th>GATES</th><th>CRASH</th></tr></thead>
+          <tbody id="raceRows"></tbody>
+        </table>
+        <div class="raceNote" id="raceNote"></div>
+      </div>
       <div class="missedLine" id="rMissed"></div>
+      <div class="missedLine" id="rCompare"></div>
       <div class="actions">
         <button class="btn" id="btnReplay">Watch replay &mdash; Space</button>
         <button class="btn ghost" id="btnAgain">Run again &mdash; R</button>
+        <button class="btn ghost hidden" id="btnChallenge">Copy challenge link</button>
         <button class="btn ghost" id="btnMenu">Menu</button>
       </div>
       <div class="footNote"><span id="rFoot">PAR 1:35 &middot; TIME LIMIT 2:15</span><span>SPACE replay &middot; R restart</span></div>
@@ -279,22 +350,30 @@
 
   <div id="roomScreen" class="screen hidden">
     <div class="sheet roomSheet">
-      <div class="kicker"><span id="roomKicker">ROOM &middot; YOU SKI</span><span id="roomStatus">READY</span></div>
-      <h2 id="roomTitle">HOST A ROOM</h2>
+      <div class="kicker"><span id="roomKicker">RACE &middot; YOU HOST</span><span id="roomStatus">READY</span></div>
+      <h2 id="roomTitle">RACE ROOM</h2>
       <p class="tagline" id="roomCopy"></p>
+      <div class="modeTabs" id="modeTabs">
+        <button type="button" class="modeTab sel" id="modeRace">RACE ROOM</button>
+        <button type="button" class="modeTab" id="modePair">BLIND PAIR</button>
+      </div>
+      <div class="roomMap" id="roomMap"></div>
+      <div class="nameRow"><label for="riderName">RIDER NAME</label><input id="riderName" maxlength="12" autocomplete="off" spellcheck="false" aria-label="Rider name"></div>
+      <div class="riderList" id="riderList"></div>
       <div class="roomCode" id="roomCode">000000</div>
-      <div class="roomWait" id="roomWait">WAITING FOR NAVIGATOR&hellip;</div>
+      <div class="roomWait" id="roomWait">WAITING FOR RIDERS&hellip;</div>
       <div class="joinRow hidden" id="joinRow">
         <input id="joinCode" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="off" aria-label="Six-digit room code">
         <button class="btn" id="btnJoinGo">Join</button>
       </div>
       <div class="roomMsg" id="roomMsg"></div>
       <div class="actions">
-        <button class="btn" id="btnDrop" disabled>Drop in &mdash; Enter</button>
+        <button class="btn" id="btnDrop" disabled>START RACE &mdash; ENTER</button>
+        <button class="btn ghost" id="btnNewMap">New mountain</button>
         <button class="btn ghost" id="btnLeaveRoom">Leave room</button>
         <button class="btn ghost hidden" id="btnBack">Back</button>
       </div>
-      <div class="footNote"><span>SKIER SEES 15 M &middot; NAVIGATOR SEES THE MOUNTAIN</span><span>ESC BACK</span></div>
+      <div class="footNote"><span>UP TO 8 RIDERS &middot; SAME SEEDED MOUNTAIN &middot; NO ACCOUNT</span><span>ESC BACK</span></div>
     </div>
   </div>
 
@@ -346,47 +425,127 @@
   /* ============================================================
      COURSE / PALETTE
   ============================================================ */
-  var COURSES = [
+  /* ============================================================
+     DIFFICULTY / PROCEDURAL COURSES
+     Four tiers. Every run builds a fresh mountain from a seed, so
+     the same six digits rebuild the same line on every screen and
+     a challenge link can hand a friend the exact run.
+  ============================================================ */
+  var DIFFS = [
     {
-      id: 'fall', num: '01', name: 'FALL LINE', sub: 'THE CLASSIC WHITEOUT', rank: 'II',
-      seed: 20261128, zmax: 1780, finishZ: 1560, timeLimit: 94, par: 74,
-      width: [44, 8, 5], chutes: [],
-      grade: [[0, .30], [90, .30], [160, .24], [260, .30], [350, .35], [440, .50],
-        [560, .54], [700, .58], [780, .62], [820, .34], [900, .30], [1000, .34],
-        [1150, .30], [1300, .26], [1430, .20], [1520, .12], [1600, .06], [1780, .04]],
-      jumpZ: 806,
-      gateStart: 118, gateEnd: 1432, gates: 10, gateWide: 8.5, gateTight: 4.2,
-      gateSwing: 3.4, curveAmp: 24, curveFreq: 2.4,
-      bands: [{ z0: 958, z1: 1148, stepZ: 7.4, stepX: 6.6 }],
-      edgeTrees: 26, midTrees: 7, rocks: 44
+      key: 'easy', num: '01', name: 'EASY', rank: 'I',
+      sub: 'WIDE · SHORT · FORGIVING',
+      salt: 0x11a3f5, len: [900, 1020], base: .235, amp: .05,
+      width: 52, widthAmp: [7, 3],
+      gates: 8, gateWide: 12, gateTight: 7, gateSwing: 4.4, curveAmp: 26, curveFreq: 2.1,
+      chutes: 0, bands: 1, bandStep: [10.5, 10.5], midTrees: 0, edgeTrees: 8, rocks: 12,
+      fog: [28, 62], parSpeed: 17, timePad: 26, preview: 204118
     },
     {
-      id: 'chute', num: '02', name: 'THE CHUTE', sub: 'STEEP, NARROW, NO MERCY', rank: 'III',
-      seed: 771903, zmax: 1720, finishZ: 1500, timeLimit: 92, par: 74,
-      width: [31, 5.5, 3.5], chutes: [[430, 780, .62]],
-      grade: [[0, .34], [80, .36], [150, .30], [240, .40], [330, .46], [420, .64],
-        [540, .68], [660, .72], [760, .66], [820, .42], [900, .40], [1000, .48],
-        [1120, .44], [1240, .36], [1360, .26], [1450, .16], [1520, .08], [1720, .05]],
-      jumpZ: 700,
-      gateStart: 112, gateEnd: 1370, gates: 11, gateWide: 7.5, gateTight: 3.6,
-      gateSwing: 3, curveAmp: 18, curveFreq: 2.9,
-      bands: [{ z0: 900, z1: 1042, stepZ: 6.6, stepX: 5.8 }],
-      edgeTrees: 24, midTrees: 5, rocks: 58
+      key: 'intermediate', num: '02', name: 'INTERMEDIATE', rank: 'II',
+      sub: 'BALANCED · GATES · TREES',
+      salt: 0x2b7d91, len: [1220, 1380], base: .30, amp: .075,
+      width: 42, widthAmp: [9, 4],
+      gates: 10, gateWide: 9.5, gateTight: 5, gateSwing: 4, curveAmp: 28, curveFreq: 2.4,
+      chutes: 0, bands: 2, bandStep: [8.5, 8], midTrees: 5, edgeTrees: 18, rocks: 34,
+      fog: [20, 58], parSpeed: 19.5, timePad: 24, preview: 731904
     },
     {
-      id: 'timber', num: '03', name: 'TIMBER', sub: 'A KILOMETRE OF TREES', rank: 'III',
-      seed: 441208, zmax: 1900, finishZ: 1680, timeLimit: 98, par: 78,
-      width: [40, 9, 6], chutes: [[700, 860, .78]],
-      grade: [[0, .28], [100, .30], [200, .26], [300, .32], [420, .36], [520, .40],
-        [640, .44], [760, .40], [860, .34], [980, .38], [1100, .36], [1220, .40],
-        [1340, .34], [1450, .26], [1560, .18], [1650, .10], [1900, .05]],
-      jumpZ: 880,
-      gateStart: 120, gateEnd: 1560, gates: 12, gateWide: 8, gateTight: 3.9,
-      gateSwing: 3.6, curveAmp: 26, curveFreq: 2.5,
-      bands: [{ z0: 980, z1: 1122, stepZ: 7, stepX: 6.2 }, { z0: 1270, z1: 1388, stepZ: 7, stepX: 6.4 }],
-      edgeTrees: 40, midTrees: 16, rocks: 34
+      key: 'hard', num: '03', name: 'HARD', rank: 'III',
+      sub: 'STEEP · TIGHT · CHUTE',
+      salt: 0x3c9e27, len: [1520, 1680], base: .38, amp: .11,
+      width: 33, widthAmp: [8, 4],
+      gates: 12, gateWide: 8, gateTight: 4, gateSwing: 3.4, curveAmp: 24, curveFreq: 2.6,
+      chutes: 1, bands: 2, bandStep: [7, 6.5], midTrees: 9, edgeTrees: 26, rocks: 52,
+      fog: [16, 56], parSpeed: 22, timePad: 22, preview: 448200
+    },
+    {
+      key: 'expert', num: '04', name: 'EXPERT', rank: 'IV',
+      sub: 'LONG · DARK · NO MERCY',
+      salt: 0x4d1b6c, len: [1780, 1940], base: .44, amp: .14,
+      width: 27, widthAmp: [7, 3],
+      gates: 14, gateWide: 7, gateTight: 3.2, gateSwing: 3.2, curveAmp: 22, curveFreq: 2.8,
+      chutes: 2, bands: 3, bandStep: [6.2, 5.8], midTrees: 14, edgeTrees: 34, rocks: 70,
+      fog: [13, 52], parSpeed: 24, timePad: 22, preview: 915377
     }
   ];
+  var RUN_ADJ = ['BLACK', 'WHITE', 'IRON', 'HOLLOW', 'FROZEN', 'LOST', 'GREY', 'NORTH',
+    'DEAD', 'SILENT', 'BROKEN', 'LAST'];
+  var RUN_NOUN = ['FALL', 'SPUR', 'RIDGE', 'CHUTE', 'BOWL', 'GULLY', 'FACE', 'TRAVERSE',
+    'HOOK', 'STEPS', 'TEETH', 'SHOULDER'];
+
+  function genGrade(D, R, zmax, finishZ) {
+    var pts = [[0, Math.round(D.base * .82 * 1000) / 1000]];
+    var phase = R() * TAU, phase2 = R() * TAU;
+    var pitchZ = finishZ * (.48 + R() * .2);
+    var step = 80 + R() * 45;
+    for (var z = step; z < finishZ - 95; z += step) {
+      var t = z / finishZ;
+      var g = D.base;
+      g += D.amp * (.62 * Math.sin(t * 8.4 + phase) + .38 * Math.sin(t * 15.3 + phase2));
+      g += D.amp * .95 * Math.exp(-Math.pow((z - pitchZ) / 90, 2));
+      g -= D.amp * .32 * Math.exp(-Math.pow((z - finishZ * .26) / 55, 2));
+      pts.push([Math.round(z), Math.round(clamp(g, .16, .78) * 1000) / 1000]);
+    }
+    pts.push([Math.round(finishZ - 70), Math.round(Math.min(D.base * .46, .2) * 1000) / 1000]);
+    pts.push([Math.round(finishZ), .1]);
+    pts.push([Math.round(zmax), .04]);
+    return pts;
+  }
+
+  function makeCourse(diffIdx, seed) {
+    var idx = clamp(diffIdx | 0, 0, DIFFS.length - 1);
+    var D = DIFFS[idx];
+    seed = (seed >>> 0) || D.preview;
+    var R = makeRng((seed ^ D.salt) >>> 0);
+    var finishZ = Math.round(lerp(D.len[0], D.len[1], R()) / 10) * 10;
+    var zmax = finishZ + 170;
+    var par = Math.round(finishZ / D.parSpeed);
+    var timeLimit = par + D.timePad;
+    var jumpZ = Math.round(finishZ * (.53 + R() * .12));
+    var chutes = [];
+    for (var c = 0; c < D.chutes; c++) {
+      var cz = Math.round(finishZ * (.28 + c * .24 + R() * .1));
+      chutes.push([
+        cz,
+        Math.min(finishZ - 100, cz + Math.round(150 + R() * 170)),
+        Math.round((.58 + R() * .13) * 100) / 100
+      ]);
+    }
+    var bands = [];
+    for (var b = 0; b < D.bands; b++) {
+      var bz = Math.round(finishZ * (.2 + b * .23 + R() * .1));
+      bands.push({
+        z0: bz,
+        z1: Math.min(finishZ - 80, bz + Math.round(120 + R() * 130)),
+        stepZ: Math.round((D.bandStep[0] + R() * 1.6) * 10) / 10,
+        stepX: Math.round((D.bandStep[1] + R() * 1.8) * 10) / 10
+      });
+    }
+    var gateStart = Math.round(85 + R() * 45);
+    var gateEnd = Math.round(finishZ - 95 - R() * 45);
+    var gates = D.gates;
+    while (gates > 5 && (gateEnd - gateStart) / (gates - 1) < 46) gates--;
+    return {
+      diff: idx, id: D.key, num: D.num, name: D.name, rank: D.rank, sub: D.sub,
+      runName: RUN_ADJ[(R() * RUN_ADJ.length) | 0] + ' ' + RUN_NOUN[(R() * RUN_NOUN.length) | 0],
+      seed: seed, zmax: zmax, finishZ: finishZ, timeLimit: timeLimit, par: par,
+      jumpZ: jumpZ, grade: genGrade(D, R, zmax, finishZ),
+      width: [
+        Math.round((D.width + R() * 4) * 10) / 10,
+        Math.round((D.widthAmp[0] + R() * 3) * 10) / 10,
+        Math.round((D.widthAmp[1] + R() * 2) * 10) / 10
+      ],
+      chutes: chutes,
+      gateStart: gateStart, gateEnd: gateEnd, gates: gates,
+      gateWide: D.gateWide, gateTight: D.gateTight, gateSwing: D.gateSwing,
+      curveAmp: D.curveAmp, curveFreq: D.curveFreq,
+      bands: bands, edgeTrees: D.edgeTrees, midTrees: D.midTrees, rocks: D.rocks,
+      fog: D.fog
+    };
+  }
+  var COURSES = DIFFS.map(function (D, i) { return makeCourse(i, D.preview); });
+
   var PAL = {
     ink: [16, 22, 25], ink2: [30, 40, 46],
     snow: [156, 172, 184], snowDark: [120, 137, 150],
@@ -487,10 +646,12 @@
       var wob = Math.sin(t * Math.PI * d.curveFreq) * d.curveAmp * Math.sin(t * Math.PI * .9 + .35);
       var gx = wob * (1 - .55 * t * t) + (R() - .5) * d.gateSwing;
       if (gi === 0) gx = 0;
-      var lim = Math.max(10, halfOf(w, gz) * .56);
-      gx = clamp(gx, -lim, lim);
+      var runW = halfOf(w, gz);
       var half = lerp(d.gateWide, d.gateTight, Math.pow(t, .85)) * (.94 + R() * .12);
       if (gi === 0) half = d.gateWide + 2.5;
+      half = Math.min(half, Math.max(2.2, runW - 1.2));
+      var lim = Math.max(0, runW - half - 1.2);
+      gx = clamp(gx, -lim, lim);
       w.gates.push({ n: gi + 1, z: gz, x: Math.round(gx * 10) / 10, half: Math.round(half * 10) / 10 });
     }
 
@@ -578,8 +739,15 @@
   }
 
   function loadCourse(i, seed) {
-    var key = i + ':' + (seed === undefined ? 'base' : seed);
-    if (!WORLDS[key]) WORLDS[key] = buildWorld(COURSES[i], seed);
+    i = clamp(i | 0, 0, COURSES.length - 1);
+    var s = seed === undefined ? COURSES[i].seed : (seed >>> 0);
+    var key = i + ':' + s;
+    if (!WORLDS[key]) {
+      var def = s === COURSES[i].seed ? COURSES[i] : makeCourse(i, s);
+      WORLDS[key] = buildWorld(def, s);
+      var keys = Object.keys(WORLDS);
+      if (keys.length > 10) delete WORLDS[keys[0]];
+    }
     WORLD = WORLDS[key];
     return WORLD;
   }
@@ -751,7 +919,13 @@
     roomTitle: $('#roomTitle'), roomCopy: $('#roomCopy'), roomCode: $('#roomCode'),
     roomWait: $('#roomWait'), joinRow: $('#joinRow'), joinCode: $('#joinCode'),
     roomMsg: $('#roomMsg'), btnDrop: $('#btnDrop'), btnLeaveRoom: $('#btnLeaveRoom'),
-    btnBack: $('#btnBack'), btnJoinGo: $('#btnJoinGo')
+    btnBack: $('#btnBack'), btnJoinGo: $('#btnJoinGo'),
+    btnRace: $('#btnRace'), btnNewMap: $('#btnNewMap'),
+    modeTabs: $('#modeTabs'), modeRace: $('#modeRace'), modePair: $('#modePair'),
+    roomMap: $('#roomMap'), riderName: $('#riderName'), riderList: $('#riderList'),
+    raceBoard: $('#raceBoard'), raceCount: $('#raceCount'),
+    raceWrap: $('#raceWrap'), raceRows: $('#raceRows'), raceNote: $('#raceNote'),
+    raceMeta: $('#raceMeta'), btnChallenge: $('#btnChallenge'), rCompare: $('#rCompare')
   };
   var CHIPS = [];
   function buildChips(n) {
@@ -772,7 +946,9 @@
   var game = {
     mode: 'title',
     play: 'solo',
-    course: 0,
+    course: 1,
+    linkSeed: null,
+    target: null,
     flashToken: 0,
     lastCall: 0
   };
@@ -801,7 +977,7 @@
       vx: 0, vz: 0, tumbleSpin: 0, edgeT: 0,
       safeX: 0, safeZ: 0, safeT: 0,
       gate: 0, hit: 0, missed: [], pen: 0,
-      started: false, finished: false, finishT: 0, ended: false,
+      started: false, finished: false, finishT: 0, finishClock: 0, ended: false,
       time: 0, top: 0, shake: 0, stuckT: 0, ev: []
     };
     st.y = H(st.x, st.z);
@@ -1147,6 +1323,7 @@
     }
     if (st.z >= WORLD.finishZ && !st.finished) {
       st.finished = true;
+      st.finishClock = st.time;
       st.speed = Math.min(st.speed, 22);
       st.ev.push({ t: 'finish' });
     }
@@ -1491,18 +1668,26 @@
     tri(0, 2, 4, .96); tri(2, 6, 4, .96);
     tri(1, 5, 3, .78); tri(3, 5, 7, .78);
   }
-  function addSkierBoxes(bx, baseY, bz, crouch) {
+  function addSkierBoxes(bx, baseY, bz, crouch, kit) {
     var tz = crouch * 0.1;
-    addBox(0, 1.02 - crouch * 0.18, tz, .21, .29, .15, bx, baseY, bz, PAL.red, .98);
+    kit = kit || PAL.red;
+    addBox(0, 1.02 - crouch * 0.18, tz, .21, .29, .15, bx, baseY, bz, kit, .98);
     addBox(0, 1.43 - crouch * 0.3, tz + .06, .145, .135, .145, bx, baseY, bz, PAL.ink2, 1);
     addBox(-.13, .41, 0, .09, .3, .1, bx, baseY, bz, [26, 34, 40], 1);
     addBox(.13, .41, 0, .09, .3, .1, bx, baseY, bz, [26, 34, 40], 1);
-    addBox(-.28, 1.11 - crouch * 0.2, tz + .04, .055, .2, .065, bx, baseY, bz, PAL.red, .9);
-    addBox(.28, 1.11 - crouch * 0.2, tz + .04, .055, .2, .065, bx, baseY, bz, PAL.red, .9);
+    addBox(-.28, 1.11 - crouch * 0.2, tz + .04, .055, .2, .065, bx, baseY, bz, kit, .9);
+    addBox(.28, 1.11 - crouch * 0.2, tz + .04, .055, .2, .065, bx, baseY, bz, kit, .9);
     addBox(-.14, .085, .28, .058, .03, .74, bx, baseY, bz, PAL.ski, 1.12);
     addBox(.14, .085, .28, .058, .03, .74, bx, baseY, bz, PAL.ski, 1.12);
   }
-  function addSkierModel(st) {
+  function addRemoteSkier(o) {
+    modelMat(o.heading || 0, o.crashed ? 1.1 : 0, o.crashed ? 1.3 : 0);
+    DEPTH_BIAS = -3.4;
+    addSkierBoxes(o.x, o.y || H(o.x, o.z), o.z, 0, o.kit || RIDER_KITS[1]);
+    DEPTH_BIAS = 0;
+  }
+  function addSkierModel(st, col) {
+    var kit = col || PAL.red;
     var crash = st.crashed;
     var t = st.crashT;
     var baseY = st.y + (crash ? 0.16 : 0);
@@ -1519,7 +1704,7 @@
     modelMat(yaw, pitch, roll);
     var bx = st.x, bz = st.z;
     DEPTH_BIAS = -3.4;
-    addSkierBoxes(bx, baseY, bz, crouch);
+    addSkierBoxes(bx, baseY, bz, crouch, kit);
     DEPTH_BIAS = 0;
 
     // snow thrown up by the wipeout
@@ -1629,7 +1814,9 @@
     TRIS = [];
     VIEW.hasLamp = false;
     var clear = smooth(WORLD.finishZ - 340, WORLD.finishZ - 40, st.z);
-    var fogD = lerp(18, 58, clear);
+    var fogNear = WORLD.def.fog ? WORLD.def.fog[0] : 18;
+    var fogFar = WORLD.def.fog ? WORLD.def.fog[1] : 58;
+    var fogD = lerp(fogNear, fogFar, clear);
     var fogCol = [
       lerp(PAL.fog[0], PAL.fogClear[0], clear),
       lerp(PAL.fog[1], PAL.fogClear[1], clear),
@@ -1707,7 +1894,28 @@
     }
     addFinish(st);
     addSkierModel(st);
+    if (game.play === 'race') {
+      for (var rideId in race.others) {
+        var ro = race.others[rideId];
+        if (!ro || Math.abs(ro.z - st.z) > 46 || Math.abs(ro.x - st.x) > 46) continue;
+        addRemoteSkier(ro);
+      }
+    }
     drawTris(ctx);
+
+    // names over the riders you can actually see
+    if (game.play === 'race') {
+      for (var rn in race.others) {
+        var nm = race.others[rn];
+        if (!nm || Math.abs(nm.z - st.z) > 40 || Math.abs(nm.x - st.x) > 40) continue;
+        var np = toCam(nm.x, (nm.y || H(nm.x, nm.z)) + 2.35, nm.z);
+        if (np.z < 1 || np.z > fogD * 1.7) continue;
+        var nsx = VIEW.cx + np.x * VIEW.foc / np.z;
+        var nsy = VIEW.cy - np.y * VIEW.foc / np.z;
+        if (nsx < 30 || nsx > W - 30 || nsy < 20 || nsy > Hh - 10) continue;
+        label(ctx, nm.name || 'RIDER', nsx, nsy, clamp(Hh * .021, 9, 17), nm.color || '#e8eff3');
+      }
+    }
 
     // lantern glow
     if (VIEW.hasLamp) {
@@ -1793,7 +2001,7 @@
     ctx.font = '600 9px ui-monospace, Consolas, monospace';
     ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
-    for (var zt = 0; zt <= 1600; zt += 200) {
+    for (var zt = 0; zt <= WORLD.finishZ + 40; zt += 200) {
       var y = my(zt);
       ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
       ctx.fillText(zt === 0 ? '0' : String(zt), padL - 7, y);
@@ -2063,9 +2271,14 @@
         else if (i === S.gate) ch.className = 'chip next';
       }
     }
-    setText(el.soloTag, game.play === 'solo' ? 'SOLO · AUTO-NAV' :
-      ('ROOM ' + room.code + (room.linked ? ' · NAVIGATOR LINKED' : ' · NO NAVIGATOR')));
-    el.startPrompt.style.display = (game.mode === 'run' && !S.started) ? '' : 'none';
+    setText(el.soloTag, game.play === 'solo'
+      ? ('SOLO · SEED ' + WORLD.def.seed + (game.target ? ' · TARGET ' + fmt(game.target) : ''))
+      : game.play === 'race'
+        ? ('RACE · ' + (room.name || 'YOU') + ' · ' + WORLD.def.name)
+        : ('ROOM ' + room.code + (room.linked ? ' · NAVIGATOR LINKED' : ' · NO NAVIGATOR')));
+    el.startPrompt.style.display = (game.mode === 'run' && game.play !== 'race' && !S.started) ? '' : 'none';
+    if (game.play === 'race') syncRaceBoard();
+    else el.raceBoard.classList.add('hidden');
   }
   function showScreen(name) {
     el.title.classList.toggle('hidden', name !== 'title');
@@ -2075,13 +2288,13 @@
   }
   var COURSE_BTNS = [];
   function buildCourseList() {
-    for (var i = 0; i < COURSES.length; i++) {
+    for (var i = 0; i < DIFFS.length; i++) {
       (function (idx) {
-        var d = COURSES[idx];
+        var d = DIFFS[idx];
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'course';
-        b.innerHTML = '<div class="no"><span>' + d.num + ' / DESCENT</span><span>' + d.rank + '</span></div>' +
+        b.innerHTML = '<div class="no"><span>' + d.num + ' / DIFFICULTY</span><span>' + d.rank + '</span></div>' +
           '<div class="nm">' + d.name + '</div><div class="mt">' + d.sub + '</div><i class="bar"></i>';
         b.addEventListener('click', function (e) { e.currentTarget.blur(); selectCourse(idx); });
         el.courseList.appendChild(b);
@@ -2091,9 +2304,12 @@
   }
   function updateCourseUI() {
     var d = COURSES[game.course];
+    var wd = WORLD ? WORLD.def : d;
     for (var i = 0; i < COURSE_BTNS.length; i++) COURSE_BTNS[i].classList.toggle('sel', i === game.course);
-    el.tCourse.textContent = d.name + ' · ' + d.sub;
-    el.tMeta.textContent = 'PAR ' + fmtShort(d.par) + ' · LIMIT ' + fmtShort(d.timeLimit);
+    el.tCourse.textContent = wd.name + ' · ' + wd.runName + ' · ' + wd.finishZ + ' M';
+    el.tMeta.textContent = game.target
+      ? 'TARGET ' + fmt(game.target) + ' · SEED ' + wd.seed
+      : 'SEED ' + wd.seed + ' · PAR ' + fmtShort(wd.par) + ' · LIMIT ' + fmtShort(wd.timeLimit);
     el.nTotal.textContent = '/ ' + WORLD.gates.length;
     el.gateCount.textContent = 'GATES 0 / ' + WORLD.gates.length;
     buildChips(WORLD.gates.length);
@@ -2101,6 +2317,8 @@
   }
   function selectCourse(i) {
     game.course = ((i % COURSES.length) + COURSES.length) % COURSES.length;
+    game.linkSeed = null;
+    game.target = null;
     loadCourse(game.course);
     updateCourseUI();
     if (game.mode === 'title') {
@@ -2123,6 +2341,10 @@
     el.flash.classList.remove('on');
   }
   function againRun() {
+    if (game.play === 'race') {
+      if (room.role === 'host') rematchRace();
+      return;
+    }
     if (game.play === 'room') {
       if (room.role === 'host') beginHostRun();
       return;
@@ -2130,14 +2352,19 @@
     startRun('solo');
   }
   function startRun(mode) {
-    var seed = mode === 'room' ? room.seed : undefined;
+    var seed = mode === 'solo' ? (game.linkSeed || newSeed()) : room.seed;
     loadCourse(game.course, seed);
+    updateCourseUI();
     game.play = mode === 'solo' ? 'solo' : 'room';
     game.mode = 'run';
     game.lastCall = 0;
+    race.phase = 'idle';
     el.split.classList.remove('roomNav');
     el.split.classList.add('skiOnly');
     el.room.classList.add('hidden');
+    el.raceBoard.classList.add('hidden');
+    el.raceCount.classList.add('hidden');
+    el.raceWrap.classList.add('hidden');
     S = newSkier(0, 8);
     snapCam(cam, S);
     rec = [];
@@ -2158,16 +2385,18 @@
   }
   function endRun(reason) {
     if (game.mode !== 'run') return;
+    if (game.play === 'race') { raceEndRun(reason); return; }
     game.mode = 'results';
     S.ended = reason;
     el.startPrompt.style.display = 'none';
     var finished = !!S.finished;
     var total = WORLD.gates.length;
-    var g = gradeFor(finished, S.hit, S.time, S.crashes, total, WORLD.def.par);
-    fillResult(finished, g, S.time, S.hit, S.crashes, S.top, S.missed, total, game.play);
+    var time = S.finishClock || S.time;
+    var g = gradeFor(finished, S.hit, time, S.crashes, total, WORLD.def.par);
+    fillResult(finished, g, time, S.hit, S.crashes, S.top, S.missed, total, game.play);
     if (game.play === 'room' && room.role === 'host') {
       sendMsg({
-        t: 'end', finished: finished ? 1 : 0, time: S.time, hit: S.hit,
+        t: 'end', finished: finished ? 1 : 0, time: time, hit: S.hit,
         crashes: S.crashes, top: S.top, missed: S.missed.slice()
       });
     }
@@ -2175,8 +2404,10 @@
   }
   function fillResult(finished, g, time, hit, crashes, top, missed, total, mode) {
     var def = WORLD.def;
+    var guest = mode === 'room-guest';
+    var solo = mode === 'solo';
     el.rTitle.textContent = finished ? 'RUN COMPLETE' : 'RUN FAILED';
-    el.rKicker.textContent = def.name + ' · RUN REPORT';
+    el.rKicker.textContent = def.name + ' · ' + def.runName + ' · RUN REPORT';
     el.rGrade.textContent = g.g;
     el.rVerdict.textContent = finished ? g.t : 'THE CLOCK BEAT YOU DOWN';
     el.rTime.textContent = fmt(time);
@@ -2186,12 +2417,24 @@
     el.rMissed.textContent = !finished
       ? (missed.length ? ('MISSED GATES: ' + missed.join(', ')) : 'NO FINISH — NO SCORE')
       : (missed.length ? ('MISSED GATES: ' + missed.join(', ') + '  ·  +5s EACH') : 'ALL GATES CLEAN');
-    var guest = mode === 'room-guest';
-    el.rMode.textContent = mode === 'solo' ? 'SOLO · AUTO-NAV' : (guest ? 'ROOM · NAVIGATOR' : 'ROOM · SKIER');
-    el.rFoot.textContent = 'PAR ' + fmtShort(def.par) + ' · LIMIT ' + fmtShort(def.timeLimit) + ' · ' + (finished ? 'FINISHED' : 'DNF');
+    if (solo && game.target) {
+      var delta = time - game.target;
+      el.rCompare.textContent = finished
+        ? ('TARGET ' + fmt(game.target) + ' — ' + (delta <= 0
+          ? 'BEAT IT BY ' + Math.abs(delta).toFixed(1) + 's'
+          : 'MISSED BY ' + delta.toFixed(1) + 's'))
+        : ('TARGET ' + fmt(game.target) + ' — NO FINISH');
+      el.rCompare.classList.remove('hidden');
+    } else el.rCompare.classList.add('hidden');
+    el.rMode.textContent = solo ? 'SOLO · PROCEDURAL' : (guest ? 'BLIND PAIR · NAVIGATOR' : 'BLIND PAIR · SKIER');
+    el.rFoot.textContent = 'SEED ' + def.seed + ' · PAR ' + fmtShort(def.par) + ' · ' + (finished ? 'FINISHED' : 'DNF');
     el.btnReplay.classList.toggle('hidden', guest);
     el.btnAgain.classList.toggle('hidden', guest);
-    el.btnMenu.textContent = mode === 'solo' ? 'Menu' : 'Leave room';
+    el.btnAgain.textContent = 'Run again — R';
+    el.btnChallenge.classList.toggle('hidden', !(solo && finished));
+    el.btnMenu.textContent = solo ? 'Menu' : 'Leave room';
+    el.raceWrap.classList.add('hidden');
+    el.raceMeta.textContent = 'LIVE';
     showScreen('result');
   }
   function gradeFor(finished, hit, time, crashes, total, par) {
@@ -2205,6 +2448,8 @@
     leaveRoom();
     game.mode = 'title';
     game.play = 'solo';
+    game.linkSeed = null;
+    game.target = null;
     sfx.setEnv(0, 0, false);
     loadCourse(game.course);
     updateCourseUI();
@@ -2212,6 +2457,9 @@
     showScreen('title');
     el.split.classList.remove('roomNav');
     el.split.classList.add('skiOnly');
+    el.raceBoard.classList.add('hidden');
+    el.raceCount.classList.add('hidden');
+    el.raceWrap.classList.add('hidden');
     resizeAll();
     updateChipsReset();
   }
@@ -2302,15 +2550,33 @@
   }
 
   /* ============================================================
-     ROOMS — skier hosts, navigator joins with six digits
-     Same model as the other MH Studioz games: PeerJS, no server,
-     nothing stored. The host runs the sim; the guest draws the map.
+     ROOMS — PeerJS, six digits, no server
+     Two ways to share a mountain:
+       race — up to eight riders, everyone skis on their own screen
+       pair — one skier in the fog, one navigator with the map
+     The host owns the seed and the roster; every client rebuilds
+     the same generated mountain locally and only positions move.
   ============================================================ */
   var PEER_SRC = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js';
+  var PEER_MAX = 8;
+  var RIDER_COLORS = ['#c53b2e', '#3d7fb8', '#3f9c6a', '#c9932f', '#7d5fb2', '#c46a3a', '#3f9aa0', '#b0547e'];
+  var RIDER_KITS = [
+    [197, 59, 46], [61, 127, 184], [63, 156, 106], [201, 147, 47],
+    [125, 95, 178], [196, 106, 58], [63, 154, 160], [176, 84, 126]
+  ];
   var peerLib = null;
   var room = {
-    role: null, code: '', peer: null, conn: null, linked: false,
-    course: 0, seed: 0, lastSend: 0, screen: null
+    role: null, mode: 'race', name: '', code: '', peer: null,
+    conns: [], conn: null, id: '', linked: false,
+    course: 1, seed: 0, lastSend: 0, screen: null,
+    racing: false, raceOver: false, racers: {}, roster: {}, nextSlot: 1,
+    raceIds: [], raceDeadline: 0
+  };
+  var race = {
+    phase: 'idle', goAt: 0, seed: 0, diff: 1, others: {}, tableRows: [],
+    finished: false, dnf: false, lastBoard: '', meColor: RIDER_COLORS[0],
+    countHide: 0, lastCount: 0, finalRows: null, isFinal: false,
+    personal: null
   };
   var noteToken = 0;
 
@@ -2348,10 +2614,30 @@
     crypto.getRandomValues(v);
     return String(100000 + (v[0] % 900000));
   }
-  function randomSeed() {
+  function newSeed() {
     var v = new Uint32Array(1);
     crypto.getRandomValues(v);
-    return (v[0] >>> 0) || 1;
+    return 100000 + (v[0] % 900000);
+  }
+  function defaultName() {
+    var v = new Uint32Array(1);
+    crypto.getRandomValues(v);
+    return 'RIDER ' + (10 + v[0] % 90);
+  }
+  function savedName() {
+    try { return localStorage.getItem('blindrun.name') || ''; } catch (e) { return ''; }
+  }
+  function saveName(n) {
+    try { localStorage.setItem('blindrun.name', n); } catch (e) {}
+  }
+  function cleanName(n) {
+    n = String(n || '').replace(/[<>&"]/g, '').replace(/\s+/g, ' ').trim().slice(0, 12).toUpperCase();
+    return n || defaultName();
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
   }
   function openPeer(id) {
     return loadPeerLib().then(function (Peer) {
@@ -2390,105 +2676,349 @@
       });
     });
   }
-  function sendMsg(msg) {
-    if (!room.conn || !room.conn.open) return;
-    try { room.conn.send(msg); } catch (e) { /* link dropped mid-frame */ }
+  function sendTo(conn, msg) {
+    if (!conn || !conn.open) return;
+    try { conn.send(msg); } catch (e) { /* link dropped mid-frame */ }
   }
-  function roomMsg(text) {
-    if (el.roomMsg) el.roomMsg.textContent = text;
+  function sendMsg(msg) { sendTo(room.conn, msg); }
+  function sendAll(msg, except) {
+    for (var i = 0; i < room.conns.length; i++) {
+      if (room.conns[i] !== except) sendTo(room.conns[i], msg);
+    }
   }
   function setStatus(text) {
     if (el.roomStatus) el.roomStatus.textContent = text;
   }
+  function roomMsg(text) {
+    if (el.roomMsg) el.roomMsg.textContent = text;
+  }
+  function rosterArray() {
+    var out = [['h', room.name, 0]];
+    for (var i = 0; i < room.conns.length; i++) {
+      var c = room.conns[i];
+      out.push([c.__id, c.__name, c.__slot]);
+    }
+    return out;
+  }
+  function applyRoster(arr) {
+    room.roster = {};
+    for (var i = 0; i < arr.length; i++) {
+      var slot = arr[i][2] | 0;
+      room.roster[arr[i][0]] = {
+        name: arr[i][1], slot: slot,
+        color: RIDER_COLORS[slot % RIDER_COLORS.length],
+        kit: RIDER_KITS[slot % RIDER_KITS.length]
+      };
+    }
+  }
+  function riderMeta(id) {
+    if (room.roster[id]) {
+      var r = room.roster[id];
+      var sl = r.slot | 0;
+      return {
+        name: r.name || 'RIDER', slot: sl,
+        color: r.color || RIDER_COLORS[sl % 8],
+        kit: r.kit || RIDER_KITS[sl % 8]
+      };
+    }
+    if (id === 'h') return { name: room.name, slot: 0, color: RIDER_COLORS[0], kit: RIDER_KITS[0] };
+    for (var i = 0; i < room.conns.length; i++) {
+      var c = room.conns[i];
+      if (c.__id === id) {
+        var s = c.__slot | 0;
+        return { name: c.__name, slot: s, color: RIDER_COLORS[s % 8], kit: RIDER_KITS[s % 8] };
+      }
+    }
+    return { name: 'RIDER', slot: 1, color: RIDER_COLORS[1], kit: RIDER_KITS[1] };
+  }
+  function roomMapText() {
+    var d = WORLD ? WORLD.def : COURSES[game.course];
+    return d.name + ' · ' + d.runName + ' · ' + d.finishZ + ' M · ' +
+      WORLD.gates.length + ' GATES · SEED ' + d.seed;
+  }
+
+  /* ---------- room screen ---------- */
   function showRoomScreen(kind) {
     var host = kind === 'host';
+    var join = kind === 'join';
     room.screen = kind;
     el.room.classList.remove('hidden');
-    el.roomKicker.textContent = host ? 'ROOM · YOU SKI' : 'ROOM · YOU NAVIGATE';
-    el.roomTitle.textContent = host ? 'HOST A ROOM' : 'JOIN A ROOM';
-    el.roomCopy.textContent = host
-      ? 'You ski. Your navigator opens this page on another screen, joins with the code below, and sees the whole mountain while you see fifteen metres.'
-      : 'Enter the six-digit code from the skier. You get the map; they get the fog. Keep this tab open for the whole descent.';
+    el.modeTabs.classList.toggle('hidden', !host);
     el.roomCode.classList.toggle('hidden', !host);
-    el.roomWait.classList.toggle('hidden', !host);
-    el.joinRow.classList.toggle('hidden', host);
+    el.roomWait.classList.toggle('hidden', join);
+    el.joinRow.classList.toggle('hidden', !join);
+    el.riderList.classList.toggle('hidden', join);
+    el.roomMap.classList.toggle('hidden', join);
     el.btnDrop.classList.toggle('hidden', !host);
-    el.btnLeaveRoom.classList.toggle('hidden', !host);
-    el.btnBack.classList.toggle('hidden', host);
-    if (host) updateHostRoomUI();
-    else {
+    el.btnNewMap.classList.toggle('hidden', !host);
+    el.btnLeaveRoom.classList.toggle('hidden', join);
+    el.btnBack.classList.toggle('hidden', !join);
+    el.roomTitle.textContent = host
+      ? (room.mode === 'race' ? 'RACE ROOM' : 'HOST A BLIND PAIR')
+      : (join ? 'JOIN A ROOM' : 'RACE LOBBY');
+    el.roomKicker.textContent = host
+      ? (room.mode === 'race' ? 'RACE · YOU HOST' : 'BLIND PAIR · YOU SKI')
+      : (join ? 'ROOM · SIX DIGITS' : 'RACE ROOM · ' + room.code);
+    el.roomCopy.textContent = host
+      ? (room.mode === 'race'
+        ? 'Everyone skis. Share the code; up to eight riders get their own screen, the same generated mountain and one start. The first one down wins.'
+        : 'You ski and see about fifteen metres. Your navigator opens this page on another screen, joins with the code, and sees the whole mountain.')
+      : (join
+        ? 'Enter the six-digit code. A race room drops you into the lobby; a blind-pair room puts you on the navigator map.'
+        : 'You are in. The host picks the moment; everyone starts together on the same seeded mountain. Keep this tab open.');
+    el.riderName.value = room.name;
+    if (join) {
       el.joinCode.value = '';
       setTimeout(function () { try { el.joinCode.focus(); } catch (e) {} }, 40);
     }
     roomMsg('');
+    updateRoomUI();
   }
-  function updateHostRoomUI() {
-    if (room.role !== 'host') return;
-    el.roomCode.textContent = room.code;
-    el.btnDrop.disabled = !room.linked;
-    el.roomWait.textContent = 'DESCENT: ' + COURSES[game.course].name + ' · ' +
-      (room.linked ? 'NAVIGATOR LINKED' : 'WAITING FOR NAVIGATOR…');
-  }
-  function acceptGuest(conn) {
-    if (room.role !== 'host') { try { conn.close(); } catch (e) {} return; }
-    if (room.conn && room.conn.open) { try { conn.close(); } catch (e) {} return; }
-    conn.on('open', function () {
-      room.conn = conn;
-      room.linked = true;
-      el.navTag.textContent = 'NAVIGATOR · ' + room.code;
-      sendMsg({ t: 'welcome', course: game.course, seed: room.seed });
-      if (game.mode === 'run' && S) sendState();
-      updateHostRoomUI();
-      setStatus('NAVIGATOR LINKED');
-      roomMsg('The navigator has the map. You have the fog.');
-      sfx.ping(660, .2, .06, 'sine');
-    });
-    conn.on('data', function (msg) { onHostMessage(msg); });
-    conn.on('close', function () {
-      if (room.conn === conn) room.conn = null;
-      room.linked = false;
-      if (room.role === 'host') {
-        updateHostRoomUI();
-        setStatus('ROOM OPEN');
-        roomMsg('NAVIGATOR LEFT — SHARE THE CODE TO BRING THEM BACK');
-        if (game.mode === 'run') flash('NAVIGATOR LOST', 1800);
+  function updateRoomUI() {
+    if (el.room.classList.contains('hidden')) return;
+    var host = room.role === 'host';
+    var d = WORLD ? WORLD.def : COURSES[game.course];
+    el.modeRace.classList.toggle('sel', room.mode === 'race');
+    el.modePair.classList.toggle('sel', room.mode === 'pair');
+    el.modeRace.disabled = el.modePair.disabled = room.conns.length > 0;
+    el.roomMap.textContent = roomMapText();
+    var rows = [];
+    if (host) {
+      rows.push({ id: 'h', name: room.name, slot: 0, you: true });
+      for (var i = 0; i < room.conns.length; i++) {
+        rows.push({ id: room.conns[i].__id, name: room.conns[i].__name, slot: room.conns[i].__slot });
       }
-    });
-    conn.on('error', function () {});
+      el.roomCode.textContent = room.code;
+      el.btnDrop.disabled = room.mode === 'pair' ? !room.linked : !room.peer;
+      el.btnDrop.textContent = room.mode === 'race' ? 'START RACE — ENTER' : 'DROP IN — ENTER';
+      el.btnNewMap.classList.toggle('hidden', !(room.mode === 'race' && room.screen === 'host'));
+      el.roomTitle.textContent = room.mode === 'race' ? 'RACE ROOM' : 'HOST A BLIND PAIR';
+      el.roomKicker.textContent = room.mode === 'race' ? 'RACE · YOU HOST' : 'BLIND PAIR · YOU SKI';
+      el.roomWait.textContent = room.mode === 'pair'
+        ? 'DESCENT: ' + d.name + ' · ' + d.runName + (room.linked ? ' · NAVIGATOR LINKED' : ' · WAITING FOR NAVIGATOR…')
+        : 'RIDERS ' + (room.conns.length + 1) + ' / ' + PEER_MAX + ' · ' +
+          (room.racing ? 'RACE RUNNING' : 'WAITING TO START');
+      if (room.mode === 'pair') {
+        el.roomWait.textContent = 'DESCENT: ' + d.name + ' · ' + d.runName +
+          (room.linked ? ' · NAVIGATOR LINKED' : ' · WAITING FOR NAVIGATOR…');
+      }
+    } else {
+      for (var id in room.roster) {
+        rows.push({ id: id, name: room.roster[id].name, slot: room.roster[id].slot,
+          you: id === room.id });
+      }
+      el.roomWait.textContent = room.racing ? 'RACE RUNNING — YOU ARE IN THE NEXT ONE' : 'READY · WAITING FOR THE HOST';
+    }
+    var html = '';
+    for (var r = 0; r < rows.length; r++) {
+      var row = rows[r];
+      var slot = row.slot | 0;
+      html += '<div class="riderRow' + (row.you ? ' you' : '') + '">' +
+        '<i style="background:' + RIDER_COLORS[slot % 8] + '"></i>' +
+        '<span>' + esc(row.name) + '</span>' +
+        (row.id === 'h' ? '<span class="host">HOST</span>' : '') + '</div>';
+    }
+    el.riderList.innerHTML = html;
   }
-  function onHostMessage(msg) {
-    if (!msg || typeof msg !== 'object') return;
-    if (msg.t === 'hello') {
-      if (game.mode === 'run' && S) sendState();
-    } else if (msg.t === 'bye') {
-      room.linked = false;
-      room.conn = null;
-      updateHostRoomUI();
+  function setRoomMode(mode) {
+    if (room.role !== 'host' || room.conns.length) return;
+    room.mode = mode === 'pair' ? 'pair' : 'race';
+    room.conn = null;
+    room.linked = false;
+    updateRoomUI();
+    setStatus(room.mode === 'race' ? 'RACE ROOM' : 'BLIND PAIR');
+    roomMsg(room.mode === 'race'
+      ? 'SHARE THE CODE. EVERYONE RACES THE SAME SEEDED MOUNTAIN.'
+      : 'SHARE THE CODE. ONE SKIER, ONE NAVIGATOR.');
+  }
+  function applyLocalName() {
+    var n = cleanName(el.riderName.value);
+    if (n === room.name) { el.riderName.value = n; return; }
+    room.name = n;
+    el.riderName.value = n;
+    saveName(n);
+    if (room.role === 'host') {
+      if (room.mode === 'race') sendAll({ t: 'roster', roster: rosterArray() });
+      updateRoomUI();
+    } else if (room.role === 'guest' && room.linked) {
+      sendTo(room.conn, { t: 'name', name: n });
     }
   }
-  function hostRoom() {
+
+  /* ---------- host connections ---------- */
+  function acceptConn(conn) {
+    if (room.role !== 'host') { try { conn.close(); } catch (e) {} return; }
+    if (room.mode === 'pair' && room.conns.length > 0) {
+      try { conn.close(); } catch (e) {}
+      return;
+    }
+    if (room.conns.length >= PEER_MAX) {
+      sendTo(conn, { t: 'full' });
+      setTimeout(function () { try { conn.close(); } catch (e) {} }, 300);
+      return;
+    }
+    conn.on('open', function () {
+      if (room.role !== 'host') return;
+      if (room.mode === 'pair' && room.conns.length > 0) {
+        try { conn.close(); } catch (e) {}
+        return;
+      }
+      var slot = room.nextSlot++;
+      conn.__id = 'g' + slot;
+      conn.__slot = slot;
+      conn.__name = 'RIDER';
+      room.conns.push(conn);
+      if (room.mode === 'pair') room.conn = conn;
+      room.linked = true;
+      updateRoomUI();
+      setStatus(room.mode === 'race' ? ('RIDERS ' + (room.conns.length + 1)) : 'NAVIGATOR LINKED');
+      roomMsg(room.mode === 'race' ? 'A RIDER IS CONNECTING…' : 'THE NAVIGATOR HAS THE MAP.');
+      sfx.ping(660, .2, .06, 'sine');
+    });
+    conn.on('data', function (msg) { onHostMessage(msg, conn); });
+    conn.on('close', function () { removeConn(conn); });
+    conn.on('error', function () {});
+  }
+  function onHostMessage(msg, conn) {
+    if (!msg || typeof msg !== 'object') return;
+    if (msg.t === 'hello') {
+      conn.__name = cleanName(msg.name);
+      if (room.mode === 'pair') {
+        room.conn = conn;
+        room.linked = true;
+        sendTo(conn, { t: 'welcome', mode: 'pair', course: game.course, seed: room.seed });
+        if (game.mode === 'run' && S) sendState();
+        updateRoomUI();
+        setStatus('NAVIGATOR LINKED');
+        roomMsg('The navigator has the map. You have the fog.');
+        el.navTag.textContent = 'NAVIGATOR · ' + room.code;
+      } else {
+        sendTo(conn, {
+          t: 'welcome', mode: 'race', name: room.name, id: conn.__id,
+          diff: game.course, seed: room.seed, roster: rosterArray(), racing: room.racing
+        });
+        sendAll({ t: 'roster', roster: rosterArray() });
+        updateRoomUI();
+        setStatus('RIDERS ' + (room.conns.length + 1));
+        roomMsg(conn.__name + ' IS IN THE LOBBY');
+      }
+      sfx.ping(760, .18, .05, 'sine');
+    } else if (msg.t === 'rider') {
+      if (room.mode !== 'race' || !room.racing || !conn.__id) return;
+      var s = msg.s;
+      if (!s || !s.length) return;
+      var rr = room.racers[conn.__id];
+      if (!rr) {
+        var meta = riderMeta(conn.__id);
+        rr = room.racers[conn.__id] = { id: conn.__id, name: meta.name, slot: meta.slot, s: s, finished: false, dnf: false };
+      }
+      rr.s = s;
+      rr.name = conn.__name;
+      rsyncOther(conn.__id, s);
+    } else if (msg.t === 'finish') {
+      if (room.mode !== 'race' || !conn.__id || !room.racing) return;
+      var rr2 = room.racers[conn.__id];
+      if (!rr2) {
+        var meta2 = riderMeta(conn.__id);
+        rr2 = room.racers[conn.__id] = { id: conn.__id, name: meta2.name, slot: meta2.slot, s: null, finished: false, dnf: false };
+      }
+      rr2.name = conn.__name;
+      rr2.finished = true;
+      rr2.dnf = !!msg.dnf;
+      rr2.time = msg.time;
+      if (rr2.s) {
+        rr2.s[9] = 1;
+        rr2.s[10] = Math.round((msg.time || 0) * 10) / 10;
+        rr2.s[6] = msg.hit | 0;
+        rr2.s[7] = msg.crashes | 0;
+        rr2.s[8] = msg.top || 0;
+        rr2.s[12] = msg.dnf ? 1 : 0;
+        rsyncOther(conn.__id, rr2.s);
+      }
+      sendAll({ t: 'board', r: boardArray() });
+      if (game.mode === 'results' && !race.isFinal) {
+        race.tableRows = raceStandings();
+        renderRaceTable();
+      }
+      hostMaybeFinal();
+    } else if (msg.t === 'name') {
+      conn.__name = cleanName(msg.name);
+      if (room.racers[conn.__id]) room.racers[conn.__id].name = conn.__name;
+      sendAll({ t: 'roster', roster: rosterArray() });
+      updateRoomUI();
+    } else if (msg.t === 'bye') {
+      removeConn(conn);
+    }
+  }
+  function removeConn(conn) {
+    var i = room.conns.indexOf(conn);
+    if (i >= 0) room.conns.splice(i, 1);
+    if (room.conn === conn) room.conn = null;
+    if (room.role !== 'host') return;
+    room.linked = room.conns.length > 0;
+    if (room.mode === 'pair') {
+      updateRoomUI();
+      setStatus('ROOM OPEN');
+      roomMsg('NAVIGATOR LEFT — SHARE THE CODE TO BRING THEM BACK');
+      if (game.mode === 'run') flash('NAVIGATOR LOST', 1800);
+      return;
+    }
+    var rid = conn.__id;
+    var j = room.raceIds.indexOf(rid);
+    if (j >= 0) room.raceIds.splice(j, 1);
+    if (room.racers[rid]) {
+      room.racers[rid].finished = true;
+      room.racers[rid].dnf = true;
+      room.racers[rid].left = true;
+      delete race.others[rid];
+    }
+    sendAll({ t: 'roster', roster: rosterArray() });
+    updateRoomUI();
+    hostMaybeFinal();
+  }
+
+  /* ---------- open / join ---------- */
+  function hostRoom(mode) {
     closeNet();
     room.role = 'host';
+    room.mode = mode === 'pair' ? 'pair' : 'race';
+    room.name = cleanName(el.riderName.value || savedName());
+    el.riderName.value = room.name;
+    saveName(room.name);
     room.course = game.course;
-    room.seed = randomSeed();
+    room.seed = newSeed();
+    room.id = 'h';
+    room.conns = [];
+    room.conn = null;
     room.linked = false;
+    room.racing = false;
+    room.raceOver = false;
+    room.racers = {};
+    room.roster = {};
+    room.raceIds = [];
+    room.nextSlot = 1;
+    game.mode = 'room';
+    game.play = 'solo';
+    loadCourse(game.course, room.seed);
+    updateCourseUI();
+    idleState();
     showRoomScreen('host');
     setStatus('OPENING ROOM…');
+    roomMsg('KEEP THIS TAB OPEN. THE ROOM CLOSES WHEN YOU LEAVE.');
     var attempts = 0;
     function attempt() {
       room.code = randomDigits();
       openPeer('blindrun-' + room.code).then(function (peer) {
         if (room.role !== 'host') { peer.destroy(); return; }
         room.peer = peer;
-        peer.on('connection', acceptGuest);
+        peer.on('connection', acceptConn);
         peer.on('error', function (err) {
           if (!err || err.type === 'peer-unavailable') return;
           setStatus('ROOM SERVICE LOST');
           roomMsg('THE ROOM DROPPED — LEAVE AND HOST AGAIN');
         });
-        updateHostRoomUI();
+        updateRoomUI();
         setStatus('SHARE THIS CODE');
-        roomMsg('Keep this tab open. The room closes when you leave.');
       }).catch(function (err) {
         if (attempts++ < 4 && /unavailable|taken/i.test(err.message)) { attempt(); return; }
         room.role = null;
@@ -2501,7 +3031,14 @@
   function showJoinRoom() {
     closeNet();
     room.role = 'guest';
+    room.mode = 'race';
+    room.name = cleanName(el.riderName.value || savedName());
+    el.riderName.value = room.name;
+    saveName(room.name);
     room.linked = false;
+    room.id = '';
+    game.mode = 'room';
+    game.play = 'solo';
     el.navTag.textContent = 'NAVIGATOR';
     showRoomScreen('join');
     setStatus('JOIN A ROOM');
@@ -2513,6 +3050,11 @@
     room.role = 'guest';
     room.code = code;
     room.linked = false;
+    room.id = '';
+    room.mode = 'race';
+    room.roster = {};
+    game.mode = 'room';
+    game.play = 'solo';
     setStatus('CONNECTING…');
     roomMsg('REACHING THE ROOM…');
     openPeer().then(function (peer) {
@@ -2535,17 +3077,22 @@
         clearTimeout(timer);
         room.linked = true;
         setStatus('LINKED');
-        roomMsg('WAITING FOR THE SKIER TO DROP IN…');
-        el.navTag.textContent = 'NAVIGATOR · ' + code;
-        sendMsg({ t: 'hello' });
+        roomMsg('WAITING FOR THE HOST…');
+        sendTo(conn, { t: 'hello', name: room.name });
       });
       conn.on('data', function (msg) { onGuestMessage(msg); });
       conn.on('close', function () {
         if (room.role !== 'guest') return;
         room.linked = false;
-        setStatus('LINK LOST');
-        roomMsg('THE SKIER LEFT THE ROOM');
-        if (game.mode === 'run') navNote('HOST LEFT THE ROOM', 6000);
+        room.racing = false;
+        if (game.play === 'race' && (game.mode === 'run' || game.mode === 'results')) {
+          flash('HOST LEFT THE ROOM', 2600);
+          roomMsg('THE HOST LEFT — THIS RACE IS OVER');
+        } else {
+          setStatus('LINK LOST');
+          roomMsg('THE HOST LEFT THE ROOM');
+          if (game.mode === 'room') showRoomScreen('join');
+        }
       });
       conn.on('error', function () { roomMsg('ROOM CONNECTION FAILED'); });
     }).catch(function (err) {
@@ -2558,29 +3105,125 @@
     if (!room.role) room.role = 'guest';
     joinRoom(el.joinCode.value);
   }
+
+  /* ---------- guest messages ---------- */
   function onGuestMessage(msg) {
     if (!msg || typeof msg !== 'object') return;
-    if (msg.t === 'welcome' || msg.t === 'restart') {
-      var idx = clamp(msg.course | 0, 0, COURSES.length - 1);
-      room.course = idx;
-      room.seed = msg.seed >>> 0;
-      game.course = idx;
-      loadCourse(idx, room.seed);
+    if (msg.t === 'full') {
+      roomMsg('THAT ROOM IS FULL (8 RIDERS)');
+      setStatus('ROOM FULL');
+      closeNet();
+      showRoomScreen('join');
+      return;
+    }
+    if (msg.t === 'welcome') {
+      room.mode = msg.mode === 'pair' ? 'pair' : 'race';
+      room.id = msg.id || 'g1';
+      room.seed = (msg.seed >>> 0) || newSeed();
+      var courseIn = room.mode === 'pair' ? msg.course : msg.diff;
+      game.course = clamp(courseIn === undefined ? game.course : (courseIn | 0), 0, COURSES.length - 1);
+      if (msg.roster) applyRoster(msg.roster);
+      if (!room.roster[room.id]) {
+        room.roster[room.id] = { name: room.name, slot: 1, color: RIDER_COLORS[1], kit: RIDER_KITS[1] };
+      }
+      loadCourse(game.course, room.seed);
+      updateCourseUI();
+      idleState();
+      if (room.mode === 'pair') {
+        room.linked = true;
+        enterGuestRun();
+      } else {
+        room.racing = !!msg.racing;
+        game.mode = 'room';
+        game.play = 'race';
+        showRoomScreen('lobby');
+        updateRoomUI();
+        setStatus(room.racing ? 'RACE RUNNING' : 'READY');
+        roomMsg(room.racing ? 'RACE IN PROGRESS — YOU ARE IN THE LOBBY FOR THE NEXT ONE' : 'YOU ARE IN — WAITING FOR THE HOST');
+      }
+    } else if (msg.t === 'restart') {
+      room.seed = (msg.seed >>> 0) || room.seed;
+      game.course = clamp(msg.course | 0, 0, COURSES.length - 1);
+      loadCourse(game.course, room.seed);
       updateCourseUI();
       enterGuestRun();
-      if (msg.t === 'restart') navNote('NEW DESCENT', 2200);
+      navNote('NEW DESCENT', 2200);
+    } else if (msg.t === 'raceStart') {
+      if (room.mode !== 'race') return;
+      room.racing = true;
+      game.course = clamp(msg.diff | 0, 0, COURSES.length - 1);
+      room.seed = (msg.seed >>> 0) || room.seed;
+      enterRace('guest', msg.delay || 4200);
+    } else if (msg.t === 'board') {
+      applyBoard(msg.r || []);
+      if (game.mode === 'results') {
+        if (!race.isFinal) {
+          race.tableRows = raceStandings();
+          renderRaceTable();
+        }
+      } else syncRaceBoard();
+    } else if (msg.t === 'final') {
+      room.racing = false;
+      race.finalRows = rowsFromWire(msg.rows);
+      if (game.mode === 'results') fillRaceResult(race.finalRows, true);
+      else if (game.mode === 'run') {
+        raceEndRun('timeout');
+        fillRaceResult(race.finalRows, true);
+      }
+    } else if (msg.t === 'lobby') {
+      room.racing = false;
+      race.finalRows = null;
+      race.isFinal = false;
+      game.course = clamp(msg.diff | 0, 0, COURSES.length - 1);
+      room.seed = (msg.seed >>> 0) || room.seed;
+      game.mode = 'room';
+      game.play = 'race';
+      loadCourse(game.course, room.seed);
+      updateCourseUI();
+      idleState();
+      el.raceBoard.classList.add('hidden');
+      el.raceCount.classList.add('hidden');
+      el.raceWrap.classList.add('hidden');
+      showRoomScreen('lobby');
+      roomMsg('REMATCH — THE HOST STARTS WHEN READY');
+      setStatus('READY');
+    } else if (msg.t === 'roster') {
+      applyRoster(msg.roster || []);
+      updateRoomUI();
+    } else if (msg.t === 'map') {
+      room.seed = (msg.seed >>> 0) || room.seed;
+      game.course = clamp(msg.diff | 0, 0, COURSES.length - 1);
+      loadCourse(game.course, room.seed);
+      updateCourseUI();
+      idleState();
+      updateRoomUI();
+      roomMsg('THE HOST BUILT A NEW MOUNTAIN');
     } else if (msg.t === 'state') {
       applyNetState(msg.s);
     } else if (msg.t === 'end') {
       guestResult(msg);
     }
   }
+  function rowsFromWire(rows) {
+    if (!rows) return null;
+    return rows.map(function (r) {
+      return {
+        id: r[0], name: r[1], time: r[2], hit: r[3], crashes: r[4],
+        top: r[5], dnf: !!r[6], finished: !r[6]
+      };
+    });
+  }
+
+  /* ---------- blind pair run ---------- */
   function enterGuestRun() {
     game.play = 'room';
     game.mode = 'run';
     el.split.classList.remove('skiOnly');
     el.split.classList.add('roomNav');
     el.room.classList.add('hidden');
+    el.raceBoard.classList.add('hidden');
+    el.raceCount.classList.add('hidden');
+    el.raceWrap.classList.add('hidden');
     S = newSkier(0, 8);
     S.started = false;
     trail = [[0, 8]];
@@ -2606,13 +3249,6 @@
       ]
     });
   }
-  function roomTick(dt) {
-    if (game.play !== 'room' || room.role !== 'host') return;
-    room.lastSend += dt;
-    if (room.lastSend < 0.1) return;
-    room.lastSend = 0;
-    sendState();
-  }
   function crashKindId(kind) {
     return kind === 'tree' ? 1 : kind === 'rock' ? 2 : kind === 'pole' ? 3 :
       kind === 'landing' ? 4 : kind === 'cliff' ? 5 : 0;
@@ -2623,7 +3259,7 @@
     return out;
   }
   function applyNetState(s) {
-    if (!S || !s || room.role !== 'guest') return;
+    if (!S || !s || room.role !== 'guest' || game.play !== 'room') return;
     var wasStarted = S.started, wasFinished = S.finished;
     var prevHit = S.hit, prevCrash = S.crashes, prevMiss = S.missed.length;
     S.time = s[0]; S.x = s[1]; S.z = s[2]; S.heading = s[3]; S.speed = s[4];
@@ -2649,7 +3285,7 @@
     syncHud();
   }
   function guestResult(msg) {
-    if (game.mode !== 'run') return;
+    if (game.mode !== 'run' || game.play !== 'room') return;
     game.mode = 'results';
     var finished = !!msg.finished;
     var total = WORLD.gates.length;
@@ -2662,25 +3298,432 @@
   }
   function beginHostRun() {
     if (room.role !== 'host') return;
+    if (room.mode === 'race') { startRace(); return; }
     if (!room.linked) { roomMsg('WAITING FOR A NAVIGATOR — SHARE THE CODE'); return; }
-    room.seed = randomSeed();
+    room.seed = newSeed();
     room.lastSend = 1;
+    loadCourse(game.course, room.seed);
+    updateCourseUI();
     sendMsg({ t: 'restart', course: game.course, seed: room.seed });
     startRun('room');
   }
+
+  /* ---------- race ---------- */
+  function enterRace(role, delay) {
+    loadCourse(game.course, room.seed);
+    updateCourseUI();
+    game.play = 'race';
+    game.mode = 'run';
+    el.split.classList.remove('roomNav');
+    el.split.classList.add('skiOnly');
+    el.room.classList.add('hidden');
+    el.raceWrap.classList.add('hidden');
+    el.raceBoard.classList.remove('hidden');
+    el.raceCount.classList.remove('hidden');
+    el.raceCount.classList.remove('go');
+    el.raceCount.textContent = '3';
+    var slot = role === 'host' ? 0 : ((room.roster[room.id] && room.roster[room.id].slot) | 0);
+    race.meColor = RIDER_COLORS[slot % 8];
+    S = newSkier(((slot % 4) - 1.5) * 2.2, 8 - Math.floor(slot / 4) * 1.6);
+    S.started = false;
+    snapCam(cam, S);
+    rec = [];
+    recAcc = 0;
+    trail = [[S.x, S.z]];
+    runCalls = [];
+    navDone = {};
+    callPtr = 0;
+    hudCache = {};
+    el.autoNav.innerHTML = '';
+    el.startPrompt.style.display = 'none';
+    el.flash.classList.remove('on');
+    race.phase = 'count';
+    race.goAt = performance.now() + (delay || 4200);
+    race.seed = room.seed;
+    race.diff = game.course;
+    race.others = {};
+    race.tableRows = [];
+    race.finalRows = null;
+    race.isFinal = false;
+    race.finished = false;
+    race.dnf = false;
+    race.lastBoard = '';
+    race.lastCount = 0;
+    race.countHide = 0;
+    showScreen(null);
+    resizeAll();
+    sfx.init();
+    syncHud();
+    updateRoomUI();
+    room.raceOver = false;
+  }
+  function startRace() {
+    if (room.role !== 'host' || room.mode !== 'race') return;
+    if (!room.peer) { roomMsg('THE ROOM IS STILL OPENING'); return; }
+    room.racing = true;
+    room.raceOver = false;
+    room.racers = {};
+    room.raceIds = ['h'];
+    for (var i = 0; i < room.conns.length; i++) room.raceIds.push(room.conns[i].__id);
+    room.lastSend = 1;
+    room.raceDeadline = performance.now() + (WORLD.def.timeLimit + 14) * 1000;
+    sendAll({ t: 'raceStart', diff: game.course, seed: room.seed, delay: 4200 });
+    setStatus('RACE RUNNING');
+    updateRoomUI();
+    enterRace('host', 4200);
+    var meta = riderMeta('h');
+    room.racers['h'] = {
+      id: 'h', name: room.name, slot: 0, s: riderState(),
+      finished: false, dnf: false, time: 0
+    };
+  }
+  function raceCountdown() {
+    var left = race.goAt - performance.now();
+    if (left > 0) {
+      var n = Math.ceil(left / 1000);
+      el.raceCount.textContent = String(Math.max(1, n));
+      if (n !== race.lastCount) {
+        race.lastCount = n;
+        sfx.ping(440, .12, .06, 'sine');
+      }
+      return;
+    }
+    race.phase = 'go';
+    race.lastCount = 0;
+    S.started = true;
+    S.speed = 2.2;
+    primeVertical(S);
+    clearKeys();
+    el.raceCount.textContent = 'GO';
+    el.raceCount.classList.add('go');
+    el.raceCount.classList.remove('hidden');
+    race.countHide = performance.now() + 750;
+    sfx.ping(880, .3, .09, 'sine');
+  }
+  function riderState() {
+    return [
+      Math.round(S.x * 10) / 10, Math.round(S.z * 10) / 10, Math.round(S.y * 10) / 10,
+      Math.round(S.heading * 1000) / 1000, Math.round(S.speed * 100) / 100,
+      S.gate, S.hit, S.crashes, Math.round(S.top * 10) / 10,
+      S.finished ? 1 : 0, Math.round((S.finishClock || S.time) * 10) / 10,
+      S.crashed ? 1 : 0, S.ended === 'timeout' ? 1 : 0
+    ];
+  }
+  function rsyncOther(id, s) {
+    var meta = riderMeta(id);
+    race.others[id] = {
+      x: s[0], z: s[1], y: s[2], heading: s[3], speed: s[4], gate: s[5], hit: s[6],
+      crashes: s[7], top: s[8], finished: !!s[9], time: s[10], crashed: !!s[11],
+      dnf: !!s[12], name: meta.name, slot: meta.slot, color: meta.color, kit: meta.kit
+    };
+  }
+  function boardArray() {
+    var out = [];
+    for (var id in room.racers) {
+      var r = room.racers[id];
+      if (r && r.s) out.push([id].concat(r.s));
+    }
+    return out;
+  }
+  function applyBoard(rows) {
+    var seen = {};
+    for (var i = 0; i < rows.length; i++) {
+      var id = rows[i][0];
+      seen[id] = 1;
+      if (id === room.id) continue;
+      rsyncOther(id, rows[i].slice(1));
+    }
+    for (var oid in race.others) if (!seen[oid]) delete race.others[oid];
+  }
+  function ownStanding() {
+    return {
+      id: room.id || 'h', name: room.name || 'YOU',
+      color: race.meColor, x: S ? S.x : 0, z: S ? S.z : 0,
+      hit: S ? S.hit : 0, crashes: S ? S.crashes : 0, top: S ? S.top : 0,
+      finished: !!(S && S.finished), time: (S && (S.finishClock || S.time)) || 0,
+      dnf: !!(S && S.ended === 'timeout'), me: true,
+      crashed: !!(S && S.crashed)
+    };
+  }
+  function raceCompare(a, b) {
+    var ca = a.dnf ? 2 : (a.finished ? 0 : 1);
+    var cb = b.dnf ? 2 : (b.finished ? 0 : 1);
+    if (ca !== cb) return ca - cb;
+    if (ca === 0) return a.time - b.time;
+    if (ca === 1) return (b.z - a.z) || (b.hit - a.hit);
+    return (a.time || 0) - (b.time || 0);
+  }
+  function raceStandings() {
+    var out = [ownStanding()];
+    for (var id in race.others) {
+      var o = race.others[id];
+      out.push({
+        id: id, name: o.name, color: o.color, x: o.x, z: o.z, hit: o.hit,
+        crashes: o.crashes, top: o.top, finished: o.finished, time: o.time,
+        dnf: o.dnf, crashed: o.crashed
+      });
+    }
+    out.sort(raceCompare);
+    return out;
+  }
+  function syncRaceBoard() {
+    if (game.play !== 'race' || game.mode === 'results' || !S) {
+      el.raceBoard.classList.add('hidden');
+      return;
+    }
+    var list = raceStandings();
+    var meIdx = 0;
+    for (var i = 0; i < list.length; i++) if (list[i].me) meIdx = i;
+    var sig = meIdx + ':' + list.length;
+    for (i = 0; i < list.length; i++) {
+      sig += '|' + list[i].id + ':' + (list[i].finished ? list[i].time : Math.round(list[i].z)) + ':' + (list[i].dnf ? 1 : 0);
+    }
+    if (sig === race.lastBoard) return;
+    race.lastBoard = sig;
+    var html = '<div class="rbHead"><span>RACE</span><span>' + (meIdx + 1) + ' / ' + list.length + '</span></div>';
+    for (i = 0; i < Math.min(5, list.length); i++) {
+      var o = list[i];
+      var st = o.dnf ? 'DNF' : (o.finished ? fmt(o.time) : (Math.round(o.z) + ' M'));
+      html += '<div class="rbRow' + (o.me ? ' me' : '') + '"><b>' + (i + 1) +
+        '</b><i style="background:' + o.color + '"></i><span>' + esc(o.name) +
+        '</span><em>' + st + '</em></div>';
+    }
+    el.raceBoard.innerHTML = html;
+    el.raceBoard.classList.remove('hidden');
+  }
+  function raceEndRun(reason) {
+    if (game.mode !== 'run') return;
+    game.mode = 'results';
+    S.ended = reason;
+    race.phase = 'done';
+    el.raceCount.classList.add('hidden');
+    el.raceBoard.classList.add('hidden');
+    el.startPrompt.style.display = 'none';
+    var finished = !!S.finished && reason !== 'timeout';
+    var time = S.finishClock || S.time;
+    race.finished = finished;
+    race.dnf = !finished;
+    if (room.role === 'host') {
+      room.racers[room.id] = {
+        id: room.id, name: room.name, slot: 0, s: riderState(),
+        finished: true, dnf: !finished, time: time
+      };
+      sendAll({ t: 'board', r: boardArray() });
+    } else {
+      sendMsg({
+        t: 'finish', id: room.id, time: time, hit: S.hit, crashes: S.crashes,
+        top: S.top, missed: S.missed.slice(), dnf: finished ? 0 : 1
+      });
+    }
+    fillRaceResult(null, false);
+    sfx.setEnv(0, 0, false);
+    sfx.chime();
+    hostMaybeFinal();
+  }
+  function ordinal(n) {
+    var s = ['TH', 'ST', 'ND', 'RD'];
+    var v = n % 100;
+    return n + (s[(v - 20) % 10] || s[v] || s[0]);
+  }
+  function fillRaceResult(finalRows, final) {
+    var rows = finalRows || raceStandings();
+    var meId = room.id || 'h';
+    var me = null, place = 0;
+    for (var i = 0; i < rows.length; i++) {
+      if (rows[i].id === meId || rows[i].me) { me = rows[i]; place = i + 1; break; }
+    }
+    race.tableRows = rows;
+    race.isFinal = !!final;
+    var finished = me ? !me.dnf : race.finished;
+    var time = me ? me.time : (race.finished ? (S.finishClock || S.time) : 0);
+    race.personal = me || { hit: S.hit, crashes: S.crashes, top: S.top };
+    el.rTitle.textContent = finished ? 'RACE FINISHED' : 'RACE OVER';
+    el.rKicker.textContent = WORLD.def.name + ' · ' + WORLD.def.runName + ' · RACE';
+    el.rGrade.textContent = finished ? ordinal(place) : 'DNF';
+    el.rVerdict.textContent = finished ? ('OF ' + rows.length + ' RIDERS') : (rows.length + ' RIDERS · NO TIME');
+    el.rTime.textContent = finished ? fmt(time) : '—';
+    el.rGates.textContent = (me ? (me.hit | 0) : S.hit) + ' / ' + WORLD.gates.length;
+    el.rCrashes.textContent = String(me ? (me.crashes | 0) : S.crashes);
+    el.rTop.innerHTML = Math.round(((me && me.top) || S.top || 0) * 3.6) +
+      ' <small style="font-size:.45em;opacity:.6">km/h</small>';
+    var hits = me ? (me.hit | 0) : S.hit;
+    el.rMissed.textContent = hits >= WORLD.gates.length
+      ? 'ALL GATES CLEAN'
+      : ((WORLD.gates.length - hits) + ' GATES MISSED · +5s EACH');
+    el.rCompare.classList.add('hidden');
+    el.rMode.textContent = 'RACE ROOM · ' + rows.length + ' RIDERS';
+    el.rFoot.textContent = 'SEED ' + WORLD.def.seed + ' · SAME MOUNTAIN · ' + (final ? 'FINAL' : 'LIVE');
+    el.btnReplay.classList.add('hidden');
+    el.btnAgain.classList.toggle('hidden', room.role !== 'host');
+    el.btnAgain.textContent = 'Rematch — R';
+    el.btnChallenge.classList.add('hidden');
+    el.btnMenu.textContent = 'Leave race';
+    el.raceWrap.classList.remove('hidden');
+    renderRaceTable();
+    showScreen('result');
+  }
+  function renderRaceTable() {
+    var rows = race.tableRows || [];
+    var meId = room.id || 'h';
+    el.raceRows.innerHTML = '';
+    for (var i = 0; i < rows.length; i++) {
+      var o = rows[i];
+      var tr = document.createElement('tr');
+      if (o.id === meId) tr.className = 'me';
+      var place = o.dnf ? '—' : String(i + 1);
+      var time = o.dnf ? 'DNF' : (o.finished ? fmt(o.time) : ('GATE ' + ((o.hit || 0) + 1)));
+      tr.innerHTML = '<td class="pl">' + place + '</td><td class="nm">' + esc(o.name || 'RIDER') +
+        '</td><td class="tm">' + time + '</td><td>' + (o.hit || 0) + '/' + WORLD.gates.length +
+        '</td><td>' + (o.crashes || 0) + '</td>';
+      el.raceRows.appendChild(tr);
+    }
+    el.raceMeta.textContent = race.isFinal ? 'FINAL' : 'LIVE';
+    el.raceNote.textContent = race.isFinal
+      ? (room.role === 'host'
+        ? 'REMATCH KEEPS THIS MOUNTAIN. LEAVE THE ROOM TO PICK ANOTHER.'
+        : 'WAITING FOR THE HOST TO CALL THE REMATCH.')
+      : 'LIVE — OTHER RIDERS ARE STILL ON THE MOUNTAIN.';
+    el.rFoot.textContent = 'SEED ' + WORLD.def.seed + ' · SAME MOUNTAIN · ' + (race.isFinal ? 'FINAL' : 'LIVE');
+  }
+  function hostMaybeFinal() {
+    if (room.role !== 'host' || room.mode !== 'race' || !room.racing) return;
+    for (var i = 0; i < room.raceIds.length; i++) {
+      var r = room.racers[room.raceIds[i]];
+      if (!r || !r.finished) return;
+    }
+    hostFinal();
+  }
+  function hostFinal() {
+    if (room.role !== 'host' || !room.racing) return;
+    var objs = [];
+    for (var i = 0; i < room.raceIds.length; i++) {
+      var id = room.raceIds[i];
+      var rr = room.racers[id];
+      if (!rr) {
+        var meta = riderMeta(id);
+        rr = room.racers[id] = {
+          id: id, name: meta.name, slot: meta.slot, s: null,
+          finished: true, dnf: true, time: WORLD.def.timeLimit
+        };
+      }
+      if (!rr.finished) { rr.finished = true; rr.dnf = true; }
+      var s = rr.s || [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, WORLD.def.timeLimit, 0, 1];
+      objs.push({
+        id: id, name: rr.name || riderMeta(id).name,
+        time: s[10] || rr.time || WORLD.def.timeLimit,
+        hit: s[6] | 0, crashes: s[7] | 0, top: s[8] || 0,
+        z: s[1] || 0, dnf: !!rr.dnf, finished: !rr.dnf
+      });
+    }
+    objs.sort(raceCompare);
+    var wire = [];
+    for (i = 0; i < objs.length; i++) {
+      var o = objs[i];
+      wire.push([o.id, o.name, o.time, o.hit, o.crashes, o.top, o.dnf ? 1 : 0]);
+    }
+    room.racing = false;
+    room.raceOver = true;
+    room.raceIds = [];
+    race.isFinal = true;
+    race.tableRows = objs;
+    sendAll({ t: 'final', rows: wire });
+    setStatus('RACE COMPLETE');
+    updateRoomUI();
+    if (game.mode === 'results') {
+      fillRaceResult(objs, true);
+    }
+  }
+  function rematchRace() {
+    if (room.role !== 'host' || room.mode !== 'race') return;
+    room.racing = false;
+    room.raceOver = false;
+    room.racers = {};
+    room.raceIds = [];
+    game.mode = 'room';
+    game.play = 'race';
+    loadCourse(game.course, room.seed);
+    updateCourseUI();
+    idleState();
+    sendAll({ t: 'lobby', diff: game.course, seed: room.seed });
+    showRoomScreen('host');
+    updateRoomUI();
+    setStatus('READY');
+    roomMsg('REMATCH — SAME MOUNTAIN. START WHEN READY.');
+    el.raceBoard.classList.add('hidden');
+    el.raceCount.classList.add('hidden');
+  }
+  function newMountain() {
+    if (room.role !== 'host' || room.mode !== 'race' || room.racing) return;
+    room.seed = newSeed();
+    loadCourse(game.course, room.seed);
+    updateCourseUI();
+    idleState();
+    sendAll({ t: 'map', diff: game.course, seed: room.seed });
+    updateRoomUI();
+    roomMsg('NEW MOUNTAIN — SAME CODE.');
+  }
+  function roomTick(dt) {
+    if (game.play === 'room' && room.role === 'host') {
+      room.lastSend += dt;
+      if (room.lastSend < 0.1) return;
+      room.lastSend = 0;
+      sendState();
+      return;
+    }
+    if (!room.racing || !S) return;
+    if (room.role === 'host' && room.raceDeadline && performance.now() > room.raceDeadline) {
+      hostFinal();
+      return;
+    }
+    room.lastSend += dt;
+    if (room.lastSend < 0.1) return;
+    room.lastSend = 0;
+    var s = riderState();
+    if (room.role === 'host') {
+      var mine = room.racers[room.id];
+      if (!mine) {
+        mine = room.racers[room.id] = { id: room.id, name: room.name, slot: 0, s: s, finished: false, dnf: false };
+      }
+      mine.s = s;
+      mine.name = room.name;
+      sendAll({ t: 'board', r: boardArray() });
+    } else {
+      sendMsg({ t: 'rider', id: room.id, s: s });
+    }
+  }
+
+  /* ---------- teardown ---------- */
   function closeNet() {
     if (room.conn) {
       try { room.conn.send({ t: 'bye' }); } catch (e) {}
       try { room.conn.close(); } catch (e) {}
+    }
+    for (var i = 0; i < room.conns.length; i++) {
+      var c = room.conns[i];
+      try { c.send({ t: 'bye' }); } catch (e) {}
+      try { c.close(); } catch (e) {}
     }
     if (room.peer) {
       try { room.peer.destroy(); } catch (e) {}
     }
     room.peer = null;
     room.conn = null;
+    room.conns = [];
     room.linked = false;
     room.role = null;
     room.code = '';
+    room.id = '';
+    room.racing = false;
+    room.raceOver = false;
+    room.racers = {};
+    room.roster = {};
+    room.raceIds = [];
+    room.raceDeadline = 0;
+    race.phase = 'idle';
+    race.others = {};
+    race.tableRows = [];
+    race.finalRows = null;
+    race.isFinal = false;
     if (el.navTag) el.navTag.textContent = 'NAVIGATOR';
     if (el.navNote) el.navNote.classList.remove('on');
   }
@@ -2688,15 +3731,20 @@
     closeNet();
     room.screen = null;
     if (el.room) el.room.classList.add('hidden');
+    if (el.raceBoard) el.raceBoard.classList.add('hidden');
+    if (el.raceCount) el.raceCount.classList.add('hidden');
   }
   function cancelRoom() {
     leaveRoom();
     game.mode = 'title';
     game.play = 'solo';
+    loadCourse(game.course);
+    updateCourseUI();
     idleState();
     showScreen('title');
     el.split.classList.remove('roomNav');
     el.split.classList.add('skiOnly');
+    el.raceWrap.classList.add('hidden');
     resizeAll();
   }
 
@@ -2742,7 +3790,7 @@
     };
   }
   function startReplay() {
-    if (!rec.length) return;
+    if (!rec.length || game.play === 'race') return;
     game.mode = 'replay';
     showScreen('replay');
     resizeAll();
@@ -2825,7 +3873,7 @@
       if (code === 'Escape') cancelRoom();
       else if (code === 'Enter') {
         if (room.screen === 'host') beginHostRun();
-        else submitJoin();
+        else if (room.screen === 'join') submitJoin();
       }
       return;
     }
@@ -2835,17 +3883,19 @@
       return;
     }
     if (game.mode === 'title') {
-      if (code === 'Enter') hostRoom();
+      if (code === 'KeyR') hostRoom('race');
+      else if (code === 'Enter') hostRoom('pair');
       else if (code === 'KeyJ') showJoinRoom();
-      else if (code === 'Digit1' || code === 'Digit2' || code === 'Digit3') selectCourse(Number(code.slice(5)) - 1);
       else if (code === 'KeyS') startRun('solo');
-      else if (code === 'ArrowLeft') selectCourse(game.course - 1);
+      else if (code === 'Digit1' || code === 'Digit2' || code === 'Digit3' || code === 'Digit4') {
+        selectCourse(Number(code.slice(5)) - 1);
+      } else if (code === 'ArrowLeft') selectCourse(game.course - 1);
       else if (code === 'ArrowRight') selectCourse(game.course + 1);
       return;
     }
     if (game.mode === 'run') {
-      if (room.role === 'guest') {
-        if (code === 'Escape') toTitle();
+      if (code === 'Escape') { toTitle(); return; }
+      if (game.play === 'room' && room.role === 'guest') {
         return;
       }
       if (code === 'KeyA' || code === 'ArrowLeft') keys.left = true;
@@ -2855,6 +3905,11 @@
       return;
     }
     if (game.mode === 'results') {
+      if (game.play === 'race') {
+        if (code === 'KeyR' && room.role === 'host') rematchRace();
+        else if (code === 'Escape') toTitle();
+        return;
+      }
       if (code === 'Space' || code === 'Enter') startReplay();
       else if (code === 'KeyR') againRun();
       else if (code === 'Escape') toTitle();
@@ -2864,7 +3919,7 @@
       if (code === 'Space') {
         if (rp) rp.speed = rp.speed === 1 ? 2 : 1;
       } else if (code === 'Escape') endReplayToResults();
-      else if (code === 'KeyR') startRun(game.play);
+      else if (code === 'KeyR') againRun();
       return;
     }
   });
@@ -2877,7 +3932,8 @@
   });
   window.addEventListener('blur', clearKeys);
 
-  el.btnHost.addEventListener('click', function (e) { e.target.blur(); hostRoom(); });
+  el.btnRace.addEventListener('click', function (e) { e.target.blur(); hostRoom('race'); });
+  el.btnHost.addEventListener('click', function (e) { e.target.blur(); hostRoom('pair'); });
   el.btnJoin.addEventListener('click', function (e) { e.target.blur(); showJoinRoom(); });
   el.btnSolo.addEventListener('click', function (e) { e.target.blur(); startRun('solo'); });
   el.btnDrop.addEventListener('click', function (e) { e.target.blur(); beginHostRun(); });
@@ -2890,6 +3946,12 @@
   el.btnReplay.addEventListener('click', function (e) { e.target.blur(); startReplay(); });
   el.btnAgain.addEventListener('click', function (e) { e.target.blur(); againRun(); });
   el.btnMenu.addEventListener('click', function (e) { e.target.blur(); toTitle(); });
+  el.btnChallenge.addEventListener('click', function (e) { e.target.blur(); copyChallenge(); });
+  el.btnNewMap.addEventListener('click', function (e) { e.target.blur(); newMountain(); });
+  el.modeRace.addEventListener('click', function (e) { e.target.blur(); setRoomMode('race'); });
+  el.modePair.addEventListener('click', function (e) { e.target.blur(); setRoomMode('pair'); });
+  el.riderName.addEventListener('change', applyLocalName);
+  el.riderName.addEventListener('blur', applyLocalName);
 
   /* ============================================================
      RESIZE
@@ -2934,7 +3996,20 @@
   function stepAll(dt) {
     tNow += dt;
     if (game.mode === 'run') {
-      if (room.role === 'guest') {
+      if (game.play === 'race') {
+        if (race.phase === 'count') {
+          raceCountdown();
+          updateCam(cam, S, dt);
+          syncHud();
+          sfx.setEnv(0, 0, false);
+          return;
+        }
+        if (race.countHide && performance.now() > race.countHide) {
+          el.raceCount.classList.add('hidden');
+          race.countHide = 0;
+        }
+      }
+      if (game.play === 'room' && room.role === 'guest') {
         /* the navigator's map is fed by the host's stream */
       } else if (S && !S.ended) {
         var inp = readInput();
@@ -2959,7 +4034,6 @@
         S.ev.length = 0;
         updateCam(cam, S, dt);
         if (game.play === 'solo') { navUpdate(); navTick(); }
-        roomTick(dt);
         // trail
         if (!trail.length || Math.hypot(S.x - trail[trail.length - 1][0], S.z - trail[trail.length - 1][1]) > 3) {
           trail.push([S.x, S.z]);
@@ -2983,7 +4057,8 @@
   function drawAll() {
     if (game.mode === 'run' || game.mode === 'title' || game.mode === 'results') {
       if (S) {
-        if (room.role !== 'guest' && el.cvSk.width > 2 && el.cvSk.height > 2) {
+        if (!(game.play === 'room' && room.role === 'guest') &&
+          el.cvSk.width > 2 && el.cvSk.height > 2) {
           drawSkierView(el.cvSk.getContext('2d'), el.cvSk.width, el.cvSk.height, S, cam, tNow * 1000, false);
         }
         if (!el.split.classList.contains('skiOnly') && el.cvMap.width > 2 && el.cvMap.height > 2 && game.mode !== 'replay') {
@@ -3001,13 +4076,59 @@
     last = now;
     if (!isFinite(dt) || dt < 0) dt = 0.016;
     stepAll(dt);
+    roomTick(dt);
     drawAll();
     requestAnimationFrame(frame);
   }
 
   /* ============================================================
-     INIT
+     CHALLENGE LINKS / INIT
   ============================================================ */
+  function readChallengeLink() {
+    var q;
+    try { q = new URLSearchParams(location.search); } catch (e) { return false; }
+    var key = String(q.get('d') || '').toLowerCase();
+    var seed = parseInt(q.get('s'), 10);
+    var target = parseFloat(q.get('t'));
+    var idx = -1;
+    for (var i = 0; i < DIFFS.length; i++) {
+      if (DIFFS[i].key === key || DIFFS[i].name.toLowerCase() === key || String(i + 1) === key) idx = i;
+    }
+    if (idx < 0 || !isFinite(seed) || seed <= 0) return false;
+    game.course = idx;
+    game.linkSeed = seed >>> 0;
+    game.target = isFinite(target) && target > 0 ? target : null;
+    loadCourse(idx, game.linkSeed);
+    return true;
+  }
+  function copyChallenge() {
+    if (!S || !S.finished) return;
+    var url = location.href.split('#')[0].split('?')[0] + '?d=' + DIFFS[game.course].key +
+      '&s=' + WORLD.def.seed + '&t=' + (S.finishClock || S.time).toFixed(1);
+    function done(ok) {
+      flash(ok ? 'CHALLENGE LINK COPIED' : 'COPY BLOCKED — USE THE ADDRESS BAR', ok ? 1800 : 3200);
+    }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = url;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        done(ok);
+      } catch (e) { done(false); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { done(true); }, fallback);
+    } else fallback();
+  }
+
+  var linked = readChallengeLink();
+  if (!linked) loadCourse(game.course);
+  el.riderName.value = savedName() || defaultName();
   buildCourseList();
   updateCourseUI();
   el.split.classList.add('skiOnly');
@@ -3015,6 +4136,17 @@
   showScreen('title');
   resizeAll();
   syncHud();
+  if (/(^|[#&])dev\b/.test(location.hash)) {
+    window.__br = {
+      get S() { return S; },
+      get WORLD() { return WORLD; },
+      COURSES: COURSES, DIFFS: DIFFS, room: room, race: race,
+      get game() { return game; },
+      makeCourse: makeCourse, loadCourse: loadCourse,
+      startRun: startRun, startRace: startRace, enterRace: enterRace,
+      newSeed: newSeed, lineX: lineX, halfOf: halfOf, runHalf: runHalf, H: H
+    };
+  }
   requestAnimationFrame(function (t) { last = t; requestAnimationFrame(frame); });
 
 })();
